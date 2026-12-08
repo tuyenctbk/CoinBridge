@@ -50,9 +50,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.donation.DonationManager
 import com.example.ui.theme.Amber400
 
@@ -81,31 +83,31 @@ fun SupportDevelopmentScreen(
     val playTiers = listOf(
         DonationTierItem(
             productId = DonationManager.PRODUCT_TIER_199,
-            title = "Espresso Supporter",
+            title = stringResource(R.string.tier_1_title),
             price = "$1.99",
-            description = "Buys a quick shot of espresso to keep dev momentum going.",
+            description = stringResource(R.string.tier_1_desc),
             icon = Icons.Default.FreeBreakfast
         ),
         DonationTierItem(
             productId = DonationManager.PRODUCT_TIER_499,
-            title = "Coffee & Donut",
+            title = stringResource(R.string.tier_2_title),
             price = "$4.99",
-            description = "Provides fuel for continuous maintenance and bug fixes.",
+            description = stringResource(R.string.tier_2_desc),
             icon = Icons.Default.Favorite,
             isPopular = true
         ),
         DonationTierItem(
             productId = DonationManager.PRODUCT_TIER_999,
-            title = "Dev Fuel Pack",
+            title = stringResource(R.string.tier_3_title),
             price = "$9.99",
-            description = "Helps cover API servers and feature enhancements.",
+            description = stringResource(R.string.tier_3_desc),
             icon = Icons.Default.RocketLaunch
         ),
         DonationTierItem(
             productId = DonationManager.PRODUCT_TIER_1999,
-            title = "Platinum Backer",
+            title = stringResource(R.string.tier_4_title),
             price = "$19.99",
-            description = "Sponsors independent ad-free mobile utility software.",
+            description = stringResource(R.string.tier_4_desc),
             icon = Icons.Default.Star
         )
     )
@@ -117,7 +119,7 @@ fun SupportDevelopmentScreen(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            text = "Support Development",
+                            text = stringResource(R.string.support_development_title),
                             fontWeight = FontWeight.Bold,
                             fontSize = 20.sp
                         )
@@ -140,7 +142,7 @@ fun SupportDevelopmentScreen(
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = "SUPPORTER",
+                                        text = stringResource(R.string.supporter_badge_short),
                                         fontSize = 10.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = Amber400
@@ -157,7 +159,7 @@ fun SupportDevelopmentScreen(
                     ) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back to Settings"
+                            contentDescription = stringResource(R.string.action_back)
                         )
                     }
                 },
@@ -190,7 +192,7 @@ fun SupportDevelopmentScreen(
                 // Section 1: Google Play In-App Billing
                 item {
                     Text(
-                        text = "Google Play 1-Tap Supporter Tiers",
+                        text = stringResource(R.string.google_play_purchase_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -296,12 +298,12 @@ private fun HeroSupportCard(
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
                     Text(
-                        text = if (isSupporter) "Thank You, Supporter!" else "Support CoinBridge Development",
+                        text = stringResource(if (isSupporter) R.string.support_hero_supporter_title else R.string.support_coinbridge_header),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = if (isSupporter) "Active Tier: $supporterTier" else "Help keep our converter fast, private & ad-free",
+                        text = if (isSupporter) stringResource(R.string.support_hero_supporter_sub, supporterTier) else stringResource(R.string.support_hero_sub),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -311,7 +313,7 @@ private fun HeroSupportCard(
             Spacer(modifier = Modifier.height(14.dp))
 
             Text(
-                text = "CoinBridge is an open independent tool crafted for rapid travel currency calculations, bill splitting, and offline rates. We never display annoying popup ads or harvest personal financial data.",
+                text = stringResource(R.string.support_hero_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -323,9 +325,9 @@ private fun HeroSupportCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                TrustBadge(icon = Icons.Default.Security, label = "Ad-Free")
-                TrustBadge(icon = Icons.Default.CheckCircle, label = "Zero Trackers")
-                TrustBadge(icon = Icons.Default.RocketLaunch, label = "Offline-First")
+                TrustBadge(icon = Icons.Default.Security, label = stringResource(R.string.badge_ad_free))
+                TrustBadge(icon = Icons.Default.CheckCircle, label = stringResource(R.string.badge_zero_trackers))
+                TrustBadge(icon = Icons.Default.RocketLaunch, label = stringResource(R.string.badge_offline_first))
             }
         }
     }
@@ -443,7 +445,7 @@ private fun PlayTierCard(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             ) {
-                Text(text = "Tip ${tier.price} via Google Play", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text(text = stringResource(R.string.tip_via_play_btn, tier.price), fontWeight = FontWeight.Bold, fontSize = 12.sp)
             }
         }
     }
@@ -474,7 +476,7 @@ private fun TransparencyFaqCard() {
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Frequently Asked Questions",
+                    text = stringResource(R.string.faq_header),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -483,15 +485,15 @@ private fun TransparencyFaqCard() {
             Spacer(modifier = Modifier.height(10.dp))
 
             FaqItem(
-                question = "Are any features locked behind donations?",
-                answer = "No! All core calculation, offline rate caching, biometric security, and bill splitting tools are 100% free for everyone forever."
+                question = stringResource(R.string.faq_q1),
+                answer = stringResource(R.string.faq_a1)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
             FaqItem(
-                question = "What happens when I make a donation?",
-                answer = "Your support is verified immediately and badges your app status as an Active Supporter. It directly helps maintain open exchange rate APIs and project updates!"
+                question = stringResource(R.string.faq_q2),
+                answer = stringResource(R.string.faq_a2)
             )
         }
     }

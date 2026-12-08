@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">Приватний офлайн-конвертер валют</string>
+    <string name="splash_loading">Завантаження курсів…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Пропустити</string>
+    <string name="onboarding_next">Далі</string>
+    <string name="onboarding_get_started">Почати</string>
+    <string name="onboarding_badge_1">Фіат і Крипто</string>
+    <string name="onboarding_title_1">Курси та крипто 24г</string>
+    <string name="onboarding_desc_1">Конвертуйте валюти й крипто з графіками 24г та швидким пошуком.</string>
+    <string name="onboarding_badge_2">Офлайн-режим</string>
+    <string name="onboarding_title_2">Калькулятор, Рахунки й Одиниці</string>
+    <string name="onboarding_desc_2">Діліть рахунки з чайовими, конвертуйте одиниці та рахуйте офлайн.</string>
+    <string name="onboarding_badge_3">Біометрія</string>
+    <string name="onboarding_title_3">Відбиток і обличчя</string>
+    <string name="onboarding_desc_3">Захищайте важливі операції й історію біометрією та світлою/темною темою.</string>
+    <string name="replay_onboarding_btn">Вступний гід</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">Валюти</string>
+    <string name="tab_unit">Одиниці</string>
+    <string name="tab_bill_splitter">Рахунок</string>
+    <string name="tab_rate_trends">Тренди</string>
+    <string name="tab_saved">Збережене</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрити</string>
+    <string name="action_cancel">Скасувати</string>
+    <string name="action_clear">Очистити</string>
+    <string name="action_clear_all">Очистити все</string>
+    <string name="action_copy">Копіювати</string>
+    <string name="action_copied_value">Скопійовано %1$s</string>
+    <string name="action_search">Пошук</string>
+    <string name="action_sync">Оновити</string>
+    <string name="action_swap">Поміняти</string>
+    <string name="action_remove">Видалити</string>
+    <string name="action_dismiss">Приховати</string>
+    <string name="action_keypad">Клавіатура</string>
+    <string name="action_decrease">Зменшити</string>
+    <string name="action_increase">Збільшити</string>
+    <string name="action_unstar">Прибрати з вибраного</string>
+    <string name="action_maybe_later">Пізніше</string>
+    <string name="action_say_thanks">Підтримати</string>
+    <string name="status_offline">Офлайн</string>
+    <string name="status_online">Онлайн</string>
+    <string name="status_offline_cached">Офлайн-кеш</string>
+    <string name="status_live_rates">Актуальні курси</string>
+    <string name="toggle_dark_mode">Темна тема</string>
+    <string name="toggle_light_mode">Світла тема</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">Оберіть валюту</string>
+    <string name="select_base_currency">Базова валюта</string>
+    <string name="add_target_currency">Додати цільову</string>
+    <string name="search_currency_placeholder">Пошук за назвою, кодом або символом</string>
+    <string name="currency_search_results_count">Знайдено %1$d</string>
+    <string name="currency_search_empty">Нічого не знайдено для «%1$s»</string>
+    <string name="currency_search_reset">Очистити пошук</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_popular">Популярні</string>
+    <string name="filter_fiat">Фіат</string>
+    <string name="filter_crypto">Крипто</string>
+    <string name="base_currency_label">База</string>
+    <string name="target_conversions_header">Цільові</string>
+    <string name="add_target_button">Додати</string>
+    <string name="instant_conversion">Миттєвий курс</string>
+    <string name="last_synced">Оновл.: %1$s</string>
+    <string name="calculations_completed">%1$d обчислень!</string>
+    <string name="milestone_satisfaction_msg">Без реклами та офлайн. Добровільні донати підтримують незалежну розробку.</string>
+    <string name="shake_detected_toast">Струшування: валюти змінено</string>
+    <string name="live_rate_trends_card">Тренди</string>
+    <string name="crypto_24h_badge">24Г</string>
+    <string name="crypto_24h_subtitle">Криптотренд 24г</string>
+    <string name="crypto_24h_at_time">24г • %1$s</string>
+    <string name="crypto_24h_low">Мін: %1$s</string>
+    <string name="crypto_24h_high">Макс: %1$s</string>
+    <string name="favorite_saved_toast">Збережено %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Видалено %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Підтверджено • Збережено</string>
+    <string name="clip_label_currency">Значення валюти</string>
+    <string name="clip_label_unit">Значення одиниці</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">Початкова валюта</string>
+    <string name="select_target_currency">Цільова валюта</string>
+    <string name="time_horizon_label">Період</string>
+    <string name="historical_rate_label">Курс %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">Завантаження трендів…</string>
+    <string name="no_historical_data">Немає даних</string>
+    <string name="chart_date_inspect">Дата: %1$s</string>
+    <string name="chart_latest_date">Останній: %1$s</string>
+    <string name="range_7d">7Д</string>
+    <string name="range_30d">30Д</string>
+    <string name="range_90d">90Д</string>
+    <string name="range_1y">1Р</string>
+    <string name="stat_low">Мін: %1$s</string>
+    <string name="stat_avg">Сер: %1$s</string>
+    <string name="stat_high">Макс: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Поділ рахунку</string>
+    <string name="bill_splitter_subtitle">Діліть рахунок, додавайте чайові та конвертуйте у свою валюту.</string>
+    <string name="bill_details_header">Деталі</string>
+    <string name="select_foreign_currency">Валюта рахунку</string>
+    <string name="select_home_currency">Ваша валюта</string>
+    <string name="original_bill_amount">Сума рахунку</string>
+    <string name="convert_to_home_label">Ваша валюта:</string>
+    <string name="tip_percentage">Чайові</string>
+    <string name="split_count">Поділити</string>
+    <string name="people_count">%1$d осіб</string>
+    <string name="person_single">1 особа</string>
+    <string name="split_summary_header">Підсумок</string>
+    <string name="each_person_pays">З ОСОБИ</string>
+    <string name="total_bill_incl_tip">Разом (з чайовими):</string>
+    <string name="tip_amount_label">Чайові (%1$d%%):</string>
+    <string name="conversion_rate_label">Курс:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">Вага</string>
+    <string name="category_length">Довжина</string>
+    <string name="select_source_unit">З (%1$s)</string>
+    <string name="select_target_unit">У (%1$s)</string>
+    <string name="search_unit_placeholder">Пошук одиниці або символу</string>
+    <string name="no_matching_units">Одиниці не знайдено</string>
+    <string name="all_category_equivalents">Усі: %1$s</string>
+    <string name="tap_to_target_unit">Натисніть для вибору</string>
+    <string name="recent_unit_conversions">Нещодавні одиниці</string>
+    <string name="no_recent_unit_conversions">Історії одиниць ще немає.</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">Вибране</string>
+    <string name="saved_currency_pairs">Збережені валюти</string>
+    <string name="saved_unit_pairs">Збережені одиниці</string>
+    <string name="currency_history_logs">Історія валют</string>
+    <string name="unit_history_logs">Історія одиниць</string>
+    <string name="clear_history_dialog_title">Очистити історію?</string>
+    <string name="clear_history_dialog_msg">Остаточно видалити всі збережені записи валют і одиниць?</string>
+    <string name="history_cleared_toast">Історію очищено</string>
+    <string name="no_favorite_currencies">Ще немає вибраних пар.</string>
+    <string name="no_favorite_units">Ще немає вибраних одиниць.</string>
+    <string name="no_currency_history">Історії валют ще немає.</string>
+    <string name="no_unit_history">Історії одиниць ще немає.</string>
+    <string name="privacy_tagline">Без реклами • Без трекерів • Офлайн</string>
+    <string name="rate_app_btn">Оцінити</string>
+    <string name="share_app_btn">Поділитися</string>
+    <string name="privacy_biometric_lock">Біометричний замок</string>
+    <string name="secure_financial_logs">Заблокувати додаток і записи</string>
+    <string name="lock_app_now">Заблокувати</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Увімкнути замок</string>
+    <string name="biometric_enable_subtitle">Підтвердьте біометрію для блокування</string>
+    <string name="biometric_enabled_toast">Біометричний замок увімкнено</string>
+    <string name="biometric_configure_toast">Налаштуйте біометрію у Збереженому</string>
+    <string name="biometric_open_settings_toast">Відкрийте Безпеку для налаштування</string>
+    <string name="biometric_not_enrolled_session_toast">Біометрію не додано — розблоковано</string>
+    <string name="biometric_confirm_delete_title">Підтвердьте видалення</string>
+    <string name="biometric_confirm_delete_subtitle">Пройдіть перевірку для очищення</string>
+    <string name="biometric_confirm_delete_desc">Захищає ваші фінансові записи</string>
+    <string name="biometric_auth_error_toast">Помилка входу: %1$s</string>
+    <string name="biometric_verify_error_toast">Збій перевірки: %1$s</string>
+    <string name="app_locked_title">CoinBridge заблоковано</string>
+    <string name="app_locked_subtitle">Використайте відбиток або обличчя</string>
+    <string name="biometric_prompt_default_title">Розблокувати CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Авторизуйтесь для продовження</string>
+    <string name="unlock_biometrics_btn">Розблокувати</string>
+    <string name="use_passcode_btn">Використати PIN / Пароль</string>
+    <string name="biometric_enroll_settings_btn">Налаштувати біометрію</string>
+    <string name="biometric_history_locked_title">Історія захищена</string>
+    <string name="biometric_history_locked_desc">Розблокуйте для перегляду %1$d записів.</string>
+    <string name="biometric_unlock_history_btn">Відкрити історію</string>
+    <string name="biometric_lock_history_btn">Закрити історію</string>
+    <string name="biometric_sensitive_title">Підтвердити операцію</string>
+    <string name="biometric_sensitive_subtitle">Підтвердьте %1$s %2$s біометрією</string>
+    <string name="biometric_sensitive_badge">Захищено</string>
+    <string name="biometric_verified_badge">Перевірено</string>
+    <string name="biometric_protect_history_label">Захист історії</string>
+    <string name="biometric_protect_history_desc">Вимагати біометрію для записів</string>
+    <string name="biometric_protect_sensitive_label">Захист великих сум</string>
+    <string name="biometric_protect_sensitive_desc">Перевіряти ≥1 000 або крипто</string>
+    <string name="biometric_status_ready">Відбиток / Обличчя і PIN готові</string>
+    <string name="biometric_status_pin_only">PIN готовий (Додайте біометрію в Налаштуваннях)</string>
+    <string name="biometric_status_none">Блокування екрана не задано</string>
+    <string name="biometric_status_no_hw">Немає біометричного датчика; задайте PIN</string>
+    <string name="biometric_status_hw_unavailable">Датчик тимчасово недоступний</string>
+    <string name="biometric_status_update_req">Потрібне оновлення безпеки</string>
+    <string name="biometric_status_unavailable">Біометрія недоступна</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Струсити для обміну</string>
+    <string name="shake_gesture_subtitle">Струсіть пристрій, щоб поміняти валюти</string>
+    <string name="shake_sensitivity_label">Чутливість: %1$s</string>
+    <string name="shake_tier_high">Висока</string>
+    <string name="shake_tier_high_desc">Легкий помах зап\'ястям</string>
+    <string name="shake_tier_standard">Стандартна</string>
+    <string name="shake_tier_standard_desc">Звичайне струшування</string>
+    <string name="shake_tier_low">Низька</string>
+    <string name="shake_tier_low_desc">Сильне струшування (менше помилок)</string>
+    <string name="shake_preset_gentle">М\'яко</string>
+    <string name="shake_preset_normal">Звичайно</string>
+    <string name="shake_preset_firm">Сильно</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">Підтримати</string>
+    <string name="support_coinbridge_header">Підтримайте CoinBridge</string>
+    <string name="support_development_desc">Без реклами, приватно й офлайн. Завдяки добровільній підтримці.</string>
+    <string name="support_card_supporter_desc">Дякуємо! Ваша підтримка зберігає CoinBridge приватним і без реклами.</string>
+    <string name="support_card_prompt_desc">Без реклами та стеження. Донати підтримують курси та оновлення.</string>
+    <string name="support_card_cta_supporter">Опції підтримки</string>
+    <string name="support_card_cta_tip">Підтримати</string>
+    <string name="supporter_badge_short">МЕЦЕНАТ</string>
+    <string name="active_supporter_badge">Меценат (%1$s)</string>
+    <string name="supporter_thank_you">Дякуємо! Нагадування вимкнено.</string>
+    <string name="support_hero_supporter_title">Щиро дякуємо!</string>
+    <string name="support_hero_supporter_sub">Рівень: %1$s</string>
+    <string name="support_hero_sub">Зберігайте CoinBridge швидким і без реклами</string>
+    <string name="support_hero_body">Незалежний офлайн-конвертер без реклами та без збору даних.</string>
+    <string name="badge_ad_free">Без реклами</string>
+    <string name="badge_zero_trackers">Без стеження</string>
+    <string name="badge_offline_first">Офлайн</string>
+    <string name="google_play_purchase_title">Рівні Google Play</string>
+    <string name="native_play_billing">Оплата Google Play</string>
+    <string name="billing_unavailable_toast">Оплата Google Play недоступна.</string>
+    <string name="tip_via_play_btn">Підтримати %1$s</string>
+    <string name="tier_1_title">Еспресо</string>
+    <string name="tier_1_desc">Швидка підтримка інді-розробника.</string>
+    <string name="tier_2_title">Кава і пончик</string>
+    <string name="tier_2_desc">Підтримка оновлень і виправлень.</string>
+    <string name="tier_3_title">Паливо Dev</string>
+    <string name="tier_3_desc">Підтримка API і нових функцій.</string>
+    <string name="tier_4_title">Платина</string>
+    <string name="tier_4_desc">Спонсорство ПЗ без реклами.</string>
+    <string name="tier_supporter_fallback">Меценат</string>
+    <string name="faq_header">Часті запитання</string>
+    <string name="faq_q1">Чи є платні функції?</string>
+    <string name="faq_a1">Ні. Усі функції безкоштовні для всіх.</string>
+    <string name="faq_q2">Що дає підтримка?</string>
+    <string name="faq_a2">Відкриває значок Мецената і приховує нагадування.</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 конвертацій!</string>
+    <string name="milestone_10_desc">10 конвертацій готово. Донати зберігають CoinBridge без реклами.</string>
+    <string name="milestone_25_title">25 конвертацій!</string>
+    <string name="milestone_25_desc">25 конвертацій готово. Допоможіть зберегти швидкість і приватність.</string>
+    <string name="milestone_50_title">50 конвертацій!</string>
+    <string name="milestone_50_desc">50 конвертацій готово! Підтримайте майбутні оновлення.</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">Подобається %1$s?</string>
+    <string name="rating_dialog_question">Додаток допомагає з конвертаціями?</string>
+    <string name="rating_dialog_positive">Супер!</string>
+    <string name="rating_dialog_feedback">Є ідеї</string>
+    <string name="rating_thanks_toast">Дякуємо за оцінку %1$s!</string>
+    <string name="rating_feedback_toast">Дякуємо! Продовжимо вдосконалювати.</string>
+    <string name="share_dialog_title">Поділитися %1$s?</string>
+    <string name="share_dialog_msg">Без реклами, офлайн і приватно. Поділіться %1$s з друзями!</string>
+    <string name="share_dialog_confirm">Поділитися</string>
+    <string name="share_intent_subject">Конвертер CoinBridge</string>
+    <string name="share_intent_text">Спробуйте CoinBridge: офлайн-конвертер валют і одиниць без реклами для Android!</string>
+    <string name="share_chooser_title">Поділитися CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Швидкий віджет</string>
+    <string name="glance_widget_offline">ОФЛАЙН</string>
+    <string name="glance_widget_live">ОНЛАЙН</string>
+    <string name="glance_widget_sync">Оновити віджет</string>
+</resources>

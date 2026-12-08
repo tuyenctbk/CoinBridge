@@ -1,52 +1,98 @@
 <resources>
-    <!-- App Platform & Identity -->
+    <!-- App Identity & Splash -->
     <string name="app_name">CoinBridge</string>
-    <string name="splash_tagline">빠르고 안전한 오프라인 환율 및 단위 계산기</string>
-    <string name="splash_loading">최신 환율 정보를 불러오는 중…</string>
+    <string name="splash_tagline">오프라인 프라이빗 환율 계산기</string>
+    <string name="splash_loading">환율 불러오는 중…</string>
 
-    <!-- Navigation Tabs -->
-    <string name="tab_currency">환율 계산</string>
-    <string name="tab_unit">단위 변환</string>
+    <!-- Onboarding -->
+    <string name="onboarding_skip">건너뛰기</string>
+    <string name="onboarding_next">다음</string>
+    <string name="onboarding_get_started">시작하기</string>
+    <string name="onboarding_badge_1">법정화폐 &amp; 암호화폐</string>
+    <string name="onboarding_title_1">실시간 환율 &amp; 24시간 암호화폐</string>
+    <string name="onboarding_desc_1">24시간 차트와 빠른 검색으로 전 세계 통화와 암호화폐를 변환하세요.</string>
+    <string name="onboarding_badge_2">오프라인 지원</string>
+    <string name="onboarding_title_2">계산기, 더치페이 &amp; 단위 변환</string>
+    <string name="onboarding_desc_2">팁 포함 더치페이, 단위 변환, 계산을 오프라인에서도 사용하세요.</string>
+    <string name="onboarding_badge_3">생체인증 보안</string>
+    <string name="onboarding_title_3">지문 &amp; 얼굴 잠금</string>
+    <string name="onboarding_desc_3">민감한 변환과 기록을 생체인증으로 보호하고 라이트/다크 테마를 전환하세요.</string>
+    <string name="replay_onboarding_btn">시작 가이드</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">환율</string>
+    <string name="tab_unit">단위</string>
     <string name="tab_bill_splitter">더치페이</string>
-    <string name="tab_rate_trends">환율 동향</string>
-    <string name="tab_saved">저장 및 보안</string>
+    <string name="tab_rate_trends">추이</string>
+    <string name="tab_saved">저장됨</string>
 
-    <!-- General Actions & Labels -->
+    <!-- Common Actions & Status -->
     <string name="action_back">뒤로</string>
     <string name="action_close">닫기</string>
     <string name="action_cancel">취소</string>
-    <string name="action_save">저장</string>
     <string name="action_clear">지우기</string>
     <string name="action_clear_all">모두 삭제</string>
     <string name="action_copy">복사</string>
-    <string name="action_copied">클립보드에 복사되었습니다</string>
+    <string name="action_copied_value">%1$s 복사됨</string>
     <string name="action_search">검색</string>
     <string name="action_sync">동기화</string>
-    <string name="action_settings">설정</string>
+    <string name="action_swap">전환</string>
+    <string name="action_remove">제거</string>
+    <string name="action_dismiss">닫기</string>
+    <string name="action_keypad">키패드</string>
+    <string name="action_decrease">감소</string>
+    <string name="action_increase">증가</string>
+    <string name="action_unstar">즐겨찾기 해제</string>
     <string name="action_maybe_later">나중에</string>
-    <string name="action_say_thanks">개발자 응원하기</string>
+    <string name="action_say_thanks">후원</string>
     <string name="status_offline">오프라인</string>
     <string name="status_online">온라인</string>
+    <string name="status_offline_cached">오프라인 캐시</string>
+    <string name="status_live_rates">실시간 환율</string>
+    <string name="toggle_dark_mode">다크 모드</string>
+    <string name="toggle_light_mode">라이트 모드</string>
 
-    <!-- Currency Converter Screen -->
-    <string name="select_base_currency">기준 통화 선택</string>
-    <string name="add_target_currency">환전 대상 통화 추가</string>
-    <string name="search_currency_placeholder">통화 검색 (예: KRW, USD, BTC, JPY)</string>
-    <string name="base_currency_label">기준 통화</string>
-    <string name="target_conversions_header">환전 대상 목록</string>
-    <string name="add_target_button">통화 추가</string>
-    <string name="instant_conversion">실시간 환산</string>
-    <string name="last_synced">최근 동기화: %1$s</string>
-    <string name="calculations_completed">%1$d회의 계산이 완료되었습니다!</string>
-    <string name="milestone_satisfaction_msg">CoinBridge는 100% 광고가 없으며 오프라인에서 작동합니다. 여행이나 업무에 도움이 되셨다면 자발적인 후원으로 독립 개발을 응원해 주세요!</string>
-    <string name="shake_detected_toast">흔들기 감지: 통화가 변경되었습니다!</string>
-    <string name="live_rate_trends_card">실시간 환율 추이</string>
+    <!-- Converter -->
+    <string name="select_currency_title">통화 선택</string>
+    <string name="select_base_currency">기준 통화</string>
+    <string name="add_target_currency">대상 추가</string>
+    <string name="search_currency_placeholder">이름, 코드 또는 기호 검색</string>
+    <string name="currency_search_results_count">%1$d개 검색됨</string>
+    <string name="currency_search_empty">\"%1$s\" 검색 결과 없음</string>
+    <string name="currency_search_reset">검색 초기화</string>
+    <string name="filter_all">전체</string>
+    <string name="filter_popular">인기</string>
+    <string name="filter_fiat">법정화폐</string>
+    <string name="filter_crypto">암호화폐</string>
+    <string name="base_currency_label">기준</string>
+    <string name="target_conversions_header">대상 통화</string>
+    <string name="add_target_button">추가</string>
+    <string name="instant_conversion">실시간 환율</string>
+    <string name="last_synced">동기화: %1$s</string>
+    <string name="calculations_completed">%1$d회 계산 완료!</string>
+    <string name="milestone_satisfaction_msg">광고 없음 &amp; 오프라인 지원. 자발적 후원으로 독립 개발을 응원할 수 있습니다.</string>
+    <string name="shake_detected_toast">흔들기 감지: 통화가 전환되었습니다</string>
+    <string name="live_rate_trends_card">실시간 추이</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">24시간 암호화폐 추이</string>
+    <string name="crypto_24h_at_time">24시간 • %1$s</string>
+    <string name="crypto_24h_low">최저: %1$s</string>
+    <string name="crypto_24h_high">최고: %1$s</string>
+    <string name="favorite_saved_toast">저장됨 %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">제거됨 %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">인증 완료 • 저장됨</string>
+    <string name="clip_label_currency">통화 금액</string>
+    <string name="clip_label_unit">단위 값</string>
 
-    <!-- Rate Trends Screen -->
-    <string name="rate_trends_title">과거 환율 추이 분석</string>
-    <string name="historical_rate_label">%1$s ➔ %2$s 과거 환율</string>
-    <string name="fetching_rate_trends">환율 동향을 가져오는 중…</string>
-    <string name="no_historical_data">표시할 과거 데이터가 없습니다</string>
+    <!-- Trends -->
+    <string name="select_from_currency">출발 통화</string>
+    <string name="select_target_currency">대상 통화</string>
+    <string name="time_horizon_label">기간</string>
+    <string name="historical_rate_label">%1$s ➔ %2$s 환율</string>
+    <string name="fetching_rate_trends">추이 불러오는 중…</string>
+    <string name="no_historical_data">데이터가 없습니다</string>
+    <string name="chart_date_inspect">날짜: %1$s</string>
+    <string name="chart_latest_date">최신: %1$s</string>
     <string name="range_7d">7일</string>
     <string name="range_30d">30일</string>
     <string name="range_90d">90일</string>
@@ -54,104 +100,172 @@
     <string name="stat_low">최저: %1$s</string>
     <string name="stat_avg">평균: %1$s</string>
     <string name="stat_high">최고: %1$s</string>
-    <string name="stat_change">변동률</string>
 
-    <!-- Smart Bill Splitter Screen -->
-    <string name="bill_splitter_title">스마트 정산 및 팁 계산기</string>
-    <string name="original_bill_amount">청구 금액</string>
-    <string name="tip_percentage">팁 비율 (%)</string>
-    <string name="split_count">인원 수</string>
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">더치페이 계산기</string>
+    <string name="bill_splitter_subtitle">팁을 더해 금액을 나누고 자국 통화로 변환하세요.</string>
+    <string name="bill_details_header">상세 내역</string>
+    <string name="select_foreign_currency">결제 통화</string>
+    <string name="select_home_currency">자국 통화</string>
+    <string name="original_bill_amount">결제 금액</string>
+    <string name="convert_to_home_label">자국 통화:</string>
+    <string name="tip_percentage">팁</string>
+    <string name="split_count">인원</string>
     <string name="people_count">%1$d명</string>
     <string name="person_single">1명</string>
-    <string name="per_person_label">1인당 부담금</string>
-    <string name="total_bill_incl_tip">총 결제액 (팁 포함):</string>
-    <string name="tip_amount_label">팁 금액 (%1$d%%):</string>
-    <string name="conversion_rate_label">적용 환율:</string>
-    <string name="home_currency_label">자국 통화</string>
-    <string name="foreign_currency_label">현지 통화</string>
+    <string name="split_summary_header">요약</string>
+    <string name="each_person_pays">1인당 금액</string>
+    <string name="total_bill_incl_tip">합계 (팁 포함):</string>
+    <string name="tip_amount_label">팁 (%1$d%%):</string>
+    <string name="conversion_rate_label">환율:</string>
 
-    <!-- Unit Converter Screen -->
-    <string name="unit_converter_title">단위 변환기</string>
-    <string name="category_weight">무게 및 질량</string>
-    <string name="category_length">길이 및 거리</string>
-    <string name="category_volume">부피 및 용량</string>
-    <string name="category_temperature">온도</string>
-    <string name="category_speed">속도</string>
-    <string name="search_unit_placeholder">단위 이름이나 기호 검색…</string>
-    <string name="all_category_equivalents">%1$s 환산 표</string>
-    <string name="tap_to_target_unit">탭하여 대상으로 지정</string>
-    <string name="recent_unit_conversions">최근 단위 변환 기록</string>
-    <string name="no_recent_unit_conversions">최근 변환 기록이 없습니다.</string>
-    <string name="log_unit_conversion">기록에 저장</string>
+    <!-- Unit Converter -->
+    <string name="category_weight">무게</string>
+    <string name="category_length">길이</string>
+    <string name="select_source_unit">기준 (%1$s)</string>
+    <string name="select_target_unit">대상 (%1$s)</string>
+    <string name="search_unit_placeholder">단위 또는 기호 검색</string>
+    <string name="no_matching_units">일치하는 단위가 없습니다</string>
+    <string name="all_category_equivalents">모든 %1$s</string>
+    <string name="tap_to_target_unit">탭하여 선택</string>
+    <string name="recent_unit_conversions">최근 단위</string>
+    <string name="no_recent_unit_conversions">단위 기록이 없습니다.</string>
 
-    <!-- Favorites, History & Security Screen -->
-    <string name="saved_security_title">저장 및 보안</string>
+    <!-- Saved, History & Security -->
     <string name="tab_favorites">즐겨찾기</string>
-    <string name="tab_history">기록</string>
-    <string name="tab_settings">설정</string>
-    <string name="clear_history_dialog_title">모든 변환 기록을 삭제하시겠습니까?</string>
-    <string name="clear_history_dialog_msg">기기에 저장된 모든 통화 및 단위 변환 기록이 영구적으로 제거됩니다.</string>
-    <string name="no_favorite_currencies">즐겨찾는 통화 쌍이 없습니다. 별표 아이콘을 탭하여 추가하세요.</string>
-    <string name="no_favorite_units">즐겨찾는 단위 쌍이 없습니다. 별표 아이콘을 탭하여 추가하세요.</string>
-    <string name="no_currency_history">저장된 통화 변환 기록이 없습니다.</string>
-    <string name="no_unit_history">저장된 단위 변환 기록이 없습니다.</string>
-    <string name="privacy_tagline">100% 광고 없음 • 추적기 없음 • 오프라인 우선</string>
-    <string name="rate_app_btn">앱 평가하기</string>
-    <string name="share_app_btn">공유하기</string>
-    <string name="privacy_biometric_lock">개인정보 보호 및 생체 인식 잠금</string>
-    <string name="secure_financial_logs">금융 기록 및 설정 보호</string>
-    <string name="lock_app_now">지금 앱 잠그기</string>
+    <string name="saved_currency_pairs">저장된 통화</string>
+    <string name="saved_unit_pairs">저장된 단위</string>
+    <string name="currency_history_logs">환율 기록</string>
+    <string name="unit_history_logs">단위 기록</string>
+    <string name="clear_history_dialog_title">기록을 삭제할까요?</string>
+    <string name="clear_history_dialog_msg">저장된 모든 통화 및 단위 기록을 영구 삭제할까요?</string>
+    <string name="history_cleared_toast">기록 삭제됨</string>
+    <string name="no_favorite_currencies">즐겨찾는 통화 쌍이 없습니다.</string>
+    <string name="no_favorite_units">즐겨찾는 단위가 없습니다.</string>
+    <string name="no_currency_history">환율 기록이 없습니다.</string>
+    <string name="no_unit_history">단위 기록이 없습니다.</string>
+    <string name="privacy_tagline">광고 없음 • 추적 없음 • 오프라인</string>
+    <string name="rate_app_btn">평가</string>
+    <string name="share_app_btn">공유</string>
+    <string name="privacy_biometric_lock">생체인증 잠금</string>
+    <string name="secure_financial_logs">앱 및 기록 잠금</string>
+    <string name="lock_app_now">지금 잠금</string>
 
-    <!-- Biometric Lock Screen -->
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">잠금 켜기</string>
+    <string name="biometric_enable_subtitle">생체인증으로 앱 잠금 활성화</string>
+    <string name="biometric_enabled_toast">생체인증 잠금 활성화됨</string>
+    <string name="biometric_configure_toast">저장됨 탭에서 생체인증을 설정하세요</string>
+    <string name="biometric_open_settings_toast">보안 설정에서 생체인증을 등록하세요</string>
+    <string name="biometric_not_enrolled_session_toast">등록된 생체인증 없음 — 잠금 해제됨</string>
+    <string name="biometric_confirm_delete_title">삭제 확인</string>
+    <string name="biometric_confirm_delete_subtitle">기록을 삭제하려면 인증하세요</string>
+    <string name="biometric_confirm_delete_desc">금융 기록을 안전하게 보호합니다</string>
+    <string name="biometric_auth_error_toast">인증 오류: %1$s</string>
+    <string name="biometric_verify_error_toast">확인 실패: %1$s</string>
     <string name="app_locked_title">CoinBridge 잠김</string>
-    <string name="app_locked_subtitle">환율 정보와 금융 기록을 보려면 인증하세요</string>
-    <string name="unlock_biometrics_btn">생체 인식으로 잠금 해제</string>
-    <string name="use_passcode_btn">기기 비밀번호 / PIN 사용</string>
+    <string name="app_locked_subtitle">지문 또는 얼굴 인식으로 잠금 해제</string>
+    <string name="biometric_prompt_default_title">CoinBridge 잠금 해제</string>
+    <string name="biometric_prompt_default_desc">계속하려면 인증하세요</string>
+    <string name="unlock_biometrics_btn">잠금 해제</string>
+    <string name="use_passcode_btn">PIN / 비밀번호 사용</string>
+    <string name="biometric_enroll_settings_btn">생체인증 설정</string>
+    <string name="biometric_history_locked_title">기록 보호됨</string>
+    <string name="biometric_history_locked_desc">잠금을 해제해 %1$d개 기록 보기.</string>
+    <string name="biometric_unlock_history_btn">기록 잠금 해제</string>
+    <string name="biometric_lock_history_btn">기록 잠금</string>
+    <string name="biometric_sensitive_title">변환 확인</string>
+    <string name="biometric_sensitive_subtitle">%1$s %2$s 생체인증 확인</string>
+    <string name="biometric_sensitive_badge">보호됨</string>
+    <string name="biometric_verified_badge">인증됨</string>
+    <string name="biometric_protect_history_label">기록 보호</string>
+    <string name="biometric_protect_history_desc">기록 열람 시 생체인증 요구</string>
+    <string name="biometric_protect_sensitive_label">민감 변환 보호</string>
+    <string name="biometric_protect_sensitive_desc">1,000 이상 또는 암호화폐 확인</string>
+    <string name="biometric_status_ready">지문 / 얼굴 &amp; PIN 준비됨</string>
+    <string name="biometric_status_pin_only">PIN 준비됨 (설정에서 생체인증 등록)</string>
+    <string name="biometric_status_none">기기에 잠금이 설정되지 않음</string>
+    <string name="biometric_status_no_hw">생체 센서 없음; PIN을 설정하세요</string>
+    <string name="biometric_status_hw_unavailable">센서를 일시적으로 사용할 수 없음</string>
+    <string name="biometric_status_update_req">보안 업데이트 필요</string>
+    <string name="biometric_status_unavailable">생체인증 사용 불가</string>
 
-    <!-- Shake Sensitivity Controller -->
-    <string name="shake_gesture_title">흔들기 제스처</string>
-    <string name="shake_gesture_subtitle">기기를 흔들어 기준 통화 빠르게 맞바꾸기</string>
-    <string name="shake_sensitivity_label">민감도: %1$s</string>
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">흔들어 전환</string>
+    <string name="shake_gesture_subtitle">기기를 흔들어 통화를 전환합니다</string>
+    <string name="shake_sensitivity_label">감도: %1$s</string>
     <string name="shake_tier_high">높음</string>
-    <string name="shake_tier_high_desc">가벼운 손목 스냅으로 작동</string>
-    <string name="shake_tier_standard">표준</string>
-    <string name="shake_tier_standard_desc">적당한 손 흔들기</string>
+    <string name="shake_tier_high_desc">가벼운 손목 흔들기</string>
+    <string name="shake_tier_standard">보통</string>
+    <string name="shake_tier_standard_desc">일반적인 흔들기</string>
     <string name="shake_tier_low">낮음</string>
-    <string name="shake_tier_low_desc">강한 흔들기 (주머니 오작동 방지)</string>
-    <string name="shake_preset_gentle">부드럽게 (1.8g)</string>
-    <string name="shake_preset_normal">표준 (2.5g)</string>
-    <string name="shake_preset_firm">강하게 (3.5g)</string>
+    <string name="shake_tier_low_desc">강한 흔들기 (오작동 방지)</string>
+    <string name="shake_preset_gentle">약함</string>
+    <string name="shake_preset_normal">보통</string>
+    <string name="shake_preset_firm">강함</string>
 
-    <!-- Support Development & In-App Purchases -->
-    <string name="support_development_title">개발 후원하기</string>
+    <!-- Support & Billing -->
+    <string name="support_development_title">후원</string>
     <string name="support_coinbridge_header">CoinBridge 후원</string>
-    <string name="support_development_desc">100% 무광고, 개인정보 보호 및 오프라인 작동. 여러분의 후원으로 독립 개발이 지속됩니다.</string>
-    <string name="active_supporter_badge">활동 후원자 (%1$s)</string>
-    <string name="supporter_thank_you">진심으로 감사드립니다! 모든 후원 알림이 비활성화되었습니다.</string>
-    <string name="google_play_purchase_title">Google Play 인앱 구매</string>
-    <string name="native_play_billing">Google Play 공식 결제</string>
-    <string name="paypal_support_title">PayPal 및 QR 코드</string>
-    <string name="scan_with_camera">카메라 또는 PayPal 앱으로 스캔</string>
-    <string name="open_paypal">PayPal 열기</string>
-    <string name="kofi_support_title">Ko-fi로 커피 한 잔 선물하기</string>
-    <string name="kofi_support_desc">인디 및 오픈소스 개발자를 위한 직접 후원 창구.</string>
-    <string name="open_kofi">Ko-fi 페이지 열기</string>
-    <string name="copy_kofi_link">Ko-fi 링크 복사</string>
-    <string name="tier_coffee">커피 한 잔 ($1.99)</string>
-    <string name="tier_supporter">서포터 등급 ($4.99)</string>
-    <string name="tier_pro">프로 스폰서 ($9.99)</string>
-    <string name="tier_champion">챔피언 스폰서 ($19.99)</string>
+    <string name="support_development_desc">광고 없음, 안전, 오프라인. 자발적 후원으로 운영됩니다.</string>
+    <string name="support_card_supporter_desc">감사합니다! 후원 덕분에 광고 없이 안전하게 운영됩니다.</string>
+    <string name="support_card_prompt_desc">광고 및 추적 없음. 자발적 후원으로 환율과 기능을 유지합니다.</string>
+    <string name="support_card_cta_supporter">후원자 옵션</string>
+    <string name="support_card_cta_tip">후원 / 팁</string>
+    <string name="supporter_badge_short">후원자</string>
+    <string name="active_supporter_badge">후원자 (%1$s)</string>
+    <string name="supporter_thank_you">감사합니다! 후원 안내가 비활성화되었습니다.</string>
+    <string name="support_hero_supporter_title">감사합니다!</string>
+    <string name="support_hero_supporter_sub">등급: %1$s</string>
+    <string name="support_hero_sub">빠르고 광고 없는 CoinBridge 유지하기</string>
+    <string name="support_hero_body">광고와 데이터 수집이 전혀 없는 독립 오프라인 변환기입니다.</string>
+    <string name="badge_ad_free">광고 없음</string>
+    <string name="badge_zero_trackers">추적 없음</string>
+    <string name="badge_offline_first">오프라인</string>
+    <string name="google_play_purchase_title">Google Play 등급</string>
+    <string name="native_play_billing">Google Play 결제</string>
+    <string name="billing_unavailable_toast">Google Play 결제를 사용할 수 없습니다.</string>
+    <string name="tip_via_play_btn">%1$s 후원</string>
+    <string name="tier_1_title">에스프레소</string>
+    <string name="tier_1_desc">인디 개발자를 위한 응원.</string>
+    <string name="tier_2_title">커피 &amp; 도넛</string>
+    <string name="tier_2_desc">업데이트와 버그 수정 지원.</string>
+    <string name="tier_3_title">개발 연료</string>
+    <string name="tier_3_desc">API 및 새 기능 개발 지원.</string>
+    <string name="tier_4_title">플래티넘</string>
+    <string name="tier_4_desc">광고 없는 소프트웨어 후원.</string>
+    <string name="tier_supporter_fallback">후원자</string>
+    <string name="faq_header">자주 묻는 질문</string>
+    <string name="faq_q1">후원해야 열리는 기능이 있나요?</string>
+    <string name="faq_a1">아니요. 모든 기능은 누구나 무료로 이용할 수 있습니다.</string>
+    <string name="faq_q2">후원하면 무엇이 달라지나요?</string>
+    <string name="faq_a2">후원자 배지가 표시되고 후원 안내가 숨겨집니다.</string>
 
-    <!-- Engagement Dialogs: Rating & Sharing -->
-    <string name="rating_dialog_title">%1$s 앱이 마음에 드시나요?</string>
-    <string name="rating_dialog_question">환율 계산과 일상 업무에 도움이 되고 있나요?</string>
-    <string name="rating_dialog_positive">네, 아주 좋아요! 👍</string>
-    <string name="rating_dialog_feedback">개선이 필요해요 💬</string>
-    <string name="share_dialog_title">친구에게 %1$s 공유하기</string>
-    <string name="share_dialog_msg">%1$s는 광고가 없고 오프라인에서도 작동하며 개인정보를 철저히 보호합니다. 친구나 동료에게 추천해 보세요!</string>
-    <string name="share_dialog_confirm">지금 공유하기 🚀</string>
+    <!-- Milestones -->
+    <string name="milestone_10_title">10회 변환 달성!</string>
+    <string name="milestone_10_desc">10회 변환을 완료했습니다. 자발적 후원으로 광고 없는 앱을 응원하세요.</string>
+    <string name="milestone_25_title">25회 변환 달성!</string>
+    <string name="milestone_25_desc">25회 변환을 완료했습니다. 빠르고 안전한 CoinBridge를 응원해 주세요.</string>
+    <string name="milestone_50_title">50회 변환 달성!</string>
+    <string name="milestone_50_desc">50회 변환 달성! 후원으로 앞으로의 업데이트를 응원해 주세요.</string>
 
-    <!-- Quick Glance Widget Preview -->
-    <string name="glance_widget_preview">Android 12+ 퀵 위젯</string>
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">%1$s, 만족하시나요?</string>
+    <string name="rating_dialog_question">변환 작업에 도움이 되고 있나요?</string>
+    <string name="rating_dialog_positive">최고예요!</string>
+    <string name="rating_dialog_feedback">아쉬워요</string>
+    <string name="rating_thanks_toast">%1$s 평가에 감사드립니다!</string>
+    <string name="rating_feedback_toast">감사합니다! 계속 개선하겠습니다.</string>
+    <string name="share_dialog_title">%1$s 공유할까요?</string>
+    <string name="share_dialog_msg">광고 없는 오프라인 프라이빗 앱. 친구에게 %1$s를 공유하세요!</string>
+    <string name="share_dialog_confirm">공유</string>
+    <string name="share_intent_subject">CoinBridge 변환기</string>
+    <string name="share_intent_text">광고 없는 오프라인 환율 및 단위 변환기 CoinBridge를 사용해 보세요!</string>
+    <string name="share_chooser_title">CoinBridge 공유</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">빠른 위젯</string>
+    <string name="glance_widget_offline">오프라인</string>
+    <string name="glance_widget_live">실시간</string>
     <string name="glance_widget_sync">위젯 동기화</string>
 </resources>

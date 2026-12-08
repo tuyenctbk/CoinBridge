@@ -1,157 +1,271 @@
 <resources>
-    <!-- App Platform & Identity -->
+    <!-- App Identity & Splash -->
     <string name="app_name">CoinBridge</string>
-    <string name="splash_tagline">محول عملات ووحدات سريع، دون اتصال وآمن</string>
-    <string name="splash_loading">جارٍ تحميل أحدث أسعار الصرف…</string>
+    <string name="splash_tagline">تحويل عملات خاص وبدون إنترنت</string>
+    <string name="splash_loading">جاري تحميل الأسعار…</string>
 
-    <!-- Navigation Tabs -->
+    <!-- Onboarding -->
+    <string name="onboarding_skip">تخطي</string>
+    <string name="onboarding_next">التالي</string>
+    <string name="onboarding_get_started">ابدأ الآن</string>
+    <string name="onboarding_badge_1">عملات وكريبتو</string>
+    <string name="onboarding_title_1">أسعار مباشرة ومخطط 24 ساعة</string>
+    <string name="onboarding_desc_1">حوّل العملات العالمية والرقمية مع مخطط 24 ساعة وبحث فوري.</string>
+    <string name="onboarding_badge_2">يعمل دون إنترنت</string>
+    <string name="onboarding_title_2">حاسبة، فواتير ووحدات</string>
+    <string name="onboarding_desc_2">قسّم الفواتير مع الإكرامية، وحوّل الوحدات واحسب دون إنترنت.</string>
+    <string name="onboarding_badge_3">خصوصية حيوية</string>
+    <string name="onboarding_title_3">قفل البصمة والوجه</string>
+    <string name="onboarding_desc_3">احمِ التحويلات الحساسة والسجل بالبصمة مع الوضع الفاتح والداكن.</string>
+    <string name="replay_onboarding_btn">دليل البداية</string>
+
+    <!-- Navigation -->
     <string name="tab_currency">العملات</string>
     <string name="tab_unit">الوحدات</string>
-    <string name="tab_bill_splitter">تقسيم الفاتورة</string>
-    <string name="tab_rate_trends">المؤشرات</string>
-    <string name="tab_saved">المحفوظات والأمان</string>
+    <string name="tab_bill_splitter">الفواتير</string>
+    <string name="tab_rate_trends">الاتجاهات</string>
+    <string name="tab_saved">المحفوظات</string>
 
-    <!-- General Actions & Labels -->
+    <!-- Common Actions & Status -->
     <string name="action_back">رجوع</string>
     <string name="action_close">إغلاق</string>
     <string name="action_cancel">إلغاء</string>
-    <string name="action_save">حفظ</string>
     <string name="action_clear">مسح</string>
     <string name="action_clear_all">مسح الكل</string>
     <string name="action_copy">نسخ</string>
-    <string name="action_copied">تم النسخ إلى الحافظة</string>
+    <string name="action_copied_value">تم نسخ %1$s</string>
     <string name="action_search">بحث</string>
-    <string name="action_sync">مزامنة</string>
-    <string name="action_settings">الإعدادات</string>
-    <string name="action_maybe_later">ربما لاحقاً</string>
-    <string name="action_say_thanks">دعم التطوير</string>
+    <string name="action_sync">تحديث</string>
+    <string name="action_swap">تبديل</string>
+    <string name="action_remove">إزالة</string>
+    <string name="action_dismiss">تجاهل</string>
+    <string name="action_keypad">لوحة الأرقام</string>
+    <string name="action_decrease">إنقاص</string>
+    <string name="action_increase">زيادة</string>
+    <string name="action_unstar">إزالة من المفضلة</string>
+    <string name="action_maybe_later">لاحقًا</string>
+    <string name="action_say_thanks">دعم</string>
     <string name="status_offline">غير متصل</string>
     <string name="status_online">متصل</string>
+    <string name="status_offline_cached">ذاكرة مؤقتة</string>
+    <string name="status_live_rates">أسعار مباشرة</string>
+    <string name="toggle_dark_mode">الوضع الداكن</string>
+    <string name="toggle_light_mode">الوضع الفاتح</string>
 
-    <!-- Currency Converter Screen -->
-    <string name="select_base_currency">اختر العملة الأساسية</string>
-    <string name="add_target_currency">إضافة عملة التحويل</string>
-    <string name="search_currency_placeholder">ابحث عن عملة (مثل USD، EUR، SAR، BTC)</string>
-    <string name="base_currency_label">العملة الأساسية</string>
-    <string name="target_conversions_header">عملات التحويل</string>
-    <string name="add_target_button">إضافة عملة</string>
-    <string name="instant_conversion">تحويل فوري</string>
-    <string name="last_synced">آخر مزامنة: %1$s</string>
-    <string name="calculations_completed">تم إكمال %1$d عملية حسابية!</string>
-    <string name="milestone_satisfaction_msg">تطبيق CoinBridge خالٍ تماماً من الإعلانات ويعمل دون اتصال. إذا كان يساعدك في رحلاتك وحساباتك، فإن دعمك المستقل يضمن استمرارية التطوير!</string>
-    <string name="shake_detected_toast">تم الكشف عن الهز: تم تبديل العملات!</string>
-    <string name="live_rate_trends_card">مؤشرات أسعار الصرف الحية</string>
+    <!-- Converter -->
+    <string name="select_currency_title">اختر العملة</string>
+    <string name="select_base_currency">العملة الأساسية</string>
+    <string name="add_target_currency">إضافة عملة</string>
+    <string name="search_currency_placeholder">ابحث بالاسم أو الرمز</string>
+    <string name="currency_search_results_count">تم العثور على %1$d</string>
+    <string name="currency_search_empty">لا نتائج لـ \"%1$s\"</string>
+    <string name="currency_search_reset">مسح البحث</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_popular">شائع</string>
+    <string name="filter_fiat">ورقية</string>
+    <string name="filter_crypto">رقمية</string>
+    <string name="base_currency_label">الأساس</string>
+    <string name="target_conversions_header">التحويلات</string>
+    <string name="add_target_button">إضافة</string>
+    <string name="instant_conversion">سعر فوري</string>
+    <string name="last_synced">التحديث: %1$s</string>
+    <string name="calculations_completed">تم إتمام %1$d عملية!</string>
+    <string name="milestone_satisfaction_msg">بدون إعلانات ويعمل دون إنترنت. التبرعات الطوعية تدعم التطوير المستقل.</string>
+    <string name="shake_detected_toast">اهتزاز: تم تبديل العملات</string>
+    <string name="live_rate_trends_card">اتجاهات مباشرة</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">اتجاه الكريبتو 24 ساعة</string>
+    <string name="crypto_24h_at_time">24س • %1$s</string>
+    <string name="crypto_24h_low">أدنى: %1$s</string>
+    <string name="crypto_24h_high">أعلى: %1$s</string>
+    <string name="favorite_saved_toast">تم حفظ %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">تمت إزالة %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">تم التحقق • تم الحفظ</string>
+    <string name="clip_label_currency">قيمة العملة</string>
+    <string name="clip_label_unit">قيمة الوحدة</string>
 
-    <!-- Rate Trends Screen -->
-    <string name="rate_trends_title">سجل اتجاهات أسعار الصرف</string>
-    <string name="historical_rate_label">السعر التاريخي %1$s ➔ %2$s</string>
-    <string name="fetching_rate_trends">جارٍ جلب بيانات الأسعار…</string>
-    <string name="no_historical_data">لا تتوفر بيانات تاريخية</string>
-    <string name="range_7d">7 أيام</string>
-    <string name="range_30d">30 يوماً</string>
-    <string name="range_90d">90 يوماً</string>
-    <string name="range_1y">سنة</string>
+    <!-- Trends -->
+    <string name="select_from_currency">من عملة</string>
+    <string name="select_target_currency">إلى عملة</string>
+    <string name="time_horizon_label">الفترة</string>
+    <string name="historical_rate_label">سعر %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">جاري تحميل الاتجاهات…</string>
+    <string name="no_historical_data">لا توجد بيانات</string>
+    <string name="chart_date_inspect">التاريخ: %1$s</string>
+    <string name="chart_latest_date">الأحدث: %1$s</string>
+    <string name="range_7d">7ي</string>
+    <string name="range_30d">30ي</string>
+    <string name="range_90d">90ي</string>
+    <string name="range_1y">1س</string>
     <string name="stat_low">أدنى: %1$s</string>
     <string name="stat_avg">متوسط: %1$s</string>
     <string name="stat_high">أعلى: %1$s</string>
-    <string name="stat_change">التغير</string>
 
-    <!-- Smart Bill Splitter Screen -->
-    <string name="bill_splitter_title">تقسيم الفاتورة وحساب الإكرامية</string>
-    <string name="original_bill_amount">مبلغ الفاتورة الأصلي</string>
-    <string name="tip_percentage">نسبة الإكرامية (%)</string>
-    <string name="split_count">التقسيم بين</string>
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">تقسيم الفاتورة</string>
+    <string name="bill_splitter_subtitle">قسّم الفاتورة وأضف الإكرامية وحوّل لعملتك.</string>
+    <string name="bill_details_header">تفاصيل الفاتورة</string>
+    <string name="select_foreign_currency">عملة الفاتورة</string>
+    <string name="select_home_currency">عملتك المحلية</string>
+    <string name="original_bill_amount">المبلغ</string>
+    <string name="convert_to_home_label">عملتك المحلية:</string>
+    <string name="tip_percentage">الإكرامية</string>
+    <string name="split_count">التقسيم</string>
     <string name="people_count">%1$d أشخاص</string>
     <string name="person_single">شخص واحد</string>
-    <string name="per_person_label">لكل شخص</string>
-    <string name="total_bill_incl_tip">الإجمالي (شامل الإكرامية):</string>
-    <string name="tip_amount_label">مبلغ الإكرامية (%1$d%%):</string>
-    <string name="conversion_rate_label">سعر التحويل:</string>
-    <string name="home_currency_label">العملة المحلية</string>
-    <string name="foreign_currency_label">العملة الأجنبية</string>
+    <string name="split_summary_header">الملخص</string>
+    <string name="each_person_pays">لكل شخص</string>
+    <string name="total_bill_incl_tip">الإجمالي (مع الإكرامية):</string>
+    <string name="tip_amount_label">الإكرامية (%1$d%%):</string>
+    <string name="conversion_rate_label">سعر الصرف:</string>
 
-    <!-- Unit Converter Screen -->
-    <string name="unit_converter_title">محول الوحدات</string>
-    <string name="category_weight">الوزن والكتلة</string>
-    <string name="category_length">الطول والمسافة</string>
-    <string name="category_volume">الحجم والسعة</string>
-    <string name="category_temperature">درجة الحرارة</string>
-    <string name="category_speed">السرعة</string>
-    <string name="search_unit_placeholder">ابحث عن وحدة بالاسم أو الرمز…</string>
-    <string name="all_category_equivalents">جميع مكافئات %1$s</string>
-    <string name="tap_to_target_unit">المس لتعيين كوحدة مستهدفة</string>
-    <string name="recent_unit_conversions">التحويلات الأخيرة</string>
-    <string name="no_recent_unit_conversions">لا توجد تحويلات سابقة مسجلة.</string>
-    <string name="log_unit_conversion">حفظ في السجل</string>
+    <!-- Unit Converter -->
+    <string name="category_weight">الوزن</string>
+    <string name="category_length">الطول</string>
+    <string name="select_source_unit">المصدر (%1$s)</string>
+    <string name="select_target_unit">الهدف (%1$s)</string>
+    <string name="search_unit_placeholder">ابحث عن وحدة أو رمز</string>
+    <string name="no_matching_units">لا توجد وحدات مطابقة</string>
+    <string name="all_category_equivalents">كل %1$s</string>
+    <string name="tap_to_target_unit">انقر للاختيار</string>
+    <string name="recent_unit_conversions">الوحدات الأخيرة</string>
+    <string name="no_recent_unit_conversions">لا يوجد سجل وحدات بعد.</string>
 
-    <!-- Favorites, History & Security Screen -->
-    <string name="saved_security_title">المحفوظات والأمان</string>
+    <!-- Saved, History & Security -->
     <string name="tab_favorites">المفضلة</string>
-    <string name="tab_history">السجل</string>
-    <string name="tab_settings">الإعدادات</string>
-    <string name="clear_history_dialog_title">مسح كل سجل التحويلات؟</string>
-    <string name="clear_history_dialog_msg">سيؤدي هذا إلى حذف جميع سجلات تحويل العملات والوحدات المحفوظة على جهازك نهائياً.</string>
-    <string name="no_favorite_currencies">لا توجد أزواج عملات مفضلة. اضغط على النجمة لحفظ زوج عملات.</string>
-    <string name="no_favorite_units">لا توجد وحدات مفضلة. اضغط على النجمة لحفظ تحويل.</string>
-    <string name="no_currency_history">لا توجد تحويلات عملات مسجلة.</string>
-    <string name="no_unit_history">لا توجد تحويلات وحدات مسجلة.</string>
-    <string name="privacy_tagline">100% خالٍ من الإعلانات • بدون تتبع • دون اتصال أولاً</string>
-    <string name="rate_app_btn">تقييم التطبيق</string>
+    <string name="saved_currency_pairs">العملات المحفوظة</string>
+    <string name="saved_unit_pairs">الوحدات المحفوظة</string>
+    <string name="currency_history_logs">سجل العملات</string>
+    <string name="unit_history_logs">سجل الوحدات</string>
+    <string name="clear_history_dialog_title">مسح السجل؟</string>
+    <string name="clear_history_dialog_msg">هل تريد حذف جميع سجلات العملات والوحدات نهائيًا؟</string>
+    <string name="history_cleared_toast">تم مسح السجل</string>
+    <string name="no_favorite_currencies">لا توجد أزواج مفضلة بعد.</string>
+    <string name="no_favorite_units">لا توجد وحدات مفضلة بعد.</string>
+    <string name="no_currency_history">لا يوجد سجل عملات بعد.</string>
+    <string name="no_unit_history">لا يوجد سجل وحدات بعد.</string>
+    <string name="privacy_tagline">بدون إعلانات • دون تتبع • أوفلاين</string>
+    <string name="rate_app_btn">تقييم</string>
     <string name="share_app_btn">مشاركة</string>
-    <string name="privacy_biometric_lock">الخصوصية والقفل البيومتري</string>
-    <string name="secure_financial_logs">حماية السجلات المالية والإعدادات</string>
-    <string name="lock_app_now">قفل التطبيق الآن</string>
+    <string name="privacy_biometric_lock">القفل الحيوي</string>
+    <string name="secure_financial_logs">قفل التطبيق والسجلات</string>
+    <string name="lock_app_now">اقفل الآن</string>
 
-    <!-- Biometric Lock Screen -->
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">تفعيل القفل</string>
+    <string name="biometric_enable_subtitle">تحقق بالبصمة لتفعيل قفل التطبيق</string>
+    <string name="biometric_enabled_toast">تم تفعيل القفل الحيوي</string>
+    <string name="biometric_configure_toast">اضبط القياسات الحيوية في المحفوظات</string>
+    <string name="biometric_open_settings_toast">افتح إعدادات الأمان للتسجيل</string>
+    <string name="biometric_not_enrolled_session_toast">لا توجد بصمة مسجلة — تم الفتح</string>
+    <string name="biometric_confirm_delete_title">تأكيد الحذف</string>
+    <string name="biometric_confirm_delete_subtitle">تحقق لمسح السجل</string>
+    <string name="biometric_confirm_delete_desc">يحمي سجلاتك المالية</string>
+    <string name="biometric_auth_error_toast">خطأ مصادقة: %1$s</string>
+    <string name="biometric_verify_error_toast">فشل التحقق: %1$s</string>
     <string name="app_locked_title">CoinBridge مقفل</string>
-    <string name="app_locked_subtitle">يرجى تأكيد الهوية للوصول إلى أسعار الصرف والسجلات</string>
-    <string name="unlock_biometrics_btn">فتح القفل بالبصمة / الوجه</string>
-    <string name="use_passcode_btn">استخدام رمز مرور الجهاز</string>
+    <string name="app_locked_subtitle">استخدم البصمة أو الوجه للفتح</string>
+    <string name="biometric_prompt_default_title">فتح CoinBridge</string>
+    <string name="biometric_prompt_default_desc">تحقق للمتابعة</string>
+    <string name="unlock_biometrics_btn">فتح القفل</string>
+    <string name="use_passcode_btn">استخدام رمز PIN</string>
+    <string name="biometric_enroll_settings_btn">إعداد البصمة</string>
+    <string name="biometric_history_locked_title">السجل محمي</string>
+    <string name="biometric_history_locked_desc">افتح القفل لعرض %1$d سجل.</string>
+    <string name="biometric_unlock_history_btn">فتح السجل</string>
+    <string name="biometric_lock_history_btn">قفل السجل</string>
+    <string name="biometric_sensitive_title">تأكيد التحويل</string>
+    <string name="biometric_sensitive_subtitle">أكّد %1$s %2$s بالبصمة</string>
+    <string name="biometric_sensitive_badge">محمي</string>
+    <string name="biometric_verified_badge">تم التحقق</string>
+    <string name="biometric_protect_history_label">حماية السجل</string>
+    <string name="biometric_protect_history_desc">طلب البصمة لعرض السجل</string>
+    <string name="biometric_protect_sensitive_label">حارس العمليات الحساسة</string>
+    <string name="biometric_protect_sensitive_desc">تحقق لـ ≥1,000 أو الكريبتو</string>
+    <string name="biometric_status_ready">البصمة / الوجه وPIN جاهزة</string>
+    <string name="biometric_status_pin_only">PIN جاهز (سجّل البصمة بالإعدادات)</string>
+    <string name="biometric_status_none">لا يوجد قفل على الجهاز</string>
+    <string name="biometric_status_no_hw">لا يوجد مستشعر حيوي؛ ضع رمز PIN</string>
+    <string name="biometric_status_hw_unavailable">المستشعر غير متاح مؤقتًا</string>
+    <string name="biometric_status_update_req">مطلوب تحديث أمني</string>
+    <string name="biometric_status_unavailable">القياسات الحيوية غير متاحة</string>
 
-    <!-- Shake Sensitivity Controller -->
-    <string name="shake_gesture_title">إيماءة هز الجهاز</string>
-    <string name="shake_gesture_subtitle">هز الهاتف لتبديل العملة الأساسية بسرعة</string>
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">هزّ للتبديل</string>
+    <string name="shake_gesture_subtitle">هزّ الجهاز لتبديل العملات</string>
     <string name="shake_sensitivity_label">الحساسية: %1$s</string>
     <string name="shake_tier_high">عالية</string>
-    <string name="shake_tier_high_desc">تستجيب لحركة خفيفة من المعصم</string>
+    <string name="shake_tier_high_desc">حركة خفيفة للمعصم</string>
     <string name="shake_tier_standard">قياسية</string>
-    <string name="shake_tier_standard_desc">هز يدوي معتدل</string>
+    <string name="shake_tier_standard_desc">هزّة عادية باليد</string>
     <string name="shake_tier_low">منخفضة</string>
-    <string name="shake_tier_low_desc">هز قوي (يمنع التفعيل الخاطئ في الجيب)</string>
-    <string name="shake_preset_gentle">خفيف (1.8g)</string>
-    <string name="shake_preset_normal">معتدل (2.5g)</string>
-    <string name="shake_preset_firm">قوي (3.5g)</string>
+    <string name="shake_tier_low_desc">هزّة قوية (تفعيل خاطئ أقل)</string>
+    <string name="shake_preset_gentle">خفيفة</string>
+    <string name="shake_preset_normal">عادية</string>
+    <string name="shake_preset_firm">قوية</string>
 
-    <!-- Support Development & In-App Purchases -->
-    <string name="support_development_title">دعم تطوير التطبيق</string>
-    <string name="support_coinbridge_header">دعم CoinBridge</string>
-    <string name="support_development_desc">100% خالٍ من الإعلانات، آمن ومتاح دون اتصال. دعمكم يجعل التطوير المستقل ممكناً.</string>
-    <string name="active_supporter_badge">داعم نشط (%1$s)</string>
-    <string name="supporter_thank_you">شكراً جزيلاً لك! تم إيقاف جميع إشعارات الدعم نهائياً.</string>
-    <string name="google_play_purchase_title">الشراء عبر Google Play</string>
-    <string name="native_play_billing">نظام الفوترة الرسمي من Google Play</string>
-    <string name="paypal_support_title">PayPal ورمز الاستجابة السريعة (QR)</string>
-    <string name="scan_with_camera">امسح بالكاميرا أو تطبيق PayPal</string>
-    <string name="open_paypal">فتح PayPal</string>
-    <string name="kofi_support_title">ادعمني بفنجان قهوة على Ko-fi</string>
-    <string name="kofi_support_desc">دعم مباشر للمطورين المستقلين ومفتوحي المصدر.</string>
-    <string name="open_kofi">فتح صفحة Ko-fi</string>
-    <string name="copy_kofi_link">نسخ رابط Ko-fi</string>
-    <string name="tier_coffee">فنجان قهوة ($1.99)</string>
-    <string name="tier_supporter">مستوى الداعم ($4.99)</string>
-    <string name="tier_pro">راعٍ محترف ($9.99)</string>
-    <string name="tier_champion">الراعي البطل ($19.99)</string>
+    <!-- Support & Billing -->
+    <string name="support_development_title">الدعم</string>
+    <string name="support_coinbridge_header">ادعم CoinBridge</string>
+    <string name="support_development_desc">بلا إعلانات، خاص ويعمل دون إنترنت. بدعم تبرعاتكم الطوعية.</string>
+    <string name="support_card_supporter_desc">شكرًا لك! دعمك يُبقي CoinBridge خاصًا وبلا إعلانات.</string>
+    <string name="support_card_prompt_desc">بلا إعلانات أو تتبع. التبرعات تساعد في تحديث الأسعار والميزات.</string>
+    <string name="support_card_cta_supporter">خيارات الداعم</string>
+    <string name="support_card_cta_tip">دعم / تبرع</string>
+    <string name="supporter_badge_short">داعم</string>
+    <string name="active_supporter_badge">داعم (%1$s)</string>
+    <string name="supporter_thank_you">شكرًا! تم إيقاف رسائل الدعم.</string>
+    <string name="support_hero_supporter_title">شكرًا جزيلًا!</string>
+    <string name="support_hero_supporter_sub">الفئة: %1$s</string>
+    <string name="support_hero_sub">أبقِ CoinBridge سريعًا وبلا إعلانات</string>
+    <string name="support_hero_body">محول مستقل يعمل دون إنترنت وبلا إعلانات أو جمع بيانات.</string>
+    <string name="badge_ad_free">بلا إعلانات</string>
+    <string name="badge_zero_trackers">بلا تتبع</string>
+    <string name="badge_offline_first">أوفلاين</string>
+    <string name="google_play_purchase_title">فئات Google Play</string>
+    <string name="native_play_billing">فوترة Google Play</string>
+    <string name="billing_unavailable_toast">فوترة Google Play غير متاحة.</string>
+    <string name="tip_via_play_btn">تبرع %1$s</string>
+    <string name="tier_1_title">إسبريسو</string>
+    <string name="tier_1_desc">دفعة سريعة للمطور المستقل.</string>
+    <string name="tier_2_title">قهوة ودونات</string>
+    <string name="tier_2_desc">يدعم التحديثات والإصلاحات.</string>
+    <string name="tier_3_title">وقود التطوير</string>
+    <string name="tier_3_desc">يدعم APIs والميزات الجديدة.</string>
+    <string name="tier_4_title">بلاتيني</string>
+    <string name="tier_4_desc">يرعى برامج بلا إعلانات.</string>
+    <string name="tier_supporter_fallback">داعم</string>
+    <string name="faq_header">الأسئلة الشائعة</string>
+    <string name="faq_q1">هل هناك ميزات مدفوعة؟</string>
+    <string name="faq_a1">لا. كل الميزات مجانية للجميع.</string>
+    <string name="faq_q2">ماذا يمنح التبرع؟</string>
+    <string name="faq_a2">يفتح شارة الداعم ويخفي تذكيرات الدعم.</string>
 
-    <!-- Engagement Dialogs: Rating & Sharing -->
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 تحويلات!</string>
+    <string name="milestone_10_desc">أكملت 10 تحويلات. التبرعات تُبقي CoinBridge بلا إعلانات.</string>
+    <string name="milestone_25_title">25 تحويلاً!</string>
+    <string name="milestone_25_desc">أكملت 25 تحويلاً. ساعد في إبقاء CoinBridge سريعًا وخاصًا.</string>
+    <string name="milestone_50_title">50 تحويلاً!</string>
+    <string name="milestone_50_desc">أكملت 50 تحويلاً! اترك تبرعًا لدعم التحديثات القادمة.</string>
+
+    <!-- Engagement Dialogs -->
     <string name="rating_dialog_title">هل يعجبك %1$s؟</string>
-    <string name="rating_dialog_question">هل تجد التطبيق مفيداً لتحويلاتك وحساباتك اليومية؟</string>
-    <string name="rating_dialog_positive">نعم، رائع جداً! 👍</string>
-    <string name="rating_dialog_feedback">يحتاج تحسينات 💬</string>
-    <string name="share_dialog_title">مشاركة %1$s مع الأصدقاء؟</string>
-    <string name="share_dialog_msg">%1$s خالٍ من الإعلانات، يعمل دون إنترنت ويحترم خصوصيتك بالكامل. شاركه مع عائلتك وزملائك!</string>
-    <string name="share_dialog_confirm">مشاركة الآن 🚀</string>
+    <string name="rating_dialog_question">هل التطبيق مفيد في تحويلاتك؟</string>
+    <string name="rating_dialog_positive">ممتاز!</string>
+    <string name="rating_dialog_feedback">يحتاج تحسينًا</string>
+    <string name="rating_thanks_toast">شكرًا لتقييمك %1$s!</string>
+    <string name="rating_feedback_toast">شكرًا! سنواصل التحسين.</string>
+    <string name="share_dialog_title">مشاركة %1$s؟</string>
+    <string name="share_dialog_msg">بلا إعلانات، أوفلاين وخاص. شارك %1$s مع أصدقائك!</string>
+    <string name="share_dialog_confirm">مشاركة</string>
+    <string name="share_intent_subject">محول CoinBridge</string>
+    <string name="share_intent_text">جرّب CoinBridge: محول عملات ووحدات أوفلاين وبلا إعلانات لأندرويد!</string>
+    <string name="share_chooser_title">مشاركة CoinBridge</string>
 
-    <!-- Quick Glance Widget Preview -->
-    <string name="glance_widget_preview">أداة الشاشة الرئيسية السريعة Android 12+</string>
-    <string name="glance_widget_sync">مزامنة الأداة</string>
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">أداة سريعة</string>
+    <string name="glance_widget_offline">أوفلاين</string>
+    <string name="glance_widget_live">مباشر</string>
+    <string name="glance_widget_sync">تحديث الأداة</string>
 </resources>

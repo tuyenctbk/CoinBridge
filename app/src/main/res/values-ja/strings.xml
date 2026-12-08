@@ -1,157 +1,271 @@
 <resources>
-    <!-- App Platform & Identity -->
+    <!-- App Identity & Splash -->
     <string name="app_name">CoinBridge</string>
-    <string name="splash_tagline">高速・オフライン・プライバシー保護の為替換算</string>
-    <string name="splash_loading">最新レートを読み込み中…</string>
+    <string name="splash_tagline">オフライン＆プライベート通貨換算</string>
+    <string name="splash_loading">レート読込中…</string>
 
-    <!-- Navigation Tabs -->
+    <!-- Onboarding -->
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_get_started">はじめる</string>
+    <string name="onboarding_badge_1">法定通貨＆暗号資産</string>
+    <string name="onboarding_title_1">ライブレート＆24時間暗号資産</string>
+    <string name="onboarding_desc_1">24時間チャートと即時検索で世界の通貨と暗号資産を換算。</string>
+    <string name="onboarding_badge_2">オフライン対応</string>
+    <string name="onboarding_title_2">電卓・割り勘・単位変換</string>
+    <string name="onboarding_desc_2">チップ付き割り勘、単位変換、計算がオフラインで使えます。</string>
+    <string name="onboarding_badge_3">生体認証保護</string>
+    <string name="onboarding_title_3">指紋＆顔ロック</string>
+    <string name="onboarding_desc_3">重要な換算と履歴を生体認証で保護。ライト／ダーク対応。</string>
+    <string name="replay_onboarding_btn">はじめのガイド</string>
+
+    <!-- Navigation -->
     <string name="tab_currency">通貨</string>
-    <string name="tab_unit">単位換算</string>
+    <string name="tab_unit">単位</string>
     <string name="tab_bill_splitter">割り勘</string>
     <string name="tab_rate_trends">推移</string>
-    <string name="tab_saved">保存と設定</string>
+    <string name="tab_saved">保存済み</string>
 
-    <!-- General Actions & Labels -->
+    <!-- Common Actions & Status -->
     <string name="action_back">戻る</string>
     <string name="action_close">閉じる</string>
     <string name="action_cancel">キャンセル</string>
-    <string name="action_save">保存</string>
-    <string name="action_clear">消去</string>
-    <string name="action_clear_all">すべて消去</string>
+    <string name="action_clear">クリア</string>
+    <string name="action_clear_all">すべて削除</string>
     <string name="action_copy">コピー</string>
-    <string name="action_copied">クリップボードにコピーしました</string>
+    <string name="action_copied_value">%1$sをコピーしました</string>
     <string name="action_search">検索</string>
-    <string name="action_sync">同期</string>
-    <string name="action_settings">設定</string>
-    <string name="action_maybe_later">後で</string>
-    <string name="action_say_thanks">支援する</string>
+    <string name="action_sync">更新</string>
+    <string name="action_swap">入替</string>
+    <string name="action_remove">削除</string>
+    <string name="action_dismiss">閉じる</string>
+    <string name="action_keypad">キーパッド</string>
+    <string name="action_decrease">減らす</string>
+    <string name="action_increase">増やす</string>
+    <string name="action_unstar">お気に入り解除</string>
+    <string name="action_maybe_later">あとで</string>
+    <string name="action_say_thanks">応援</string>
     <string name="status_offline">オフライン</string>
     <string name="status_online">オンライン</string>
+    <string name="status_offline_cached">オフライン保存</string>
+    <string name="status_live_rates">最新レート</string>
+    <string name="toggle_dark_mode">ダークモード</string>
+    <string name="toggle_light_mode">ライトモード</string>
 
-    <!-- Currency Converter Screen -->
-    <string name="select_base_currency">基準通貨を選択</string>
-    <string name="add_target_currency">換算先通貨を追加</string>
-    <string name="search_currency_placeholder">通貨を検索 (例: JPY, USD, BTC)</string>
-    <string name="base_currency_label">基準通貨</string>
-    <string name="target_conversions_header">換算結果</string>
-    <string name="add_target_button">通貨を追加</string>
-    <string name="instant_conversion">即時換算</string>
-    <string name="last_synced">最終同期: %1$s</string>
-    <string name="calculations_completed">%1$d回の計算が完了しました！</string>
-    <string name="milestone_satisfaction_msg">CoinBridgeは完全広告なし・オフライン対応です。海外旅行や取引にお役立ちいただけましたら、個人開発への応援をお願いいたします！</string>
-    <string name="shake_detected_toast">シェイク検知：通貨を入れ替えました！</string>
-    <string name="live_rate_trends_card">為替レート推移</string>
+    <!-- Converter -->
+    <string name="select_currency_title">通貨を選択</string>
+    <string name="select_base_currency">変換元通貨</string>
+    <string name="add_target_currency">通貨を追加</string>
+    <string name="search_currency_placeholder">名前・コード・記号で検索</string>
+    <string name="currency_search_results_count">%1$d件一致</string>
+    <string name="currency_search_empty">「%1$s」は見つかりません</string>
+    <string name="currency_search_reset">検索をクリア</string>
+    <string name="filter_all">すべて</string>
+    <string name="filter_popular">人気</string>
+    <string name="filter_fiat">法定通貨</string>
+    <string name="filter_crypto">暗号資産</string>
+    <string name="base_currency_label">基準</string>
+    <string name="target_conversions_header">換算先</string>
+    <string name="add_target_button">追加</string>
+    <string name="instant_conversion">即時レート</string>
+    <string name="last_synced">更新: %1$s</string>
+    <string name="calculations_completed">%1$d回計算達成！</string>
+    <string name="milestone_satisfaction_msg">広告なし・オフライン対応。任意のチップで個人開発を応援できます。</string>
+    <string name="shake_detected_toast">シェイク：通貨を入れ替えました</string>
+    <string name="live_rate_trends_card">ライブ推移</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">24時間暗号資産チャート</string>
+    <string name="crypto_24h_at_time">24時間 • %1$s</string>
+    <string name="crypto_24h_low">安値: %1$s</string>
+    <string name="crypto_24h_high">高値: %1$s</string>
+    <string name="favorite_saved_toast">保存: %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">削除: %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">認証済み • 保存しました</string>
+    <string name="clip_label_currency">通貨金額</string>
+    <string name="clip_label_unit">単位値</string>
 
-    <!-- Rate Trends Screen -->
-    <string name="rate_trends_title">過去の為替レート推移</string>
-    <string name="historical_rate_label">%1$s ➔ %2$s レート推移</string>
-    <string name="fetching_rate_trends">推移データを取得中…</string>
-    <string name="no_historical_data">履歴データがありません</string>
+    <!-- Trends -->
+    <string name="select_from_currency">変換元通貨</string>
+    <string name="select_target_currency">変換先通貨</string>
+    <string name="time_horizon_label">期間</string>
+    <string name="historical_rate_label">%1$s ➔ %2$s レート</string>
+    <string name="fetching_rate_trends">推移を読込中…</string>
+    <string name="no_historical_data">データがありません</string>
+    <string name="chart_date_inspect">日付: %1$s</string>
+    <string name="chart_latest_date">最新: %1$s</string>
     <string name="range_7d">7日</string>
     <string name="range_30d">30日</string>
     <string name="range_90d">90日</string>
     <string name="range_1y">1年</string>
-    <string name="stat_low">最安値: %1$s</string>
-    <string name="stat_avg">平均値: %1$s</string>
-    <string name="stat_high">最高値: %1$s</string>
-    <string name="stat_change">変動</string>
+    <string name="stat_low">安値: %1$s</string>
+    <string name="stat_avg">平均: %1$s</string>
+    <string name="stat_high">高値: %1$s</string>
 
-    <!-- Smart Bill Splitter Screen -->
-    <string name="bill_splitter_title">割り勘・チップ計算</string>
-    <string name="original_bill_amount">請求総額</string>
-    <string name="tip_percentage">チップ率 (%)</string>
-    <string name="split_count">分割人数</string>
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">割り勘計算</string>
+    <string name="bill_splitter_subtitle">チップを加えて割り勘し、自国通貨に換算。</string>
+    <string name="bill_details_header">詳細</string>
+    <string name="select_foreign_currency">支払通貨</string>
+    <string name="select_home_currency">自国通貨</string>
+    <string name="original_bill_amount">金額</string>
+    <string name="convert_to_home_label">自国通貨:</string>
+    <string name="tip_percentage">チップ</string>
+    <string name="split_count">人数</string>
     <string name="people_count">%1$d人</string>
     <string name="person_single">1人</string>
-    <string name="per_person_label">1人あたり</string>
-    <string name="total_bill_incl_tip">合計支払額 (チップ込):</string>
-    <string name="tip_amount_label">チップ金額 (%1$d%%):</string>
-    <string name="conversion_rate_label">適用換算レート:</string>
-    <string name="home_currency_label">自国通貨</string>
-    <string name="foreign_currency_label">現地通貨</string>
+    <string name="split_summary_header">計算結果</string>
+    <string name="each_person_pays">1人あたり</string>
+    <string name="total_bill_incl_tip">合計（チップ込）:</string>
+    <string name="tip_amount_label">チップ (%1$d%%):</string>
+    <string name="conversion_rate_label">レート:</string>
 
-    <!-- Unit Converter Screen -->
-    <string name="unit_converter_title">単位換算ツール</string>
-    <string name="category_weight">重さ・質量</string>
-    <string name="category_length">長さ・距離</string>
-    <string name="category_volume">体積・容量</string>
-    <string name="category_temperature">温度</string>
-    <string name="category_speed">速度</string>
-    <string name="search_unit_placeholder">単位名や記号を検索…</string>
-    <string name="all_category_equivalents">%1$s の各単位換算一覧</string>
-    <string name="tap_to_target_unit">タップして対象に設定</string>
-    <string name="recent_unit_conversions">最近の換算履歴</string>
-    <string name="no_recent_unit_conversions">換算履歴はまだありません。</string>
-    <string name="log_unit_conversion">履歴に保存</string>
+    <!-- Unit Converter -->
+    <string name="category_weight">重さ</string>
+    <string name="category_length">長さ</string>
+    <string name="select_source_unit">変換元 (%1$s)</string>
+    <string name="select_target_unit">変換先 (%1$s)</string>
+    <string name="search_unit_placeholder">単位または記号を検索</string>
+    <string name="no_matching_units">一致する単位がありません</string>
+    <string name="all_category_equivalents">すべての%1$s</string>
+    <string name="tap_to_target_unit">タップして選択</string>
+    <string name="recent_unit_conversions">最近の単位</string>
+    <string name="no_recent_unit_conversions">単位履歴はまだありません。</string>
 
-    <!-- Favorites, History & Security Screen -->
-    <string name="saved_security_title">保存とお気に入り</string>
+    <!-- Saved, History & Security -->
     <string name="tab_favorites">お気に入り</string>
-    <string name="tab_history">履歴</string>
-    <string name="tab_settings">設定</string>
-    <string name="clear_history_dialog_title">履歴をすべて消去しますか？</string>
-    <string name="clear_history_dialog_msg">端末に保存されているすべての通貨・単位換算履歴が完全に削除されます。</string>
-    <string name="no_favorite_currencies">保存された通貨ペアがありません。星アイコンをタップして追加できます。</string>
-    <string name="no_favorite_units">保存された単位ペアがありません。星アイコンをタップして追加できます。</string>
-    <string name="no_currency_history">通貨換算履歴がありません。</string>
-    <string name="no_unit_history">単位換算履歴がありません。</string>
-    <string name="privacy_tagline">広告ゼロ • トラッカーなし • 完全オフライン</string>
-    <string name="rate_app_btn">アプリを評価</string>
-    <string name="share_app_btn">シェア</string>
+    <string name="saved_currency_pairs">保存済み通貨</string>
+    <string name="saved_unit_pairs">保存済み単位</string>
+    <string name="currency_history_logs">通貨履歴</string>
+    <string name="unit_history_logs">単位履歴</string>
+    <string name="clear_history_dialog_title">履歴を削除しますか？</string>
+    <string name="clear_history_dialog_msg">保存された通貨・単位の履歴をすべて完全に削除しますか？</string>
+    <string name="history_cleared_toast">履歴を削除しました</string>
+    <string name="no_favorite_currencies">お気に入り通貨はありません。</string>
+    <string name="no_favorite_units">お気に入り単位はありません。</string>
+    <string name="no_currency_history">通貨履歴はまだありません。</string>
+    <string name="no_unit_history">単位履歴はまだありません。</string>
+    <string name="privacy_tagline">広告なし • 追跡なし • オフライン</string>
+    <string name="rate_app_btn">評価</string>
+    <string name="share_app_btn">共有</string>
     <string name="privacy_biometric_lock">生体認証ロック</string>
-    <string name="secure_financial_logs">履歴や設定を生体認証で保護</string>
+    <string name="secure_financial_logs">アプリと履歴を保護</string>
     <string name="lock_app_now">今すぐロック</string>
 
-    <!-- Biometric Lock Screen -->
-    <string name="app_locked_title">CoinBridge はロックされています</string>
-    <string name="app_locked_subtitle">為替レートと履歴を表示するには認証してください</string>
-    <string name="unlock_biometrics_btn">生体認証でロック解除</string>
-    <string name="use_passcode_btn">端末のパスコードを使用</string>
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">ロック有効化</string>
+    <string name="biometric_enable_subtitle">生体認証で確認してロックを有効化</string>
+    <string name="biometric_enabled_toast">生体認証ロックを有効にしました</string>
+    <string name="biometric_configure_toast">「保存済み」で生体認証を設定してください</string>
+    <string name="biometric_open_settings_toast">セキュリティ設定で登録してください</string>
+    <string name="biometric_not_enrolled_session_toast">生体認証未登録のため解除しました</string>
+    <string name="biometric_confirm_delete_title">削除の確認</string>
+    <string name="biometric_confirm_delete_subtitle">履歴削除のため認証してください</string>
+    <string name="biometric_confirm_delete_desc">金融ログを安全に保護します</string>
+    <string name="biometric_auth_error_toast">認証エラー: %1$s</string>
+    <string name="biometric_verify_error_toast">確認失敗: %1$s</string>
+    <string name="app_locked_title">CoinBridge ロック中</string>
+    <string name="app_locked_subtitle">指紋または顔認証で解除</string>
+    <string name="biometric_prompt_default_title">CoinBridgeのロック解除</string>
+    <string name="biometric_prompt_default_desc">続行するには認証してください</string>
+    <string name="unlock_biometrics_btn">ロック解除</string>
+    <string name="use_passcode_btn">PIN／パスコードを使用</string>
+    <string name="biometric_enroll_settings_btn">生体認証を設定</string>
+    <string name="biometric_history_locked_title">履歴は保護されています</string>
+    <string name="biometric_history_locked_desc">解除して%1$d件の履歴を表示。</string>
+    <string name="biometric_unlock_history_btn">履歴のロック解除</string>
+    <string name="biometric_lock_history_btn">履歴をロック</string>
+    <string name="biometric_sensitive_title">換算の確認</string>
+    <string name="biometric_sensitive_subtitle">%1$s %2$s を生体認証で確認</string>
+    <string name="biometric_sensitive_badge">保護中</string>
+    <string name="biometric_verified_badge">認証済み</string>
+    <string name="biometric_protect_history_label">履歴を保護</string>
+    <string name="biometric_protect_history_desc">履歴表示に生体認証を要求</string>
+    <string name="biometric_protect_sensitive_label">重要換算ガード</string>
+    <string name="biometric_protect_sensitive_desc">1,000以上または暗号資産を確認</string>
+    <string name="biometric_status_ready">指紋・顔認証＆PIN利用可能</string>
+    <string name="biometric_status_pin_only">PIN利用可（設定で生体認証を登録）</string>
+    <string name="biometric_status_none">端末ロックが未設定です</string>
+    <string name="biometric_status_no_hw">生体センサーなし（PINを設定）</string>
+    <string name="biometric_status_hw_unavailable">センサーが一時的に利用不可</string>
+    <string name="biometric_status_update_req">セキュリティ更新が必要です</string>
+    <string name="biometric_status_unavailable">生体認証は利用できません</string>
 
-    <!-- Shake Sensitivity Controller -->
-    <string name="shake_gesture_title">シェイクジェスチャー</string>
-    <string name="shake_gesture_subtitle">端末を振って通貨をすばやく入れ替え</string>
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">シェイクで入替</string>
+    <string name="shake_gesture_subtitle">端末を振って通貨を入れ替え</string>
     <string name="shake_sensitivity_label">感度: %1$s</string>
-    <string name="shake_tier_high">高感度</string>
-    <string name="shake_tier_high_desc">手首の軽いスナップで反応</string>
+    <string name="shake_tier_high">高</string>
+    <string name="shake_tier_high_desc">手首の軽いひねり</string>
     <string name="shake_tier_standard">標準</string>
-    <string name="shake_tier_standard_desc">適度な手のシェイク</string>
-    <string name="shake_tier_low">低感度</string>
-    <string name="shake_tier_low_desc">強めのシェイク (ポケット内の誤動作防止)</string>
-    <string name="shake_preset_gentle">弱め (1.8g)</string>
-    <string name="shake_preset_normal">普通 (2.5g)</string>
-    <string name="shake_preset_firm">強め (3.5g)</string>
+    <string name="shake_tier_standard_desc">通常のシェイク</string>
+    <string name="shake_tier_low">低</string>
+    <string name="shake_tier_low_desc">強めのシェイク（誤作動防止）</string>
+    <string name="shake_preset_gentle">弱め</string>
+    <string name="shake_preset_normal">標準</string>
+    <string name="shake_preset_firm">強め</string>
 
-    <!-- Support Development & In-App Purchases -->
-    <string name="support_development_title">開発を応援する</string>
-    <string name="support_coinbridge_header">CoinBridgeの支援</string>
-    <string name="support_development_desc">100%広告なし・プライバシー重視。個人開発の継続をサポートしていただけると幸いです。</string>
-    <string name="active_supporter_badge">サポーター会員 (%1$s)</string>
-    <string name="supporter_thank_you">ご支援ありがとうございます！すべての支援案内が非表示になりました。</string>
-    <string name="google_play_purchase_title">Google Play アプリ内購入</string>
-    <string name="native_play_billing">Google Play 公式決済</string>
-    <string name="paypal_support_title">PayPal &amp; QRコード</string>
-    <string name="scan_with_camera">カメラまたはPayPalアプリでスキャン</string>
-    <string name="open_paypal">PayPalを開く</string>
-    <string name="kofi_support_title">Ko-fiでコーヒーをご馳走</string>
-    <string name="kofi_support_desc">インディー開発者向けの直接支援プラットフォーム。</string>
-    <string name="open_kofi">Ko-fiページを開く</string>
-    <string name="copy_kofi_link">Ko-fiリンクをコピー</string>
-    <string name="tier_coffee">コーヒー支援 ($1.99)</string>
-    <string name="tier_supporter">サポーター支援 ($4.99)</string>
-    <string name="tier_pro">プロスポンサー ($9.99)</string>
-    <string name="tier_champion">チャンピオンスポンサー ($19.99)</string>
+    <!-- Support & Billing -->
+    <string name="support_development_title">応援</string>
+    <string name="support_coinbridge_header">CoinBridgeを応援</string>
+    <string name="support_development_desc">広告なし・安全・オフライン。任意のチップで開発を支えています。</string>
+    <string name="support_card_supporter_desc">ありがとうございます！皆様の応援で広告なしを維持しています。</string>
+    <string name="support_card_prompt_desc">広告も追跡もなし。任意のチップがレート更新と開発を支えます。</string>
+    <string name="support_card_cta_supporter">サポーター設定</string>
+    <string name="support_card_cta_tip">応援 / チップ</string>
+    <string name="supporter_badge_short">サポーター</string>
+    <string name="active_supporter_badge">サポーター (%1$s)</string>
+    <string name="supporter_thank_you">ありがとうございます！応援案内をオフにしました。</string>
+    <string name="support_hero_supporter_title">ありがとうございます！</string>
+    <string name="support_hero_supporter_sub">プラン: %1$s</string>
+    <string name="support_hero_sub">広告なし＆高速なCoinBridgeを支える</string>
+    <string name="support_hero_body">広告・データ収集ゼロの独立系オフライン換算アプリです。</string>
+    <string name="badge_ad_free">広告なし</string>
+    <string name="badge_zero_trackers">追跡ゼロ</string>
+    <string name="badge_offline_first">オフライン</string>
+    <string name="google_play_purchase_title">Google Play 応援プラン</string>
+    <string name="native_play_billing">Google Play 課金</string>
+    <string name="billing_unavailable_toast">Google Play 課金を利用できません。</string>
+    <string name="tip_via_play_btn">%1$sで応援</string>
+    <string name="tier_1_title">エスプレッソ</string>
+    <string name="tier_1_desc">個人開発へのちょっとした応援。</string>
+    <string name="tier_2_title">コーヒー＆ドーナツ</string>
+    <string name="tier_2_desc">更新とバグ修正の原動力。</string>
+    <string name="tier_3_title">開発ブースト</string>
+    <string name="tier_3_desc">APIと新機能開発を支援。</string>
+    <string name="tier_4_title">プラチナ</string>
+    <string name="tier_4_desc">広告なしソフトのスポンサー。</string>
+    <string name="tier_supporter_fallback">サポーター</string>
+    <string name="faq_header">よくある質問</string>
+    <string name="faq_q1">有料限定の機能はありますか？</string>
+    <string name="faq_a1">いいえ。すべての機能が無料で使えます。</string>
+    <string name="faq_q2">チップで何が起きますか？</string>
+    <string name="faq_a2">サポーターバッジが表示され、応援案内が非表示になります。</string>
 
-    <!-- Engagement Dialogs: Rating & Sharing -->
-    <string name="rating_dialog_title">%1$s を気に入っていただけましたか？</string>
-    <string name="rating_dialog_question">換算や計算にお役立ちできていますでしょうか？</string>
-    <string name="rating_dialog_positive">とても便利！ 👍</string>
-    <string name="rating_dialog_feedback">改善の余地あり 💬</string>
-    <string name="share_dialog_title">%1$s を友達にシェアする</string>
-    <string name="share_dialog_msg">%1$s は広告なし・完全オフライン・プライバシー安全です。お役に立ちましたら、ぜひご友人や同僚とシェアしてください！</string>
-    <string name="share_dialog_confirm">今すぐシェア 🚀</string>
+    <!-- Milestones -->
+    <string name="milestone_10_title">10回換算達成！</string>
+    <string name="milestone_10_desc">10回換算しました。任意のチップで広告なし開発を応援できます。</string>
+    <string name="milestone_25_title">25回換算達成！</string>
+    <string name="milestone_25_desc">25回換算しました。安全で高速なCoinBridgeの維持にご協力ください。</string>
+    <string name="milestone_50_title">50回換算達成！</string>
+    <string name="milestone_50_desc">50回換算しました！チップで今後のアップデートを応援してください。</string>
 
-    <!-- Quick Glance Widget Preview -->
-    <string name="glance_widget_preview">Android 12+ クイックウィジェット</string>
-    <string name="glance_widget_sync">ウィジェットを同期</string>
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">%1$sはいかがですか？</string>
+    <string name="rating_dialog_question">日々の換算に役立っていますか？</string>
+    <string name="rating_dialog_positive">最高！</string>
+    <string name="rating_dialog_feedback">改善希望</string>
+    <string name="rating_thanks_toast">%1$sの評価ありがとうございます！</string>
+    <string name="rating_feedback_toast">ご意見ありがとうございます。改善を続けます。</string>
+    <string name="share_dialog_title">%1$sを共有しますか？</string>
+    <string name="share_dialog_msg">広告なし・オフライン・安全。%1$sを友達に共有しましょう！</string>
+    <string name="share_dialog_confirm">共有</string>
+    <string name="share_intent_subject">CoinBridge 換算アプリ</string>
+    <string name="share_intent_text">広告なし・オフライン対応の通貨＆単位換算アプリ「CoinBridge」をチェック！</string>
+    <string name="share_chooser_title">CoinBridgeを共有</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">クイックウィジェット</string>
+    <string name="glance_widget_offline">オフライン</string>
+    <string name="glance_widget_live">ライブ</string>
+    <string name="glance_widget_sync">ウィジェット更新</string>
 </resources>

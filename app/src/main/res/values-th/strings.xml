@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">แปลงสกุลเงินส่วนตัวแบบออฟไลน์</string>
+    <string name="splash_loading">กำลังโหลดอัตราแลกเปลี่ยน…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">ข้าม</string>
+    <string name="onboarding_next">ถัดไป</string>
+    <string name="onboarding_get_started">เริ่มต้นใช้งาน</string>
+    <string name="onboarding_badge_1">เงินตรา &amp; คริปโต</string>
+    <string name="onboarding_title_1">อัตราสด &amp; คริปโต 24 ชม.</string>
+    <string name="onboarding_desc_1">แปลงสกุลเงินและคริปโตพร้อมกราฟ 24 ชม. และค้นหาทันที</string>
+    <string name="onboarding_badge_2">ใช้งานออฟไลน์</string>
+    <string name="onboarding_title_2">เครื่องคิดเลข หารบิล &amp; หน่วยวัด</string>
+    <string name="onboarding_desc_2">หารบิลพร้อมทิป แปลงหน่วยวัด และคำนวณได้แม้ออฟไลน์</string>
+    <string name="onboarding_badge_3">ความปลอดภัยชีวมิติ</string>
+    <string name="onboarding_title_3">ล็อกลายนิ้วมือ &amp; ใบหน้า</string>
+    <string name="onboarding_desc_3">ปกป้องรายการสำคัญและประวัติด้วยชีวมิติ พร้อมโหมดสว่าง/มืด</string>
+    <string name="replay_onboarding_btn">คู่มือเริ่มต้น</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">สกุลเงิน</string>
+    <string name="tab_unit">หน่วยวัด</string>
+    <string name="tab_bill_splitter">หารบิล</string>
+    <string name="tab_rate_trends">แนวโน้ม</string>
+    <string name="tab_saved">ที่บันทึกไว้</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">กลับ</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_clear">ล้าง</string>
+    <string name="action_clear_all">ล้างทั้งหมด</string>
+    <string name="action_copy">คัดลอก</string>
+    <string name="action_copied_value">คัดลอก %1$s แล้ว</string>
+    <string name="action_search">ค้นหา</string>
+    <string name="action_sync">อัปเดต</string>
+    <string name="action_swap">สลับ</string>
+    <string name="action_remove">ลบออก</string>
+    <string name="action_dismiss">ปิด</string>
+    <string name="action_keypad">แป้นตัวเลข</string>
+    <string name="action_decrease">ลด</string>
+    <string name="action_increase">เพิ่ม</string>
+    <string name="action_unstar">นำออกจากรายการโปรด</string>
+    <string name="action_maybe_later">ภายหลัง</string>
+    <string name="action_say_thanks">ให้ทิป</string>
+    <string name="status_offline">ออฟไลน์</string>
+    <string name="status_online">ออนไลน์</string>
+    <string name="status_offline_cached">แคชออฟไลน์</string>
+    <string name="status_live_rates">อัตราสด</string>
+    <string name="toggle_dark_mode">โหมดมืด</string>
+    <string name="toggle_light_mode">โหมดสว่าง</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">เลือกสกุลเงิน</string>
+    <string name="select_base_currency">สกุลเงินหลัก</string>
+    <string name="add_target_currency">เพิ่มสกุลเงิน</string>
+    <string name="search_currency_placeholder">ค้นหาชื่อ รหัส หรือสัญลักษณ์</string>
+    <string name="currency_search_results_count">พบ %1$d รายการ</string>
+    <string name="currency_search_empty">ไม่พบผลลัพธ์สำหรับ \"%1$s\"</string>
+    <string name="currency_search_reset">ล้างการค้นหา</string>
+    <string name="filter_all">ทั้งหมด</string>
+    <string name="filter_popular">ยอดนิยม</string>
+    <string name="filter_fiat">เงินตรา</string>
+    <string name="filter_crypto">คริปโต</string>
+    <string name="base_currency_label">หลัก</string>
+    <string name="target_conversions_header">เป้าหมาย</string>
+    <string name="add_target_button">เพิ่ม</string>
+    <string name="instant_conversion">อัตราทันที</string>
+    <string name="last_synced">อัปเดต: %1$s</string>
+    <string name="calculations_completed">คำนวณแล้ว %1$d ครั้ง!</string>
+    <string name="milestone_satisfaction_msg">ไร้โฆษณาและใช้ออฟไลน์ได้ ทิปตามสมัครใจช่วยสนับสนุนผู้พัฒนาอิสระ</string>
+    <string name="shake_detected_toast">เขย่า: สลับสกุลเงินแล้ว</string>
+    <string name="live_rate_trends_card">แนวโน้มสด</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">แนวโน้มคริปโต 24 ชม.</string>
+    <string name="crypto_24h_at_time">24 ชม. • %1$s</string>
+    <string name="crypto_24h_low">ต่ำสุด: %1$s</string>
+    <string name="crypto_24h_high">สูงสุด: %1$s</string>
+    <string name="favorite_saved_toast">บันทึก %1$s ➔ %2$s แล้ว</string>
+    <string name="favorite_removed_toast">ลบ %1$s ➔ %2$s แล้ว</string>
+    <string name="identity_verified_toast">ยืนยันแล้ว • บันทึกแล้ว</string>
+    <string name="clip_label_currency">มูลค่าสกุลเงิน</string>
+    <string name="clip_label_unit">ค่าหน่วยวัด</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">จากสกุลเงิน</string>
+    <string name="select_target_currency">เป็นสกุลเงิน</string>
+    <string name="time_horizon_label">ช่วงเวลา</string>
+    <string name="historical_rate_label">อัตรา %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">กำลังโหลดแนวโน้ม…</string>
+    <string name="no_historical_data">ไม่มีข้อมูล</string>
+    <string name="chart_date_inspect">วันที่: %1$s</string>
+    <string name="chart_latest_date">ล่าสุด: %1$s</string>
+    <string name="range_7d">7วัน</string>
+    <string name="range_30d">30วัน</string>
+    <string name="range_90d">90วัน</string>
+    <string name="range_1y">1ปี</string>
+    <string name="stat_low">ต่ำสุด: %1$s</string>
+    <string name="stat_avg">เฉลี่ย: %1$s</string>
+    <string name="stat_high">สูงสุด: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">หารบิล</string>
+    <string name="bill_splitter_subtitle">หารบิล เพิ่มทิป และแปลงเป็นสกุลเงินของคุณ</string>
+    <string name="bill_details_header">รายละเอียดบิล</string>
+    <string name="select_foreign_currency">สกุลเงินบิล</string>
+    <string name="select_home_currency">สกุลเงินหลัก</string>
+    <string name="original_bill_amount">ยอดบิล</string>
+    <string name="convert_to_home_label">สกุลเงินหลัก:</string>
+    <string name="tip_percentage">ทิป</string>
+    <string name="split_count">จำนวนคน</string>
+    <string name="people_count">%1$d คน</string>
+    <string name="person_single">1 คน</string>
+    <string name="split_summary_header">สรุปยอด</string>
+    <string name="each_person_pays">ต่อคน</string>
+    <string name="total_bill_incl_tip">รวม (รวมทิป):</string>
+    <string name="tip_amount_label">ทิป (%1$d%%):</string>
+    <string name="conversion_rate_label">อัตรา:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">น้ำหนัก</string>
+    <string name="category_length">ความยาว</string>
+    <string name="select_source_unit">ต้นทาง (%1$s)</string>
+    <string name="select_target_unit">ปลายทาง (%1$s)</string>
+    <string name="search_unit_placeholder">ค้นหาหน่วยหรือสัญลักษณ์</string>
+    <string name="no_matching_units">ไม่พบหน่วยที่ตรงกัน</string>
+    <string name="all_category_equivalents">ทั้งหมด (%1$s)</string>
+    <string name="tap_to_target_unit">แตะเพื่อเลือก</string>
+    <string name="recent_unit_conversions">หน่วยล่าสุด</string>
+    <string name="no_recent_unit_conversions">ยังไม่มีประวัติหน่วยวัด</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">รายการโปรด</string>
+    <string name="saved_currency_pairs">สกุลเงินที่บันทึก</string>
+    <string name="saved_unit_pairs">หน่วยที่บันทึก</string>
+    <string name="currency_history_logs">ประวัติสกุลเงิน</string>
+    <string name="unit_history_logs">ประวัติหน่วยวัด</string>
+    <string name="clear_history_dialog_title">ล้างประวัติ?</string>
+    <string name="clear_history_dialog_msg">ลบประวัติสกุลเงินและหน่วยวัดทั้งหมดอย่างถาวรหรือไม่?</string>
+    <string name="history_cleared_toast">ล้างประวัติแล้ว</string>
+    <string name="no_favorite_currencies">ยังไม่มีคู่สกุลเงินโปรด</string>
+    <string name="no_favorite_units">ยังไม่มีหน่วยโปรด</string>
+    <string name="no_currency_history">ยังไม่มีประวัติสกุลเงิน</string>
+    <string name="no_unit_history">ยังไม่มีประวัติหน่วยวัด</string>
+    <string name="privacy_tagline">ไร้โฆษณา • ไม่ติดตาม • ออฟไลน์</string>
+    <string name="rate_app_btn">ให้คะแนน</string>
+    <string name="share_app_btn">แชร์</string>
+    <string name="privacy_biometric_lock">ล็อกชีวมิติ</string>
+    <string name="secure_financial_logs">ล็อกแอปและประวัติ</string>
+    <string name="lock_app_now">ล็อกตอนนี้</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">เปิดการล็อก</string>
+    <string name="biometric_enable_subtitle">ยืนยันชีวมิติเพื่อเปิดล็อกแอป</string>
+    <string name="biometric_enabled_toast">เปิดล็อกชีวมิติแล้ว</string>
+    <string name="biometric_configure_toast">ตั้งค่าชีวมิติในแท็บที่บันทึกไว้</string>
+    <string name="biometric_open_settings_toast">เปิดการตั้งค่าความปลอดภัยเพื่อลงทะเบียน</string>
+    <string name="biometric_not_enrolled_session_toast">ยังไม่ลงทะเบียนชีวมิติ — ปลดล็อกแล้ว</string>
+    <string name="biometric_confirm_delete_title">ยืนยันการลบ</string>
+    <string name="biometric_confirm_delete_subtitle">ยืนยันตัวตนเพื่อล้างประวัติ</string>
+    <string name="biometric_confirm_delete_desc">ปกป้องบันทึกการเงินของคุณ</string>
+    <string name="biometric_auth_error_toast">ข้อผิดพลาดการยืนยัน: %1$s</string>
+    <string name="biometric_verify_error_toast">ยืนยันไม่สำเร็จ: %1$s</string>
+    <string name="app_locked_title">CoinBridge ถูกล็อก</string>
+    <string name="app_locked_subtitle">ใช้ลายนิ้วมือหรือใบหน้าเพื่อปลดล็อก</string>
+    <string name="biometric_prompt_default_title">ปลดล็อก CoinBridge</string>
+    <string name="biometric_prompt_default_desc">ยืนยันตัวตนเพื่อดำเนินการต่อ</string>
+    <string name="unlock_biometrics_btn">ปลดล็อก</string>
+    <string name="use_passcode_btn">ใช้ PIN / รหัสผ่าน</string>
+    <string name="biometric_enroll_settings_btn">ตั้งค่าชีวมิติ</string>
+    <string name="biometric_history_locked_title">ประวัติได้รับการปกป้อง</string>
+    <string name="biometric_history_locked_desc">ปลดล็อกเพื่อดู %1$d รายการ</string>
+    <string name="biometric_unlock_history_btn">ปลดล็อกประวัติ</string>
+    <string name="biometric_lock_history_btn">ล็อกประวัติ</string>
+    <string name="biometric_sensitive_title">ยืนยันการแปลง</string>
+    <string name="biometric_sensitive_subtitle">ยืนยัน %1$s %2$s ด้วยชีวมิติ</string>
+    <string name="biometric_sensitive_badge">ปกป้อง</string>
+    <string name="biometric_verified_badge">ยืนยันแล้ว</string>
+    <string name="biometric_protect_history_label">ปกป้องประวัติ</string>
+    <string name="biometric_protect_history_desc">ต้องยืนยันชีวมิติเพื่อดูประวัติ</string>
+    <string name="biometric_protect_sensitive_label">ป้องกันยอดสำคัญ</string>
+    <string name="biometric_protect_sensitive_desc">ยืนยันยอด ≥1,000 หรือคริปโต</string>
+    <string name="biometric_status_ready">ลายนิ้วมือ / ใบหน้าและ PIN พร้อมใช้</string>
+    <string name="biometric_status_pin_only">PIN พร้อมใช้ (เพิ่มชีวมิติในการตั้งค่า)</string>
+    <string name="biometric_status_none">ยังไม่ได้ตั้งล็อกหน้าจอ</string>
+    <string name="biometric_status_no_hw">ไม่มีเซ็นเซอร์ชีวมิติ โปรดตั้ง PIN</string>
+    <string name="biometric_status_hw_unavailable">เซ็นเซอร์ไม่พร้อมใช้งานชั่วคราว</string>
+    <string name="biometric_status_update_req">ต้องอัปเดตความปลอดภัย</string>
+    <string name="biometric_status_unavailable">ไม่รองรับชีวมิติ</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">เขย่าเพื่อสลับ</string>
+    <string name="shake_gesture_subtitle">เขย่าเครื่องเพื่อสลับสกุลเงิน</string>
+    <string name="shake_sensitivity_label">ความไว: %1$s</string>
+    <string name="shake_tier_high">สูง</string>
+    <string name="shake_tier_high_desc">สะบัดข้อมือเบาๆ</string>
+    <string name="shake_tier_standard">มาตรฐาน</string>
+    <string name="shake_tier_standard_desc">เขย่าตามปกติ</string>
+    <string name="shake_tier_low">ต่ำ</string>
+    <string name="shake_tier_low_desc">เขย่าแรง (ลดการลั่นโดยไม่ตั้งใจ)</string>
+    <string name="shake_preset_gentle">เบา</string>
+    <string name="shake_preset_normal">ปกติ</string>
+    <string name="shake_preset_firm">แรง</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">สนับสนุน</string>
+    <string name="support_coinbridge_header">สนับสนุน CoinBridge</string>
+    <string name="support_development_desc">ไร้โฆษณา เป็นส่วนตัว และออฟไลน์ ขับเคลื่อนด้วยทิปตามสมัครใจ</string>
+    <string name="support_card_supporter_desc">ขอบคุณ! การสนับสนุนของคุณช่วยให้ CoinBridge ไร้โฆษณาและเป็นส่วนตัว</string>
+    <string name="support_card_prompt_desc">ไม่มีโฆษณาหรือการติดตาม ทิปช่วยอัปเดตอัตราและฟีเจอร์</string>
+    <string name="support_card_cta_supporter">ตัวเลือกผู้สนับสนุน</string>
+    <string name="support_card_cta_tip">สนับสนุน / ให้ทิป</string>
+    <string name="supporter_badge_short">ผู้สนับสนุน</string>
+    <string name="active_supporter_badge">ผู้สนับสนุน (%1$s)</string>
+    <string name="supporter_thank_you">ขอบคุณ! ปิดการแจ้งเตือนสนับสนุนแล้ว</string>
+    <string name="support_hero_supporter_title">ขอบคุณมาก!</string>
+    <string name="support_hero_supporter_sub">ระดับ: %1$s</string>
+    <string name="support_hero_sub">ช่วยให้ CoinBridge เร็วและไร้โฆษณา</string>
+    <string name="support_hero_body">แอปแปลงค่าออฟไลน์อิสระ ไร้โฆษณาและไม่เก็บข้อมูลใดๆ</string>
+    <string name="badge_ad_free">ไร้โฆษณา</string>
+    <string name="badge_zero_trackers">ไม่ติดตาม</string>
+    <string name="badge_offline_first">ออฟไลน์</string>
+    <string name="google_play_purchase_title">ระดับ Google Play</string>
+    <string name="native_play_billing">การชำระเงิน Google Play</string>
+    <string name="billing_unavailable_toast">การชำระเงิน Google Play ไม่พร้อมใช้งาน</string>
+    <string name="tip_via_play_btn">ทิป %1$s</string>
+    <string name="tier_1_title">เอสเพรสโซ</string>
+    <string name="tier_1_desc">เติมพลังให้นักพัฒนาอิสระ</string>
+    <string name="tier_2_title">กาแฟ &amp; โดนัท</string>
+    <string name="tier_2_desc">ช่วยอัปเดตและแก้บั๊ก</string>
+    <string name="tier_3_title">พลังพัฒนา</string>
+    <string name="tier_3_desc">สนับสนุน API และฟีเจอร์ใหม่</string>
+    <string name="tier_4_title">แพลทินัม</string>
+    <string name="tier_4_desc">สนับสนุนซอฟต์แวร์ไร้โฆษณา</string>
+    <string name="tier_supporter_fallback">ผู้สนับสนุน</string>
+    <string name="faq_header">คำถามที่พบบ่อย</string>
+    <string name="faq_q1">มีฟีเจอร์ที่ถูกล็อกไหม?</string>
+    <string name="faq_a1">ไม่มี ทุกฟีเจอร์ใช้งานได้ฟรีสำหรับทุกคน</string>
+    <string name="faq_q2">การให้ทิปได้อะไรบ้าง?</string>
+    <string name="faq_a2">ปลดล็อกป้ายผู้สนับสนุนและซ่อนข้อความชวนให้ทิป</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">แปลงครบ 10 ครั้ง!</string>
+    <string name="milestone_10_desc">แปลงครบ 10 ครั้งแล้ว ทิปตามสมัครใจช่วยให้ CoinBridge ไร้โฆษณา</string>
+    <string name="milestone_25_title">แปลงครบ 25 ครั้ง!</string>
+    <string name="milestone_25_desc">แปลงครบ 25 ครั้งแล้ว ช่วยให้ CoinBridge เร็วและเป็นส่วนตัว</string>
+    <string name="milestone_50_title">แปลงครบ 50 ครั้ง!</string>
+    <string name="milestone_50_desc">แปลงครบ 50 ครั้งแล้ว! ให้ทิปเพื่อสนับสนุนการอัปเดตในอนาคต</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">ชอบ %1$s ไหม?</string>
+    <string name="rating_dialog_question">แอปนี้ช่วยในการแปลงค่าของคุณไหม?</string>
+    <string name="rating_dialog_positive">ชอบมาก!</string>
+    <string name="rating_dialog_feedback">ควรปรับปรุง</string>
+    <string name="rating_thanks_toast">ขอบคุณที่ให้คะแนน %1$s!</string>
+    <string name="rating_feedback_toast">ขอบคุณ! เราจะพัฒนาต่อไป</string>
+    <string name="share_dialog_title">แชร์ %1$s ไหม?</string>
+    <string name="share_dialog_msg">ไร้โฆษณา ออฟไลน์ และเป็นส่วนตัว แชร์ %1$s ให้เพื่อน!</string>
+    <string name="share_dialog_confirm">แชร์</string>
+    <string name="share_intent_subject">แอปแปลงสกุลเงิน CoinBridge</string>
+    <string name="share_intent_text">ลองใช้ CoinBridge: แอปแปลงสกุลเงินและหน่วยวัดแบบออฟไลน์ไร้โฆษณาบน Android!</string>
+    <string name="share_chooser_title">แชร์ CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">วิดเจ็ตด่วน</string>
+    <string name="glance_widget_offline">ออฟไลน์</string>
+    <string name="glance_widget_live">สด</string>
+    <string name="glance_widget_sync">อัปเดตวิดเจ็ต</string>
+</resources>

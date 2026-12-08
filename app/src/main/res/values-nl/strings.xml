@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">Offline &amp; privé valutaomrekenaar</string>
+    <string name="splash_loading">Koersen laden…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_get_started">Aan de slag</string>
+    <string name="onboarding_badge_1">Fiat &amp; Crypto</string>
+    <string name="onboarding_title_1">Live koersen &amp; 24u Crypto</string>
+    <string name="onboarding_desc_1">Reken valuta en crypto om met 24u-grafieken en directe zoekfunctie.</string>
+    <string name="onboarding_badge_2">Offline klaar</string>
+    <string name="onboarding_title_2">Calculator, Rekening &amp; Eenheden</string>
+    <string name="onboarding_desc_2">Splits rekeningen met fooi, reken eenheden om en bereken offline.</string>
+    <string name="onboarding_badge_3">Biometrische privacy</string>
+    <string name="onboarding_title_3">Vingerafdruk &amp; Gezichtsslot</string>
+    <string name="onboarding_desc_3">Beveilig gevoelige omrekeningen en geschiedenis met biometrie en licht/donker thema.</string>
+    <string name="replay_onboarding_btn">Welkomstgids</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">Valuta</string>
+    <string name="tab_unit">Eenheden</string>
+    <string name="tab_bill_splitter">Rekening</string>
+    <string name="tab_rate_trends">Trends</string>
+    <string name="tab_saved">Opgeslagen</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">Terug</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_clear">Wissen</string>
+    <string name="action_clear_all">Alles wissen</string>
+    <string name="action_copy">Kopiëren</string>
+    <string name="action_copied_value">%1$s gekopieerd</string>
+    <string name="action_search">Zoeken</string>
+    <string name="action_sync">Vernieuwen</string>
+    <string name="action_swap">Wisselen</string>
+    <string name="action_remove">Verwijderen</string>
+    <string name="action_dismiss">Sluiten</string>
+    <string name="action_keypad">Toetsenbord</string>
+    <string name="action_decrease">Verlagen</string>
+    <string name="action_increase">Verhogen</string>
+    <string name="action_unstar">Favoriet verwijderen</string>
+    <string name="action_maybe_later">Later</string>
+    <string name="action_say_thanks">Fooi</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline_cached">Offline cache</string>
+    <string name="status_live_rates">Live koersen</string>
+    <string name="toggle_dark_mode">Donkere modus</string>
+    <string name="toggle_light_mode">Lichte modus</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">Kies valuta</string>
+    <string name="select_base_currency">Basisvaluta</string>
+    <string name="add_target_currency">Doel toevoegen</string>
+    <string name="search_currency_placeholder">Zoek naam, code of symbool</string>
+    <string name="currency_search_results_count">%1$d gevonden</string>
+    <string name="currency_search_empty">Geen resultaat voor \"%1$s\"</string>
+    <string name="currency_search_reset">Zoekopdracht wissen</string>
+    <string name="filter_all">Alle</string>
+    <string name="filter_popular">Populair</string>
+    <string name="filter_fiat">Fiat</string>
+    <string name="filter_crypto">Crypto</string>
+    <string name="base_currency_label">Basis</string>
+    <string name="target_conversions_header">Doelen</string>
+    <string name="add_target_button">Toevoegen</string>
+    <string name="instant_conversion">Directe koers</string>
+    <string name="last_synced">Bijgewerkt: %1$s</string>
+    <string name="calculations_completed">%1$d berekeningen!</string>
+    <string name="milestone_satisfaction_msg">Advertentievrij &amp; offline. Vrijwillige fooien steunen onafhankelijke ontwikkeling.</string>
+    <string name="shake_detected_toast">Geschud: valuta gewisseld</string>
+    <string name="live_rate_trends_card">Live trends</string>
+    <string name="crypto_24h_badge">24U</string>
+    <string name="crypto_24h_subtitle">24u cryptotrend</string>
+    <string name="crypto_24h_at_time">24u • %1$s</string>
+    <string name="crypto_24h_low">Laag: %1$s</string>
+    <string name="crypto_24h_high">Hoog: %1$s</string>
+    <string name="favorite_saved_toast">Opgeslagen %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Verwijderd %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Geverifieerd • Opgeslagen</string>
+    <string name="clip_label_currency">Valutawaarde</string>
+    <string name="clip_label_unit">Eenheidswaarde</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">Bronvaluta</string>
+    <string name="select_target_currency">Doelvaluta</string>
+    <string name="time_horizon_label">Periode</string>
+    <string name="historical_rate_label">Koers %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">Trends laden…</string>
+    <string name="no_historical_data">Geen gegevens beschikbaar</string>
+    <string name="chart_date_inspect">Datum: %1$s</string>
+    <string name="chart_latest_date">Laatste: %1$s</string>
+    <string name="range_7d">7D</string>
+    <string name="range_30d">30D</string>
+    <string name="range_90d">90D</string>
+    <string name="range_1y">1J</string>
+    <string name="stat_low">Laag: %1$s</string>
+    <string name="stat_avg">Gem: %1$s</string>
+    <string name="stat_high">Hoog: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Rekening splitsen</string>
+    <string name="bill_splitter_subtitle">Splits rekeningen, voeg fooi toe en reken om naar je valuta.</string>
+    <string name="bill_details_header">Details</string>
+    <string name="select_foreign_currency">Valuta rekening</string>
+    <string name="select_home_currency">Eigen valuta</string>
+    <string name="original_bill_amount">Bedrag</string>
+    <string name="convert_to_home_label">Eigen valuta:</string>
+    <string name="tip_percentage">Fooi</string>
+    <string name="split_count">Splitsen</string>
+    <string name="people_count">%1$d personen</string>
+    <string name="person_single">1 persoon</string>
+    <string name="split_summary_header">Overzicht</string>
+    <string name="each_person_pays">PER PERSOON</string>
+    <string name="total_bill_incl_tip">Totaal (incl. fooi):</string>
+    <string name="tip_amount_label">Fooi (%1$d%%):</string>
+    <string name="conversion_rate_label">Koers:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">Gewicht</string>
+    <string name="category_length">Lengte</string>
+    <string name="select_source_unit">Bron (%1$s)</string>
+    <string name="select_target_unit">Doel (%1$s)</string>
+    <string name="search_unit_placeholder">Zoek eenheid of symbool</string>
+    <string name="no_matching_units">Geen overeenkomende eenheden</string>
+    <string name="all_category_equivalents">Alle %1$s</string>
+    <string name="tap_to_target_unit">Tik om te kiezen</string>
+    <string name="recent_unit_conversions">Recente eenheden</string>
+    <string name="no_recent_unit_conversions">Nog geen eenhedengeschiedenis.</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">Favorieten</string>
+    <string name="saved_currency_pairs">Opgeslagen valuta</string>
+    <string name="saved_unit_pairs">Opgeslagen eenheden</string>
+    <string name="currency_history_logs">Valutageschiedenis</string>
+    <string name="unit_history_logs">Eenhedengeschiedenis</string>
+    <string name="clear_history_dialog_title">Geschiedenis wissen?</string>
+    <string name="clear_history_dialog_msg">Alle opgeslagen valuta- en eenheidslogs definitief verwijderen?</string>
+    <string name="history_cleared_toast">Geschiedenis gewist</string>
+    <string name="no_favorite_currencies">Nog geen favoriete paren.</string>
+    <string name="no_favorite_units">Nog geen favoriete eenheden.</string>
+    <string name="no_currency_history">Nog geen valutageschiedenis.</string>
+    <string name="no_unit_history">Nog geen eenhedengeschiedenis.</string>
+    <string name="privacy_tagline">Geen reclame • Geen trackers • Offline</string>
+    <string name="rate_app_btn">Beoordelen</string>
+    <string name="share_app_btn">Delen</string>
+    <string name="privacy_biometric_lock">Biometrisch slot</string>
+    <string name="secure_financial_logs">Vergrendel app &amp; logs</string>
+    <string name="lock_app_now">Nu vergrendelen</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Slot aanzetten</string>
+    <string name="biometric_enable_subtitle">Verifieer biometrie om appslot in te schakelen</string>
+    <string name="biometric_enabled_toast">Biometrisch slot ingeschakeld</string>
+    <string name="biometric_configure_toast">Stel biometrie in bij Opgeslagen</string>
+    <string name="biometric_open_settings_toast">Open Beveiliging om in te stellen</string>
+    <string name="biometric_not_enrolled_session_toast">Geen biometrie ingesteld — ontgrendeld</string>
+    <string name="biometric_confirm_delete_title">Verwijderen bevestigen</string>
+    <string name="biometric_confirm_delete_subtitle">Verifieer om geschiedenis te wissen</string>
+    <string name="biometric_confirm_delete_desc">Beschermt je financiële logs</string>
+    <string name="biometric_auth_error_toast">Auth-fout: %1$s</string>
+    <string name="biometric_verify_error_toast">Verificatie mislukt: %1$s</string>
+    <string name="app_locked_title">CoinBridge vergrendeld</string>
+    <string name="app_locked_subtitle">Gebruik vingerafdruk of gezicht</string>
+    <string name="biometric_prompt_default_title">Ontgrendel CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Verifieer om door te gaan</string>
+    <string name="unlock_biometrics_btn">Ontgrendelen</string>
+    <string name="use_passcode_btn">Gebruik PIN / Wachtwoord</string>
+    <string name="biometric_enroll_settings_btn">Biometrie instellen</string>
+    <string name="biometric_history_locked_title">Geschiedenis beveiligd</string>
+    <string name="biometric_history_locked_desc">Ontgrendel voor %1$d items.</string>
+    <string name="biometric_unlock_history_btn">Geschiedenis openen</string>
+    <string name="biometric_lock_history_btn">Geschiedenis sluiten</string>
+    <string name="biometric_sensitive_title">Omrekening verifiëren</string>
+    <string name="biometric_sensitive_subtitle">Bevestig %1$s %2$s met biometrie</string>
+    <string name="biometric_sensitive_badge">Beveiligd</string>
+    <string name="biometric_verified_badge">Geverifieerd</string>
+    <string name="biometric_protect_history_label">Bescherm geschiedenis</string>
+    <string name="biometric_protect_history_desc">Vraag biometrie voor logs</string>
+    <string name="biometric_protect_sensitive_label">Gevoelige bewaking</string>
+    <string name="biometric_protect_sensitive_desc">Verifieer ≥1.000 of crypto</string>
+    <string name="biometric_status_ready">Vingerafdruk / Gezicht &amp; PIN klaar</string>
+    <string name="biometric_status_pin_only">PIN klaar (Voeg biometrie toe in Instellingen)</string>
+    <string name="biometric_status_none">Geen schermvergrendeling ingesteld</string>
+    <string name="biometric_status_no_hw">Geen biometrische sensor; stel PIN in</string>
+    <string name="biometric_status_hw_unavailable">Sensor tijdelijk onbeschikbaar</string>
+    <string name="biometric_status_update_req">Beveiligingsupdate vereist</string>
+    <string name="biometric_status_unavailable">Biometrie onbeschikbaar</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Schudden om te wisselen</string>
+    <string name="shake_gesture_subtitle">Schud je toestel om valuta te wisselen</string>
+    <string name="shake_sensitivity_label">Gevoeligheid: %1$s</string>
+    <string name="shake_tier_high">Hoog</string>
+    <string name="shake_tier_high_desc">Lichte polsbeweging</string>
+    <string name="shake_tier_standard">Standaard</string>
+    <string name="shake_tier_standard_desc">Normaal schudden</string>
+    <string name="shake_tier_low">Laag</string>
+    <string name="shake_tier_low_desc">Stevig schudden (minder fouten)</string>
+    <string name="shake_preset_gentle">Zacht</string>
+    <string name="shake_preset_normal">Normaal</string>
+    <string name="shake_preset_firm">Stevig</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">Steunen</string>
+    <string name="support_coinbridge_header">Steun CoinBridge</string>
+    <string name="support_development_desc">Advertentievrij, privé &amp; offline. Mogelijk gemaakt door vrijwillige fooien.</string>
+    <string name="support_card_supporter_desc">Bedankt! Jouw steun houdt CoinBridge privé en advertentievrij.</string>
+    <string name="support_card_prompt_desc">Geen reclame of tracking. Fooien houden koersen en functies up-to-date.</string>
+    <string name="support_card_cta_supporter">Supporter-opties</string>
+    <string name="support_card_cta_tip">Steun / Fooi</string>
+    <string name="supporter_badge_short">SUPPORTER</string>
+    <string name="active_supporter_badge">Supporter (%1$s)</string>
+    <string name="supporter_thank_you">Bedankt! Steunmeldingen zijn uitgeschakeld.</string>
+    <string name="support_hero_supporter_title">Hartelijk bedankt!</string>
+    <string name="support_hero_supporter_sub">Niveau: %1$s</string>
+    <string name="support_hero_sub">Houd CoinBridge snel &amp; advertentievrij</string>
+    <string name="support_hero_body">Onafhankelijke offline converter met nul reclame en nul dataverzameling.</string>
+    <string name="badge_ad_free">Reclamevrij</string>
+    <string name="badge_zero_trackers">Geen trackers</string>
+    <string name="badge_offline_first">Offline</string>
+    <string name="google_play_purchase_title">Google Play niveaus</string>
+    <string name="native_play_billing">Google Play betaling</string>
+    <string name="billing_unavailable_toast">Google Play betaling niet beschikbaar.</string>
+    <string name="tip_via_play_btn">Geef %1$s</string>
+    <string name="tier_1_title">Espresso</string>
+    <string name="tier_1_desc">Snelle boost voor indie-dev.</string>
+    <string name="tier_2_title">Koffie &amp; Donut</string>
+    <string name="tier_2_desc">Steunt updates &amp; bugfixes.</string>
+    <string name="tier_3_title">Dev Brandstof</string>
+    <string name="tier_3_desc">Steunt API\'s &amp; nieuwe functies.</string>
+    <string name="tier_4_title">Platina</string>
+    <string name="tier_4_desc">Sponsort reclamevrije software.</string>
+    <string name="tier_supporter_fallback">Supporter</string>
+    <string name="faq_header">Veelgestelde vragen</string>
+    <string name="faq_q1">Zijn er betaalde functies?</string>
+    <string name="faq_a1">Nee. Elke functie is gratis voor iedereen.</string>
+    <string name="faq_q2">Wat doet een fooi?</string>
+    <string name="faq_a2">Ontgrendelt de Supporter-badge en verbergt meldingen.</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 omrekeningen!</string>
+    <string name="milestone_10_desc">10 omrekeningen gedaan. Fooien houden CoinBridge advertentievrij.</string>
+    <string name="milestone_25_title">25 omrekeningen!</string>
+    <string name="milestone_25_desc">25 omrekeningen gedaan. Help CoinBridge snel en privé te houden.</string>
+    <string name="milestone_50_title">50 omrekeningen!</string>
+    <string name="milestone_50_desc">50 omrekeningen gedaan! Geef een fooi voor toekomstige updates.</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">Tevreden over %1$s?</string>
+    <string name="rating_dialog_question">Helpt de app bij je omrekeningen?</string>
+    <string name="rating_dialog_positive">Geweldig!</string>
+    <string name="rating_dialog_feedback">Kan beter</string>
+    <string name="rating_thanks_toast">Bedankt voor je beoordeling van %1$s!</string>
+    <string name="rating_feedback_toast">Bedankt! We blijven verbeteren.</string>
+    <string name="share_dialog_title">%1$s delen?</string>
+    <string name="share_dialog_msg">Reclamevrij, offline en privé. Deel %1$s met vrienden!</string>
+    <string name="share_dialog_confirm">Delen</string>
+    <string name="share_intent_subject">CoinBridge Converter</string>
+    <string name="share_intent_text">Probeer CoinBridge: reclamevrije offline valuta- en eenhedenconverter voor Android!</string>
+    <string name="share_chooser_title">CoinBridge delen</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Snelle widget</string>
+    <string name="glance_widget_offline">OFFLINE</string>
+    <string name="glance_widget_live">LIVE</string>
+    <string name="glance_widget_sync">Widget vernieuwen</string>
+</resources>

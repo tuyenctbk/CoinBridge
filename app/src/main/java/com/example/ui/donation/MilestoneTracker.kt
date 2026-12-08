@@ -1,15 +1,16 @@
 package com.example.ui.donation
 
 import android.content.Context
-import android.util.Log
+import androidx.annotation.StringRes
+import com.example.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 data class Milestone(
     val count: Int,
-    val title: String,
-    val description: String,
+    @param:StringRes val titleRes: Int,
+    @param:StringRes val descriptionRes: Int,
     val badgeIconText: String
 )
 
@@ -23,20 +24,20 @@ object MilestoneTracker {
     val MILESTONES = listOf(
         Milestone(
             count = 10,
-            title = "10 Tasks Completed! 🎉",
-            description = "You've completed 10 successful currency operations with CoinBridge. If this app is saving you time, consider supporting independent development!",
+            titleRes = R.string.milestone_10_title,
+            descriptionRes = R.string.milestone_10_desc,
             badgeIconText = "10"
         ),
         Milestone(
             count = 25,
-            title = "25 Tasks Milestone! 🌟",
-            description = "Quarter-century landmark! You've completed 25 tasks with CoinBridge. Help us stay 100% ad-free and privacy-focused by supporting the developer.",
+            titleRes = R.string.milestone_25_title,
+            descriptionRes = R.string.milestone_25_desc,
             badgeIconText = "25"
         ),
         Milestone(
             count = 50,
-            title = "50 Tasks Power User! 🏆",
-            description = "You are officially a CoinBridge Power User with 50 completed tasks! Consider leaving a tip to keep future features coming.",
+            titleRes = R.string.milestone_50_title,
+            descriptionRes = R.string.milestone_50_desc,
             badgeIconText = "50"
         )
     )

@@ -19,8 +19,11 @@ import com.example.data.model.UnitCategory
 import com.example.data.repository.CurrencyRepository
 import com.example.ui.calculator.ExpressionEvaluator
 import com.example.ui.calculator.ExpressionEvaluator.toCleanString
+import com.example.ui.screens.OnboardingPreferenceManager
 import com.example.ui.security.BiometricAuthManager
 import com.example.ui.security.BiometricStatus
+import com.example.ui.theme.AppThemeMode
+import com.example.ui.theme.ThemePreferenceManager
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -62,15 +65,37 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
 
+    // Theme Mode & Onboarding State
+    private val _themeMode = MutableStateFlow(ThemePreferenceManager.getThemeMode(application))
+    val themeMode: StateFlow<AppThemeMode> = _themeMode.asStateFlow()
+
+    private val _hasCompletedOnboarding = MutableStateFlow(OnboardingPreferenceManager.hasCompletedOnboarding(application))
+    val hasCompletedOnboarding: StateFlow<Boolean> = _hasCompletedOnboarding.asStateFlow()
+
     // Biometric Security State
     private val _isBiometricLockEnabled = MutableStateFlow(BiometricAuthManager.isBiometricLockEnabled(application))
     val isBiometricLockEnabled: StateFlow<Boolean> = _isBiometricLockEnabled.asStateFlow()
 
+    private val _isHistoryProtectionEnabled = MutableStateFlow(BiometricAuthManager.isHistoryProtectionEnabled(application))
+    val isHistoryProtectionEnabled: StateFlow<Boolean> = _isHistoryProtectionEnabled.asStateFlow()
+
+    private val _isSensitiveConversionAuthEnabled = MutableStateFlow(BiometricAuthManager.isSensitiveConversionAuthEnabled(application))
+    val isSensitiveConversionAuthEnabled: StateFlow<Boolean> = _isSensitiveConversionAuthEnabled.asStateFlow()
+
     private val _isAppLocked = MutableStateFlow(_isBiometricLockEnabled.value)
     val isAppLocked: StateFlow<Boolean> = _isAppLocked.asStateFlow()
 
+    private val _isFinancialHistoryUnlocked = MutableStateFlow(false)
+    val isFinancialHistoryUnlocked: StateFlow<Boolean> = _isFinancialHistoryUnlocked.asStateFlow()
+
+    private val _isSensitiveSessionVerified = MutableStateFlow(false)
+    val isSensitiveSessionVerified: StateFlow<Boolean> = _isSensitiveSessionVerified.asStateFlow()
+
     private val _biometricStatus = MutableStateFlow(BiometricAuthManager.checkBiometricStatus(application))
     val biometricStatus: StateFlow<BiometricStatus> = _biometricStatus.asStateFlow()
+
+    private var lastBackgroundTimestamp: Long = 0L
+    private var lastSensitiveAuthTimestamp: Long = 0L
 
     // Bill Splitter State
     private val _billAmountInput = MutableStateFlow("")
@@ -106,6 +131,17 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
 
     private val _trendIsLoading = MutableStateFlow(false)
     val trendIsLoading: StateFlow<Boolean> = _trendIsLoading.asStateFlow()
+
+    // 24-Hour Crypto-to-Fiat Mini Chart State
+    private val _selectedCryptoCode = MutableStateFlow<String?>(null)
+    private val _crypto24hPair = MutableStateFlow(Pair(Currency.find("BTC"), Currency.DEFAULT_BASE))
+    val crypto24hPair: StateFlow<Pair<Currency, Currency>> = _crypto24hPair.asStateFlow()
+
+    private val _crypto24hPoints = MutableStateFlow<List<HistoricalRatePoint>>(emptyList())
+    val crypto24hPoints: StateFlow<List<HistoricalRatePoint>> = _crypto24hPoints.asStateFlow()
+
+    private val _crypto24hIsLoading = MutableStateFlow(false)
+    val crypto24hIsLoading: StateFlow<Boolean> = _crypto24hIsLoading.asStateFlow()
 
     // Unit Converter State
     private val _unitCategory = MutableStateFlow(UnitCategory.WEIGHT)
@@ -158,6 +194,7 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
 
     private var refreshJob: Job? = null
     private var trendsJob: Job? = null
+    private var crypto24hJob: Job? = null
 
     init {
         refreshRates()
@@ -172,6 +209,27 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
         com.example.ui.donation.MilestoneTracker.recordAppLaunch(application)
     }
 
+    // Theme & Onboarding Actions
+    fun setThemeMode(mode: AppThemeMode) {
+        ThemePreferenceManager.setThemeMode(getApplication(), mode)
+        _themeMode.value = mode
+    }
+
+    fun toggleTheme(currentlyDark: Boolean) {
+        val nextMode = if (currentlyDark) AppThemeMode.LIGHT else AppThemeMode.DARK
+        setThemeMode(nextMode)
+    }
+
+    fun completeOnboarding() {
+        OnboardingPreferenceManager.setOnboardingCompleted(getApplication(), true)
+        _hasCompletedOnboarding.value = true
+    }
+
+    fun replayOnboarding() {
+        _hasCompletedOnboarding.value = false
+    }
+
+    // Biometric Security Actions
     fun setBiometricLockEnabled(enabled: Boolean) {
         BiometricAuthManager.setBiometricLockEnabled(getApplication(), enabled)
         _isBiometricLockEnabled.value = enabled
@@ -180,7 +238,31 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun setHistoryProtectionEnabled(enabled: Boolean) {
+        BiometricAuthManager.setHistoryProtectionEnabled(getApplication(), enabled)
+        _isHistoryProtectionEnabled.value = enabled
+        if (!enabled) {
+            _isFinancialHistoryUnlocked.value = true
+        } else {
+            _isFinancialHistoryUnlocked.value = false
+        }
+    }
+
+    fun setSensitiveConversionAuthEnabled(enabled: Boolean) {
+        BiometricAuthManager.setSensitiveConversionAuthEnabled(getApplication(), enabled)
+        _isSensitiveConversionAuthEnabled.value = enabled
+        if (!enabled) {
+            _isSensitiveSessionVerified.value = true
+        } else {
+            _isSensitiveSessionVerified.value = false
+            lastSensitiveAuthTimestamp = 0L
+        }
+    }
+
     fun lockApp() {
+        _isFinancialHistoryUnlocked.value = false
+        _isSensitiveSessionVerified.value = false
+        lastSensitiveAuthTimestamp = 0L
         if (_isBiometricLockEnabled.value) {
             _isAppLocked.value = true
         }
@@ -188,6 +270,57 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
 
     fun unlockApp() {
         _isAppLocked.value = false
+        markSensitiveSessionVerified()
+    }
+
+    fun unlockFinancialHistory() {
+        _isFinancialHistoryUnlocked.value = true
+        markSensitiveSessionVerified()
+    }
+
+    fun lockFinancialHistory() {
+        _isFinancialHistoryUnlocked.value = false
+    }
+
+    fun markSensitiveSessionVerified(now: Long = System.currentTimeMillis()) {
+        lastSensitiveAuthTimestamp = now
+        _isSensitiveSessionVerified.value = true
+    }
+
+    fun isSensitiveSessionValid(now: Long = System.currentTimeMillis()): Boolean {
+        val gracePeriodMs = 120_000L // 2 minutes verified session window
+        val valid = lastSensitiveAuthTimestamp > 0L && (now - lastSensitiveAuthTimestamp) <= gracePeriodMs
+        if (!valid && _isSensitiveSessionVerified.value) {
+            _isSensitiveSessionVerified.value = false
+        }
+        return valid
+    }
+
+    fun requiresBiometricForCurrentConversion(now: Long = System.currentTimeMillis()): Boolean {
+        if (!_isSensitiveConversionAuthEnabled.value) return false
+        if (!_biometricStatus.value.canAuthenticate) return false
+        val isSensitive = BiometricAuthManager.isSensitiveConversion(
+            amount = _evaluatedAmount.value,
+            isBaseCrypto = _baseCurrency.value.isCrypto
+        )
+        return isSensitive && !isSensitiveSessionValid(now)
+    }
+
+    fun onAppBackgrounded(now: Long = System.currentTimeMillis()) {
+        lastBackgroundTimestamp = now
+    }
+
+    fun onAppForegrounded(now: Long = System.currentTimeMillis()) {
+        val backgroundLockDelayMs = 15_000L
+        if (lastBackgroundTimestamp > 0L && (now - lastBackgroundTimestamp) >= backgroundLockDelayMs) {
+            _isFinancialHistoryUnlocked.value = false
+            _isSensitiveSessionVerified.value = false
+            lastSensitiveAuthTimestamp = 0L
+            if (_isBiometricLockEnabled.value) {
+                _isAppLocked.value = true
+            }
+        }
+        lastBackgroundTimestamp = 0L
     }
 
     fun refreshBiometricStatus() {
@@ -206,6 +339,7 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
 
             recalculateConversions()
             recalculateBill()
+            loadCrypto24hTrend()
             userEngagementManager.recordManualRefresh()
             evaluateEngagementPrompt(isCriticalFlowActive = false)
         }
@@ -226,26 +360,50 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun setBaseCurrency(currency: Currency) {
-        if (_baseCurrency.value.code == currency.code) return
+        val oldBase = _baseCurrency.value
+        if (oldBase.code == currency.code) return
         _baseCurrency.value = currency
 
-        // If target list contains the new base, remove it or swap
-        val newTargets = _targetCurrencies.value.filter { it.code != currency.code }
-        _targetCurrencies.value = newTargets
+        // If target list contains the new base, remove it; guarantee at least 1 target remains
+        val filteredTargets = _targetCurrencies.value.filter { it.code != currency.code }
+        _targetCurrencies.value = if (filteredTargets.isEmpty()) listOf(oldBase) else filteredTargets
 
         refreshRates()
+    }
+
+    fun getUnitRate(fromCode: String, toCode: String): Double {
+        val fromUpper = fromCode.uppercase()
+        val toUpper = toCode.uppercase()
+        if (fromUpper == toUpper) return 1.0
+        val rates = _currentRates.value
+        val fromRate = rates[fromUpper]
+        val toRate = rates[toUpper]
+        if (fromRate != null && fromRate > 0.0 && toRate != null && toRate > 0.0) {
+            return toRate / fromRate
+        }
+        val converted = _convertedValues.value[toUpper]
+        val amount = _evaluatedAmount.value
+        return if (converted != null && amount > 0.0) converted / amount else 1.0
     }
 
     fun addTargetCurrency(currency: Currency) {
         if (_targetCurrencies.value.any { it.code == currency.code } || currency.code == _baseCurrency.value.code) return
         _targetCurrencies.value = _targetCurrencies.value + currency
+        if (currency.isCrypto && !_baseCurrency.value.isCrypto) {
+            _selectedCryptoCode.value = currency.code
+        }
         recalculateConversions()
+        loadCrypto24hTrend()
     }
 
     fun removeTargetCurrency(currency: Currency) {
         if (_targetCurrencies.value.size <= 1) return // Keep at least 1 target
         _targetCurrencies.value = _targetCurrencies.value.filter { it.code != currency.code }
+        if (_selectedCryptoCode.value == currency.code) {
+            _selectedCryptoCode.value = null
+        }
         recalculateConversions()
+        loadCrypto24hTrend()
     }
 
     fun swapBaseWithTarget(target: Currency) {
@@ -255,6 +413,45 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
             if (it.code == target.code) oldBase else it
         }
         refreshRates()
+    }
+
+    fun selectCryptoFor24hChart(crypto: Currency) {
+        if (!crypto.isCrypto) return
+        _selectedCryptoCode.value = crypto.code
+        loadCrypto24hTrend()
+    }
+
+    private fun resolveActiveCryptoFiatPair(): Pair<Currency, Currency> {
+        val base = _baseCurrency.value
+        val targets = _targetCurrencies.value
+        return if (base.isCrypto) {
+            val fiat = targets.firstOrNull { !it.isCrypto } ?: Currency.DEFAULT_BASE
+            Pair(base, fiat)
+        } else {
+            val targetCryptos = targets.filter { it.isCrypto }
+            val chosenCode = _selectedCryptoCode.value
+            val crypto = chosenCode?.let { code ->
+                targetCryptos.find { it.code == code }
+                    ?: Currency.ALL_CURRENCIES.find { it.code == code && it.isCrypto }
+            } ?: targetCryptos.firstOrNull() ?: Currency.find("BTC")
+            Pair(crypto, base)
+        }
+    }
+
+    fun loadCrypto24hTrend() {
+        val pair = resolveActiveCryptoFiatPair()
+        _crypto24hPair.value = pair
+        crypto24hJob?.cancel()
+        crypto24hJob = viewModelScope.launch {
+            _crypto24hIsLoading.value = true
+            val points = repository.getCrypto24hTrend(
+                cryptoCode = pair.first.code,
+                fiatCode = pair.second.code,
+                currentRates = _currentRates.value
+            )
+            _crypto24hPoints.value = points
+            _crypto24hIsLoading.value = false
+        }
     }
 
     private fun recalculateConversions(logToHistory: Boolean = false) {
@@ -314,6 +511,13 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
 
     fun setBillHomeCurrency(currency: Currency) {
         _billHomeCurrency.value = currency
+        recalculateBill()
+    }
+
+    fun swapBillCurrencies() {
+        val prevForeign = _billForeignCurrency.value
+        _billForeignCurrency.value = _billHomeCurrency.value
+        _billHomeCurrency.value = prevForeign
         recalculateBill()
     }
 
@@ -423,6 +627,16 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
         val temp = _unitFrom.value
         _unitFrom.value = _unitTo.value
         _unitTo.value = temp
+        recalculateUnitConversions()
+    }
+
+    fun restoreUnitFromHistory(from: PhysicalUnit, to: PhysicalUnit, value: Double) {
+        _unitCategory.value = from.category
+        _unitFrom.value = from
+        _unitTo.value = to
+        val formatted = PhysicalUnit.formatUnitValue(value)
+        _unitExpressionInput.value = formatted
+        _unitEvaluatedAmount.value = value
         recalculateUnitConversions()
     }
 

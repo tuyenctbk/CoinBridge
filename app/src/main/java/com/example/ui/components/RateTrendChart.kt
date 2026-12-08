@@ -31,9 +31,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.HistoricalRatePoint
 import com.example.ui.calculator.ExpressionEvaluator.toCleanString
 import java.util.Locale
@@ -52,7 +54,7 @@ fun RateTrendChart(
                 .height(200.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("No historical data available", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.no_historical_data), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         return
     }
@@ -93,7 +95,7 @@ fun RateTrendChart(
             ) {
                 Column {
                     Text(
-                        text = "$fromCode ➔ $toCode Historical Rate",
+                        text = stringResource(R.string.historical_rate_label, fromCode, toCode),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -106,7 +108,11 @@ fun RateTrendChart(
                         color = MaterialTheme.colorScheme.primary
                     )
                     Text(
-                        text = if (selectedPointIndex != null) "Date: ${activePoint.date} (tap to inspect)" else "Latest: ${activePoint.date}",
+                        text = if (selectedPointIndex != null) {
+                            stringResource(R.string.chart_date_inspect, activePoint.date)
+                        } else {
+                            stringResource(R.string.chart_latest_date, activePoint.date)
+                        },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -249,9 +255,9 @@ fun RateTrendChart(
                         .padding(horizontal = 14.dp, vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text("Low: ${minRate.toCleanString()}", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("Avg: ${avgRate.toCleanString()}", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text("High: ${maxRate.toCleanString()}", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.stat_low, minRate.toCleanString()), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.stat_avg, avgRate.toCleanString()), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.stat_high, maxRate.toCleanString()), fontSize = 12.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }

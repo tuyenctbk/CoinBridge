@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">Konverter mata uang privat &amp; offline</string>
+    <string name="splash_loading">Memuat kurs…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_next">Lanjut</string>
+    <string name="onboarding_get_started">Mulai</string>
+    <string name="onboarding_badge_1">Fiat &amp; Kripto</string>
+    <string name="onboarding_title_1">Kurs Langsung &amp; Kripto 24j</string>
+    <string name="onboarding_desc_1">Konversi mata uang &amp; kripto dengan grafik 24j serta pencarian cepat.</string>
+    <string name="onboarding_badge_2">Siap Offline</string>
+    <string name="onboarding_title_2">Kalkulator, Tagihan &amp; Satuan</string>
+    <string name="onboarding_desc_2">Bagi tagihan dengan tip, konversi satuan, dan hitung kapan saja offline.</string>
+    <string name="onboarding_badge_3">Privasi Biometrik</string>
+    <string name="onboarding_title_3">Kunci Sidik Jari &amp; Wajah</string>
+    <string name="onboarding_desc_3">Lindungi konversi sensitif &amp; riwayat dengan biometrik dan tema terang/gelap.</string>
+    <string name="replay_onboarding_btn">Panduan Awal</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">Mata Uang</string>
+    <string name="tab_unit">Satuan</string>
+    <string name="tab_bill_splitter">Tagihan</string>
+    <string name="tab_rate_trends">Tren</string>
+    <string name="tab_saved">Tersimpan</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">Kembali</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_clear">Hapus</string>
+    <string name="action_clear_all">Hapus Semua</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_copied_value">Disalin %1$s</string>
+    <string name="action_search">Cari</string>
+    <string name="action_sync">Sinkron</string>
+    <string name="action_swap">Tukar</string>
+    <string name="action_remove">Hapus</string>
+    <string name="action_dismiss">Tutup</string>
+    <string name="action_keypad">Keypad</string>
+    <string name="action_decrease">Kurangi</string>
+    <string name="action_increase">Tambah</string>
+    <string name="action_unstar">Hapus Favorit</string>
+    <string name="action_maybe_later">Nanti</string>
+    <string name="action_say_thanks">Tip</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline_cached">Cache Offline</string>
+    <string name="status_live_rates">Kurs Langsung</string>
+    <string name="toggle_dark_mode">Mode Gelap</string>
+    <string name="toggle_light_mode">Mode Terang</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">Pilih Mata Uang</string>
+    <string name="select_base_currency">Mata Uang Dasar</string>
+    <string name="add_target_currency">Tambah Target</string>
+    <string name="search_currency_placeholder">Cari nama, kode, atau simbol</string>
+    <string name="currency_search_results_count">%1$d ditemukan</string>
+    <string name="currency_search_empty">Tidak ada hasil untuk \"%1$s\"</string>
+    <string name="currency_search_reset">Hapus Pencarian</string>
+    <string name="filter_all">Semua</string>
+    <string name="filter_popular">Populer</string>
+    <string name="filter_fiat">Fiat</string>
+    <string name="filter_crypto">Kripto</string>
+    <string name="base_currency_label">Dasar</string>
+    <string name="target_conversions_header">Target</string>
+    <string name="add_target_button">Tambah</string>
+    <string name="instant_conversion">Kurs Instan</string>
+    <string name="last_synced">Sinkron: %1$s</string>
+    <string name="calculations_completed">%1$d Perhitungan!</string>
+    <string name="milestone_satisfaction_msg">Bebas iklan &amp; offline. Tip sukarela mendukung pengembangan independen.</string>
+    <string name="shake_detected_toast">Goyang: Mata uang ditukar</string>
+    <string name="live_rate_trends_card">Tren Kurs</string>
+    <string name="crypto_24h_badge">24J</string>
+    <string name="crypto_24h_subtitle">Tren kripto 24j</string>
+    <string name="crypto_24h_at_time">24j • %1$s</string>
+    <string name="crypto_24h_low">Min: %1$s</string>
+    <string name="crypto_24h_high">Maks: %1$s</string>
+    <string name="favorite_saved_toast">Disimpan %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Dihapus %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Terverifikasi • Tersimpan</string>
+    <string name="clip_label_currency">Nilai Mata Uang</string>
+    <string name="clip_label_unit">Nilai Satuan</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">Mata Uang Asal</string>
+    <string name="select_target_currency">Mata Uang Tujuan</string>
+    <string name="time_horizon_label">Rentang Waktu</string>
+    <string name="historical_rate_label">Kurs %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">Memuat tren…</string>
+    <string name="no_historical_data">Data tidak tersedia</string>
+    <string name="chart_date_inspect">Tanggal: %1$s</string>
+    <string name="chart_latest_date">Terbaru: %1$s</string>
+    <string name="range_7d">7H</string>
+    <string name="range_30d">30H</string>
+    <string name="range_90d">90H</string>
+    <string name="range_1y">1T</string>
+    <string name="stat_low">Min: %1$s</string>
+    <string name="stat_avg">Rata: %1$s</string>
+    <string name="stat_high">Maks: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Pembagi Tagihan</string>
+    <string name="bill_splitter_subtitle">Bagi tagihan, tambah tip, dan konversi ke mata uang Anda.</string>
+    <string name="bill_details_header">Detail Tagihan</string>
+    <string name="select_foreign_currency">Mata Uang Tagihan</string>
+    <string name="select_home_currency">Mata Uang Anda</string>
+    <string name="original_bill_amount">Jumlah Tagihan</string>
+    <string name="convert_to_home_label">Mata Uang Anda:</string>
+    <string name="tip_percentage">Tip</string>
+    <string name="split_count">Bagi</string>
+    <string name="people_count">%1$d orang</string>
+    <string name="person_single">1 orang</string>
+    <string name="split_summary_header">Ringkasan</string>
+    <string name="each_person_pays">PER ORANG</string>
+    <string name="total_bill_incl_tip">Total (termasuk tip):</string>
+    <string name="tip_amount_label">Tip (%1$d%%):</string>
+    <string name="conversion_rate_label">Kurs:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">Berat</string>
+    <string name="category_length">Panjang</string>
+    <string name="select_source_unit">Asal (%1$s)</string>
+    <string name="select_target_unit">Tujuan (%1$s)</string>
+    <string name="search_unit_placeholder">Cari satuan atau simbol</string>
+    <string name="no_matching_units">Tidak ada satuan cocok</string>
+    <string name="all_category_equivalents">Semua %1$s</string>
+    <string name="tap_to_target_unit">Ketuk untuk pilih</string>
+    <string name="recent_unit_conversions">Satuan Terbaru</string>
+    <string name="no_recent_unit_conversions">Belum ada riwayat satuan.</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">Favorit</string>
+    <string name="saved_currency_pairs">Mata Uang Tersimpan</string>
+    <string name="saved_unit_pairs">Satuan Tersimpan</string>
+    <string name="currency_history_logs">Riwayat Mata Uang</string>
+    <string name="unit_history_logs">Riwayat Satuan</string>
+    <string name="clear_history_dialog_title">Hapus Riwayat?</string>
+    <string name="clear_history_dialog_msg">Hapus permanen semua catatan mata uang dan satuan?</string>
+    <string name="history_cleared_toast">Riwayat dihapus</string>
+    <string name="no_favorite_currencies">Belum ada pasangan favorit.</string>
+    <string name="no_favorite_units">Belum ada satuan favorit.</string>
+    <string name="no_currency_history">Belum ada riwayat mata uang.</string>
+    <string name="no_unit_history">Belum ada riwayat satuan.</string>
+    <string name="privacy_tagline">Bebas Iklan • Tanpa Pelacak • Offline</string>
+    <string name="rate_app_btn">Nilai</string>
+    <string name="share_app_btn">Bagikan</string>
+    <string name="privacy_biometric_lock">Kunci Biometrik</string>
+    <string name="secure_financial_logs">Kunci aplikasi &amp; riwayat</string>
+    <string name="lock_app_now">Kunci Sekarang</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Aktifkan Kunci</string>
+    <string name="biometric_enable_subtitle">Verifikasi biometrik untuk mengaktifkan kunci</string>
+    <string name="biometric_enabled_toast">Kunci biometrik aktif</string>
+    <string name="biometric_configure_toast">Atur biometrik di Tersimpan</string>
+    <string name="biometric_open_settings_toast">Buka setelan Keamanan untuk daftar</string>
+    <string name="biometric_not_enrolled_session_toast">Belum ada biometrik — dibuka</string>
+    <string name="biometric_confirm_delete_title">Konfirmasi Hapus</string>
+    <string name="biometric_confirm_delete_subtitle">Autentikasi untuk menghapus riwayat</string>
+    <string name="biometric_confirm_delete_desc">Melindungi catatan keuangan Anda</string>
+    <string name="biometric_auth_error_toast">Galat autentikasi: %1$s</string>
+    <string name="biometric_verify_error_toast">Verifikasi gagal: %1$s</string>
+    <string name="app_locked_title">CoinBridge Terkunci</string>
+    <string name="app_locked_subtitle">Gunakan sidik jari atau wajah</string>
+    <string name="biometric_prompt_default_title">Buka CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Autentikasi untuk melanjutkan</string>
+    <string name="unlock_biometrics_btn">Buka Kunci</string>
+    <string name="use_passcode_btn">Gunakan PIN / Sandi</string>
+    <string name="biometric_enroll_settings_btn">Atur Biometrik</string>
+    <string name="biometric_history_locked_title">Riwayat Dilindungi</string>
+    <string name="biometric_history_locked_desc">Buka kunci untuk melihat %1$d catatan.</string>
+    <string name="biometric_unlock_history_btn">Buka Riwayat</string>
+    <string name="biometric_lock_history_btn">Kunci Riwayat</string>
+    <string name="biometric_sensitive_title">Verifikasi Konversi</string>
+    <string name="biometric_sensitive_subtitle">Konfirmasi %1$s %2$s dengan biometrik</string>
+    <string name="biometric_sensitive_badge">Dilindungi</string>
+    <string name="biometric_verified_badge">Terverifikasi</string>
+    <string name="biometric_protect_history_label">Lindungi Riwayat</string>
+    <string name="biometric_protect_history_desc">Minta biometrik untuk riwayat</string>
+    <string name="biometric_protect_sensitive_label">Pelindung Sensitif</string>
+    <string name="biometric_protect_sensitive_desc">Verifikasi ≥1.000 atau kripto</string>
+    <string name="biometric_status_ready">Sidik Jari / Wajah &amp; PIN Siap</string>
+    <string name="biometric_status_pin_only">PIN Siap (Daftar biometrik di Setelan)</string>
+    <string name="biometric_status_none">Belum ada kunci di perangkat</string>
+    <string name="biometric_status_no_hw">Tanpa sensor biometrik; atur PIN</string>
+    <string name="biometric_status_hw_unavailable">Sensor sementara tidak tersedia</string>
+    <string name="biometric_status_update_req">Perlu pembaruan keamanan</string>
+    <string name="biometric_status_unavailable">Biometrik tidak tersedia</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Goyang untuk Tukar</string>
+    <string name="shake_gesture_subtitle">Goyang perangkat untuk menukar mata uang</string>
+    <string name="shake_sensitivity_label">Sensitivitas: %1$s</string>
+    <string name="shake_tier_high">Tinggi</string>
+    <string name="shake_tier_high_desc">Ayunan ringan pergelangan</string>
+    <string name="shake_tier_standard">Standar</string>
+    <string name="shake_tier_standard_desc">Goyangan normal</string>
+    <string name="shake_tier_low">Rendah</string>
+    <string name="shake_tier_low_desc">Goyangan kuat (kurangi pemicu tak sengaja)</string>
+    <string name="shake_preset_gentle">Ringan</string>
+    <string name="shake_preset_normal">Normal</string>
+    <string name="shake_preset_firm">Kuat</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">Dukung</string>
+    <string name="support_coinbridge_header">Dukung CoinBridge</string>
+    <string name="support_development_desc">Bebas iklan, privat &amp; offline. Didukung oleh tip sukarela.</string>
+    <string name="support_card_supporter_desc">Terima kasih! Dukungan Anda menjaga CoinBridge tetap privat dan bebas iklan.</string>
+    <string name="support_card_prompt_desc">Tanpa iklan atau pelacak. Tip membantu kurs &amp; fitur tetap mutakhir.</string>
+    <string name="support_card_cta_supporter">Opsi Pendukung</string>
+    <string name="support_card_cta_tip">Dukung / Tip</string>
+    <string name="supporter_badge_short">PENDUKUNG</string>
+    <string name="active_supporter_badge">Pendukung (%1$s)</string>
+    <string name="supporter_thank_you">Terima kasih! Pengingat dukungan dinonaktifkan.</string>
+    <string name="support_hero_supporter_title">Terima Kasih!</string>
+    <string name="support_hero_supporter_sub">Tingkat: %1$s</string>
+    <string name="support_hero_sub">Jaga CoinBridge tetap cepat &amp; bebas iklan</string>
+    <string name="support_hero_body">Konverter offline independen tanpa iklan dan tanpa pengumpulan data.</string>
+    <string name="badge_ad_free">Bebas Iklan</string>
+    <string name="badge_zero_trackers">Tanpa Pelacak</string>
+    <string name="badge_offline_first">Offline</string>
+    <string name="google_play_purchase_title">Tingkat Google Play</string>
+    <string name="native_play_billing">Pembayaran Google Play</string>
+    <string name="billing_unavailable_toast">Pembayaran Google Play tidak tersedia.</string>
+    <string name="tip_via_play_btn">Tip %1$s</string>
+    <string name="tier_1_title">Espresso</string>
+    <string name="tier_1_desc">Semangat cepat untuk dev indie.</string>
+    <string name="tier_2_title">Kopi &amp; Donat</string>
+    <string name="tier_2_desc">Mendukung pembaruan &amp; perbaikan.</string>
+    <string name="tier_3_title">Energi Dev</string>
+    <string name="tier_3_desc">Mendukung API &amp; fitur baru.</string>
+    <string name="tier_4_title">Platinum</string>
+    <string name="tier_4_desc">Mensponsori software bebas iklan.</string>
+    <string name="tier_supporter_fallback">Pendukung</string>
+    <string name="faq_header">Tanya Jawab</string>
+    <string name="faq_q1">Apakah ada fitur terkunci?</string>
+    <string name="faq_a1">Tidak. Semua fitur gratis untuk semua orang.</string>
+    <string name="faq_q2">Apa manfaat memberi tip?</string>
+    <string name="faq_a2">Membuka lencana Pendukung dan menyembunyikan pengingat tip.</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 Konversi!</string>
+    <string name="milestone_10_desc">10 konversi selesai. Tip sukarela menjaga CoinBridge bebas iklan.</string>
+    <string name="milestone_25_title">25 Konversi!</string>
+    <string name="milestone_25_desc">25 konversi selesai. Bantu jaga CoinBridge cepat dan privat.</string>
+    <string name="milestone_50_title">50 Konversi!</string>
+    <string name="milestone_50_desc">50 konversi selesai! Beri tip untuk mendukung pembaruan mendatang.</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">Suka %1$s?</string>
+    <string name="rating_dialog_question">Apakah aplikasi ini membantu konversi Anda?</string>
+    <string name="rating_dialog_positive">Suka sekali!</string>
+    <string name="rating_dialog_feedback">Perlu perbaikan</string>
+    <string name="rating_thanks_toast">Terima kasih telah menilai %1$s!</string>
+    <string name="rating_feedback_toast">Terima kasih! Kami akan terus meningkatkan aplikasi.</string>
+    <string name="share_dialog_title">Bagikan %1$s?</string>
+    <string name="share_dialog_msg">Bebas iklan, offline, dan privat. Bagikan %1$s ke teman!</string>
+    <string name="share_dialog_confirm">Bagikan</string>
+    <string name="share_intent_subject">Konverter CoinBridge</string>
+    <string name="share_intent_text">Coba CoinBridge: konverter mata uang &amp; satuan offline bebas iklan untuk Android!</string>
+    <string name="share_chooser_title">Bagikan CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Widget Cepat</string>
+    <string name="glance_widget_offline">OFFLINE</string>
+    <string name="glance_widget_live">LANGSUNG</string>
+    <string name="glance_widget_sync">Sinkron Widget</string>
+</resources>

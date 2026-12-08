@@ -1,320 +1,521 @@
 "Language","Language_Code","Title","Short_Description","Full_Description"
-"English","en-US","CoinBridge: Currency Converter","Offline currency and unit converter with trends, bill splitter, and security","CoinBridge is a clean, private, and offline-first currency and physical unit converter designed for travelers, shoppers, and finance enthusiasts.
+"English","en-US","CoinBridge: Currency & Crypto","Offline fiat & crypto converter with 24h charts, bill splitter, and privacy lock","CoinBridge is a fast, private, offline-first currency and unit converter designed for travelers, shoppers, and everyday finance.
 
-KEY FEATURES:
+Key Features:
 
-• Instant Currency Conversion
-Convert between over 150 fiat currencies and major cryptocurrencies including Bitcoin (BTC) and Ethereum (ETH). Exchange rates are automatically cached for complete offline reliability.
+• Live Fiat & Crypto Conversion
+Convert across 45 global fiat currencies and major cryptocurrencies including BTC, ETH, SOL, and BNB. Use the built-in calculator keypad, instant search by name, code, or symbol, and offline rate caching that works even in airplane mode.
 
-• Live Rate Trend Visualizations
-Explore historical rate movements with interactive 7-day, 30-day, 90-day, and 1-year rate charts to monitor market dynamics.
+• 24h Crypto Mini Chart & Historical Trends
+Inspect 24-hour crypto-to-fiat price trends directly on the converter, and explore 7-day, 30-day, 90-day, and 1-year historical exchange rate charts.
 
 • Smart Bill & Tip Splitter
-Quickly split restaurant dining bills and compute tips with friends. Seamlessly convert totals into your home currency.
+Split restaurant bills among friends, add custom tip percentages, and convert each person's share into your home currency automatically.
 
-• Multi-Category Unit Converter
-Effortlessly convert between standard physical measurement units:
-- Weight & Mass (kg, lb, g, oz, st)
-- Length & Distance (km, m, cm, mi, ft, in)
-- Volume & Capacity (l, ml, gal, fl oz, cup)
-- Temperature (Celsius, Fahrenheit, Kelvin)
-- Speed (km/h, mph, m/s, knots)
+• Weight & Length Unit Converter
+Convert accurately between everyday physical measurement units:
+- Weight & Mass (kg, g, mg, t, lb, oz, st, ct)
+- Length & Distance (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• Quick Shake Gesture
-Shake your device to instantly invert or swap base and target currencies without tapping. Sensitivity is fully customizable.
+• Shake to Swap & Dynamic Themes
+Shake your phone to swap currencies with adjustable sensitivity, and switch between light and dark Material 3 themes from the header.
 
-• Biometric Privacy Lock
-Protect your financial conversion records and custom pair preferences using Android fingerprint, facial authentication, or device PIN.
+• Biometric Security & Privacy
+Lock the app, protect your conversion history, and optionally verify high-value or crypto conversions with Android fingerprint, face unlock, or PIN.
 
-• 100% Ad-Free & Private
-No advertisements, no user tracking, and no external account sign-ins required. All calculation logs remain strictly on your device."
-"Spanish","es-ES","CoinBridge: Conversor Divisas","Conversor de divisas y unidades sin conexion con historial y division de cuenta","CoinBridge es un conversor de divisas y unidades de medida rapido, privado y sin conexion, ideal para viajes, compras y finanzas.
+• No Ads & Local-Only Storage
+No advertisements, no user tracking, and no account sign-in required. All favorites and history stay strictly on your device."
+"Spanish","es-ES","CoinBridge: Divisas y Cripto","Conversor offline de divisas y cripto con gráficos 24h, cuentas y biometría","CoinBridge es un conversor de divisas y unidades rápido, privado y sin conexión, pensado para viajes, compras y finanzas diarias.
 
-CARACTERISTICAS PRINCIPALES:
+Funciones principales:
 
-• Conversion instantanea de divisas
-Calcula tipos de cambio entre mas de 150 monedas fiduciarias y criptomonedas como Bitcoin (BTC) y Ethereum (ETH). Las tasas se almacenan localmente para operar sin conexion.
+• Conversión de divisas y criptomonedas
+Convierte entre 45 monedas globales y criptomonedas como BTC, ETH, SOL y BNB. Incluye teclado calculador, búsqueda instantánea por nombre, código o símbolo y caché sin conexión.
 
-• Graficos de tendencias historicas
-Visualiza graficos interactivos a 7 dias, 30 dias, 90 dias y 1 ano para analizar las fluctuaciones del mercado cambiario.
+• Gráfico cripto 24h y tendencias históricas
+Consulta la tendencia cripto de las últimas 24 horas y analiza gráficos históricos de 7 días, 30 días, 90 días y 1 año.
 
 • Divisor inteligente de cuentas y propinas
-Divide gastos en restaurantes y calcula propinas de forma automatica, con conversion directa a tu moneda de origen.
+Divide cuentas entre amigos, añade propina y convierte automáticamente el importe por persona a tu moneda local.
 
-• Conversor universal de unidades
-Realiza conversiones precisas entre diferentes categorias:
-- Peso y Masa (kg, lb, g, oz, st)
-- Longitud y Distancia (km, m, cm, mi, ft, in)
-- Volumen y Capacidad (l, ml, gal, fl oz, taza)
-- Temperatura (Celsius, Fahrenheit, Kelvin)
-- Velocidad (km/h, mph, m/s, nudos)
+• Conversor de unidades de peso y longitud
+Convierte con precisión medidas físicas cotidianas:
+- Peso y masa (kg, g, mg, t, lb, oz, st, ct)
+- Longitud y distancia (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• Gesto de agitacion rapido
-Agita el dispositivo para intercambiar las monedas seleccionadas al instante. Sensibilidad ajustable.
+• Agitar para intercambiar y tema claro/oscuro
+Agita el teléfono para invertir divisas con sensibilidad ajustable y alterna entre modo claro y oscuro al instante.
 
-• Bloqueo biometrico de privacidad
-Protege tu historial de calculo y pares favoritos mediante huella dactilar, reconocimiento facial o codigo PIN.
+• Privacidad con bloqueo biométrico
+Bloquea la app, protege tu historial financiero y verifica conversiones sensibles o cripto con huella, rostro o PIN.
 
-• Sin publicidad y 100% privado
-Sin anuncios comerciales, sin rastreo de usuarios y sin registro de cuentas. Todos tus datos permanecen en tu dispositivo."
-"French","fr-FR","CoinBridge: Devises et Taux","Convertisseur de devises et unites hors-ligne avec tendances et addition","CoinBridge est un convertisseur de devises et d unites moderne, prive et fonctionnant entierement hors-ligne, ideal pour les voyages et les achats.
+• Sin anuncios y datos locales
+Sin publicidad, sin rastreadores y sin crear cuentas. Todos tus favoritos e historial permanecen únicamente en tu dispositivo."
+"French","fr-FR","CoinBridge: Devises & Crypto","Convertisseur hors ligne de devises et crypto, graphiques 24h, addition et lock","CoinBridge est un convertisseur de devises et d'unités rapide, privé et conçu pour fonctionner hors ligne lors de vos voyages et achats quotidiens.
 
-FONCTIONNALITES PRINCIPALES :
+Fonctionnalités clés :
 
-• Conversion instantanee de devises
-Convertissez plus de 150 devises internationales et cryptomonnaies majeures comme Bitcoin (BTC) et Ethereum (ETH). Les taux sont conserves en memoire pour une utilisation sans connexion internet.
+• Conversion fiat et cryptomonnaies
+Convertissez 45 devises internationales et cryptos majeures dont BTC, ETH, SOL et BNB. Profitez d'une calculatrice intégrée, d'une recherche instantanée par nom, code ou symbole et d'un cache hors ligne.
 
-• Graphiques et tendances historiques
-Consultez l evolution des cours a travers des graphiques clairs sur 7 jours, 30 jours, 90 jours et 1 an.
+• Graphique crypto 24h et tendances historiques
+Suivez l'évolution des cryptos sur 24 heures directement dans le convertisseur et explorez les taux historiques sur 7 jours, 30 jours, 90 jours et 1 an.
 
-• Partage intelligent de l addition et pourboires
-Calculez facilement le pourboire et partagez l addition entre amis, avec conversion directe dans votre monnaie locale.
+• Partage d'addition et pourboire
+Partagez facilement l'addition entre amis, ajoutez le pourboire et convertissez la part de chacun dans votre devise locale.
 
-• Convertisseur universel d unites
-Convertissez rapidement vos mesures du quotidien :
-- Poids et Masse (kg, lb, g, oz, st)
-- Longueur et Distance (km, m, cm, mi, ft, in)
-- Volume et Capacite (l, ml, gal, fl oz, tasse)
-- Temperature (Celsius, Fahrenheit, Kelvin)
-- Vitesse (km/h, mph, m/s, noeuds)
+• Convertisseur d'unités de poids et longueur
+Convertissez avec précision les mesures du quotidien :
+- Poids et masse (kg, g, mg, t, lb, oz, st, ct)
+- Longueur et distance (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• Geste de secousse
-Secouez simplement votre smartphone pour inverser les devises selectionnees. La sensibilite est reglable selon vos preferences.
+• Secouer pour inverser et thèmes clair/sombre
+Secouez votre téléphone pour inverser les devises (sensibilité réglable) et changez entre mode clair et mode sombre en un geste.
 
-• Verrouillage biometric securise
-Securisez vos historiques de conversion grace au capteur d empreintes digitales ou a la reconnaissance faciale Android.
+• Sécurité biométrique
+Verrouillez l'application, protégez l'historique financier et vérifiez les conversions sensibles ou crypto par empreinte, visage ou code PIN.
 
-• 100% Sans Publicite et Respectueux de la vie privee
-Aucune annonce commerciale, aucun suivi publicitaire et aucune inscription requise."
-"German","de-DE","CoinBridge: Währungsrechner","Offline-Waehrungs- und Einheitenrechner mit Trends, Trinkgeld und Schutz","CoinBridge ist ein schneller, privater und offline-faehiger Waehrungs- und Einheitenrechner fuer Reisen, Finanzen und Alltag.
+• Sans publicité et 100 % local
+Aucune publicité, aucun traceur et aucune inscription requise. Vos favoris et votre historique restent exclusivement sur votre appareil."
+"German","de-DE","CoinBridge: Währung & Krypto","Offline-Währungs- & Kryptorechner mit 24h-Charts, Rechnungsteiler & Biometrie","CoinBridge ist ein schneller, privater Offline-Währungs- und Einheitenrechner für Reisen, Einkäufe und tägliche Finanzen.
 
-HAUPTMERKMALE:
+Hauptfunktionen:
 
-• Schnelle Waehrungsumrechnung
-Rechnen Sie zwischen ueber 150 Landeswaehrungen und fuehrenden Kryptowaehrungen wie Bitcoin (BTC) und Ethereum (ETH) um. Wechselkurse werden lokal zwischengespeichert.
+• Live-Umrechnung für Fiat & Krypto
+Rechne 45 weltweite Währungen und führende Kryptowährungen wie BTC, ETH, SOL und BNB um. Mit integriertem Rechner, Sofortsuche nach Name, Code oder Symbol und Offline-Cache.
 
-• Historische Wechselkurstrends
-Verfolgen Sie Kursentwicklungen mit uebersichtlichen Diagrammen fuer 7 Tage, 30 Tage, 90 Tage und 1 Jahr.
+• 24h-Krypto-Chart & historische Trends
+Verfolge 24-Stunden-Kryptokurse direkt im Rechner und analysiere historische Wechselkursverläufe für 7 Tage, 30 Tage, 90 Tage und 1 Jahr.
 
-• Smarter Rechnungs- und Trinkgeldrechner
-Teilen Sie Restaurantrechnungen praezise auf und berechnen Sie Trinkgelder mit automatischer Umrechnung in Ihre Heimatwaehrung.
+• Smarter Rechnungs- & Trinkgeldteiler
+Teile Restaurantrechnungen auf, berechne Trinkgeld und rechne den Betrag pro Person direkt in deine Heimatwährung um.
 
-• Universeller Einheitenrechner
-Unterstuetzt die wichtigsten physikalischen Masseinheiten:
-- Gewicht & Masse (kg, lb, g, oz, st)
-- Laenge & Distanz (km, m, cm, mi, ft, in)
-- Volumen & Hohlmasse (l, ml, gal, fl oz, Tasse)
-- Temperatur (Celsius, Fahrenheit, Kelvin)
-- Geschwindigkeit (km/h, mph, m/s, Knoten)
+• Einheitenrechner für Gewicht & Länge
+Präzise Umrechnung alltäglicher Maßeinheiten:
+- Gewicht & Masse (kg, g, mg, t, lb, oz, st, ct)
+- Länge & Distanz (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• Schuettel-Geste
-Schuetteln Sie das Smartphone fuer einen sofortigen Waehrungstausch. Die Empfindlichkeit laesst sich flexibel anpassen.
+• Schütteln zum Tauschen & Hell/Dunkel-Modus
+Schüttle dein Gerät zum schnellen Währungstausch (Empfindlichkeit einstellbar) und wechsle jederzeit zwischen hellem und dunklem Design.
 
-• Biometrische App-Sperre
-Schuetzen Sie Ihre Finanzdaten und Umrechnungshistorie per Fingerabdruck, Gesichtserkennung oder PIN.
+• Biometrischer Datenschutz
+Sperre die App, schütze deinen Finanzverlauf und prüfe sensible Beträge oder Krypto-Umrechnungen per Fingerabdruck, Gesicht oder PIN.
 
-• 100% Werbefrei & Datenschutzfreundlich
-Keine Werbebanner, kein Nutzer-Tracking und keine Registrierung notwendig. Ihre Daten verbleiben auf Ihrem Geraet."
-"Japanese","ja-JP","CoinBridge: 為替換算と単位計算","オフライン対応の為替換算・単位計算・割り勘・推移チャートツール","CoinBridgeは、完全オフライン対応・広告なし・プライバシー保護設計の通貨＆単位換算ツールです。海外旅行やショッピング、日々のビジネス計算を強力にサポートします。
+• Werbefrei & nur lokal gespeichert
+Keine Werbung, kein Tracking und kein Konto erforderlich. Alle Favoriten und Protokolle bleiben ausschließlich auf deinem Gerät."
+"Italian","it-IT","CoinBridge: Valute e Cripto","Convertitore offline valute e cripto con grafici 24h, conti e blocco biometrico","CoinBridge è un convertitore di valute e unità veloce, privato e offline, progettato per viaggi, acquisti e gestione quotidiana.
+
+Funzionalità principali:
+
+• Conversione valute fiat e cripto
+Converti 45 valute globali e principali criptovalute tra cui BTC, ETH, SOL e BNB. Include calcolatrice integrata, ricerca istantanea per nome, codice o simbolo e cache offline.
+
+• Grafico cripto 24h e trend storici
+Visualizza l'andamento cripto delle ultime 24 ore direttamente nel convertitore ed esplora i tassi storici a 7 giorni, 30 giorni, 90 giorni e 1 anno.
+
+• Dividi conto e mancia
+Dividi il conto tra amici, imposta la percentuale di mancia e converti automaticamente la quota individuale nella tua valuta.
+
+• Convertitore di peso e lunghezza
+Converti con precisione le unità di misura fisiche:
+- Peso e massa (kg, g, mg, t, lb, oz, st, ct)
+- Lunghezza e distanza (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Scuoti per scambiare e tema chiaro/scuro
+Scuoti lo smartphone per invertire le valute con sensibilità regolabile e passa tra tema chiaro e scuro dall'intestazione.
+
+• Sicurezza biometrica
+Blocca l'app, proteggi la cronologia finanziaria e verifica conversioni sensibili o cripto tramite impronta, volto o PIN.
+
+• Senza pubblicità e dati locali
+Nessuna pubblicità, nessun tracker e nessun account richiesto. Preferiti e cronologia restano esclusivamente sul tuo dispositivo."
+"Portuguese","pt-BR","CoinBridge: Moedas e Cripto","Conversor offline de moedas e cripto com gráficos 24h, contas e biometria","CoinBridge é um conversor de moedas e unidades rápido, privado e offline, criado para viagens, compras e finanças do dia a dia.
+
+Principais recursos:
+
+• Conversão de moedas fiat e cripto
+Converta 45 moedas globais e criptomoedas como BTC, ETH, SOL e BNB. Conta com teclado calculadora, busca instantânea por nome, código ou símbolo e cache offline.
+
+• Gráfico cripto 24h e tendências históricas
+Acompanhe a variação cripto das últimas 24 horas direto no conversor e consulte gráficos históricos de 7 dias, 30 dias, 90 dias e 1 ano.
+
+• Divisor de contas e gorjetas
+Divida contas de restaurante, adicione gorjeta e converta automaticamente o valor por pessoa para sua moeda local.
+
+• Conversor de peso e comprimento
+Converta medidas físicas com precisão:
+- Peso e massa (kg, g, mg, t, lb, oz, st, ct)
+- Comprimento e distância (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Agitar para inverter e temas claro/escuro
+Agite o celular para trocar moedas com sensibilidade ajustável e alterne entre tema claro e escuro pelo cabeçalho.
+
+• Proteção biométrica
+Bloqueie o app, proteja o histórico financeiro e valide conversões sensíveis ou cripto com digital, rosto ou PIN.
+
+• Sem anúncios e dados no dispositivo
+Sem propagandas, sem rastreadores e sem cadastro. Todos os favoritos e registros permanecem apenas no seu aparelho."
+"Japanese","ja-JP","CoinBridge: 為替＆暗号資産換算","オフライン対応の為替・暗号資産換算、24時間チャート、割り勘、生体認証保護","CoinBridgeは、旅行や買い物、日々の計算に最適な、広告なし・オフライン対応の通貨＆単位換算アプリです。
 
 主な機能：
 
-• 高速な為替レート換算
-150種類以上の世界各国の法定通貨および主要な暗号資産（Bitcoin、Ethereumなど）を即座に相互換算。レートは自動保存され、機内や電波の届かないオフライン環境でもそのまま使えます。
+• 法定通貨＆暗号資産の即時換算
+BTC、ETH、SOL、BNBを含む45種類の世界通貨と暗号資産に対応。内蔵電卓、名称・コード・記号による即時検索、オフラインキャッシュを備えています。
 
-• 過去のレート推移チャート
-7日間、30日間、90日間、1年間の為替推移グラフを搭載。相場の動きをひと目で把握できます。
+• 24時間暗号資産チャート＆過去の推移
+換算画面で暗号資産の24時間価格推移を確認でき、7日・30日・90日・1年の為替推移チャートも閲覧可能です。
 
 • 割り勘＆チップ計算
-食事代金の割り勘人数やチップ比率をすばやく計算。現地通貨から自国通貨への即時換算も可能です。
+食事代を人数で割り、チップを加えて1人あたりの金額を自国通貨へ自動換算します。
 
-• 多機能な単位換算
-日常や旅行で役立つ各種単位をスムーズに換算：
-- 重さ・質量 (kg, lb, g, oz, st)
-- 長さ・距離 (km, m, cm, mi, ft, in)
-- 体積・容量 (l, ml, gal, fl oz, cup)
-- 温度 (摂氏, 華氏, ケルビン)
-- 速度 (km/h, mph, m/s, ノット)
+• 重さ・長さの単位変換
+日常でよく使う物理単位を正確に換算：
+- 重さ・質量（kg, g, mg, t, lb, oz, st, ct）
+- 長さ・距離（m, km, cm, mm, mi, yd, ft, in, NM）
 
-• シェイク操作で瞬時に入れ替え
-端末を軽く振るだけで基準通貨と換算通貨を即座にスワップ。感度設定も細かく調整可能です。
+• シェイク入替＆ライト／ダーク切替
+端末を振って通貨を素早く入れ替え可能（感度調整対応）。ヘッダーからライト・ダークテーマを即時に切り替えられます。
 
-• 生体認証セキュリティロック
-指紋認証や顔認証、端末パスコードで履歴と設定を保護。第三者による閲覧を防ぎます。
+• 生体認証セキュリティ
+指紋・顔認証またはPINでアプリロック、履歴保護、高額・暗号資産換算時の確認を設定できます。
 
-• 完全広告ゼロ・追跡なし
-広告表示や個人情報の収集は一切行いません。すべての履歴データはお使いの端末内のみに安全に保存されます。"
-"Chinese Simplified","zh-CN","CoinBridge: 实时汇率与单位换算","支持离线运行的实时汇率换算、多功能单位计算、分账小费与走势图表","CoinBridge 是一款纯净、高效且完全支持离线使用的多功能汇率与单位换算工具，专为海淘、跨国商旅和日常财务计算而设计。
+• 広告なし・端末内完結
+広告や追跡、アカウント登録は一切不要。お気に入りや履歴はすべて端末内にのみ保存されます。"
+"Korean","ko-KR","CoinBridge: 환율 & 암호화폐 계산기","오프라인 환율·암호화폐 계산기, 24시간 차트, 더치페이 및 생체인증 잠금","CoinBridge는 여행, 직구, 일상 금융을 위해 설계된 빠르고 안전한 오프라인 환율 및 단위 변환기입니다.
 
-核心功能特性：
+주요 기능:
 
-• 即时多货币汇率换算
-支持全球超过 150 种法定货币以及比特币（BTC）、以太坊（ETH）等主流数字货币。汇率数据自动本地缓存，在飞行模式或无网络环境下依然顺畅可用。
+• 실시간 법정화폐 & 암호화폐 환율
+BTC, ETH, SOL, BNB 등 45종의 글로벌 통화와 주요 암호화폐를 즉시 변환합니다. 내장 계산기 키패드, 이름·코드·기호 빠른 검색, 오프라인 캐시를 지원합니다.
 
-• 历史汇率走势图表
-提供 7 天、30 天、90 天及 1 年周期的汇率走势曲线，让汇率波动与趋势一目了然。
+• 24시간 암호화폐 차트 & 과거 추이
+변환 화면에서 암호화폐 24시간 가격 흐름을 바로 확인하고, 7일·30일·90일·1년 과거 환율 차트를 살펴보세요.
 
-• 智能分账与小费计算器
-聚餐结账时快速分摊账单并计算小费，同时一键折算为本国货币，省时省心。
+• 스마트 더치페이 & 팁 계산기
+식사 비용과 팁을 인원별로 나누고, 1인당 금액을 자국 통화로 자동 환산합니다.
 
-• 全能物理单位换算
-涵盖日常及专业场景的常用单位体系：
-- 重量与质量（千克、磅、克、盎司、英石）
-- 长度与距离（公里、米、厘米、英里、英尺、英寸）
-- 容积与体积（升、毫升、加仑、液体盎司、杯）
-- 温度换算（摄氏度、华氏度、开氏度）
-- 速度换算（公里/小时、英里/小时、米/秒、节）
+• 무게 & 길이 단위 변환
+일상적인 물리 단위를 정확하게 변환합니다:
+- 무게 및 질량 (kg, g, mg, t, lb, oz, st, ct)
+- 길이 및 거리 (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• 摇一摇手势快捷对调
-晃动手机即可瞬间切换基准货币与目标货币，灵敏度可按需自由调节。
+• 흔들어 전환 & 라이트/다크 테마
+기기를 흔들어 통화를 빠르게 전환하고(감도 조절 가능), 상단 버튼으로 라이트/다크 테마를 즉시 전환하세요.
 
-• 生物识别隐私锁
-支持通过 Android 指纹识别、人脸识别或锁屏密码锁定账目与历史记录，全面守护财务隐私。
+• 생체인증 보안 보호
+지문, 얼굴 인식 또는 PIN으로 앱 잠금, 금융 기록 보호, 고액 및 암호화폐 변환 확인 기능을 설정할 수 있습니다.
 
-• 100% 纯净无广告 • 零追踪
-绝无弹窗推广，不收集用户个人数据，无需注册账户，所有换算日志均严格保存在您的本地设备中。"
-"Portuguese","pt-BR","CoinBridge: Câmbio de Moedas","Conversor de moedas e unidades offline com historico e divisao de conta","CoinBridge e um conversor de moedas e unidades rapido, confiavel e offline, desenvolvido para quem busca praticidade em viagens e compras.
+• 광고 없음 & 기기 내 저장
+광고, 추적기, 회원가입이 전혀 없습니다. 모든 즐겨찾기와 기록은 사용자의 기기에만 안전하게 저장됩니다."
+"Chinese Simplified","zh-CN","CoinBridge: 汇率与加密换算","离线法币与加密汇率换算，含24小时图表、账单分摊与生物识别锁","CoinBridge 是一款快速、私密且离线优先的汇率与单位换算工具，专为旅行、购物与日常财务打造。
 
-PRINCIPAIS RECURSOS:
+核心功能：
 
-• Conversao instantanea de moedas
-Consulte cotacoes entre mais de 150 moedas fiduciarias e criptomoedas como Bitcoin (BTC) e Ethereum (ETH). Dados salvos localmente para funcionamento 100% offline.
+• 实时法币与加密货币换算
+支持包括 BTC、ETH、SOL、BNB 在内的 45 种全球法币与主流加密货币。内置计算器键盘、按名称/代码/符号即时搜索，并支持离线缓存，飞行模式也能正常使用。
 
-• Graficos de historico cambial
-Acompanhe variacoes das taxas com graficos interativos de 7 dias, 30 dias, 90 dias e 1 ano.
+• 24 小时加密走势图与历史曲线
+在换算界面直接查看 24 小时加密价格趋势，并浏览 7 天、30 天、90 天及 1 年历史汇率图表。
 
-• Divisao inteligente de contas e gorjetas
-Calcule gorjetas e divida contas com amigos de forma simples, com conversao direta para a sua moeda local.
+• 智能账单与小费分摊
+快速计算聚餐分账与小费比例，并将每人应付金额自动折算为本国货币。
 
-• Conversor universal de unidades
-Converta medidas essenciais com precisao:
-- Peso e Massa (kg, lb, g, oz, st)
-- Comprimento e Distancia (km, m, cm, mi, ft, in)
-- Volume e Capacidade (l, ml, gal, fl oz, xicara)
-- Temperatura (Celsius, Fahrenheit, Kelvin)
-- Velocidade (km/h, mph, m/s, nos)
+• 重量与长度单位换算
+精准换算常用物理计量单位：
+- 重量与质量（kg, g, mg, t, lb, oz, st, ct）
+- 长度与距离（m, km, cm, mm, mi, yd, ft, in, NM）
 
-• Gesto de agitacao rapido
-Agite o celular para inverter as moedas instantaneamente. Sensibilidade totalmente ajustavel.
+• 摇一摇互换与明暗主题切换
+摇动手机即可快速互换货币（支持灵敏度调节），并在顶部一键切换浅色与深色主题。
 
-• Bloqueio biometrico de privacidade
-Proteja seus registros de conversao com biometria facial, impressao digital ou codigo PIN.
+• 生物识别安全防护
+支持指纹、面部识别或 PIN 码锁定应用、保护财务历史记录，并可为大额或加密换算开启安全验证。
 
-• 100% Sem Anuncios e Seguro
-Sem propagandas, sem coleta de dados pessoais e sem necessidade de cadastro."
-"Italian","it-IT","CoinBridge: Valute e Tassi","Convertitore di valute e unita offline con grafici e divisione del conto","CoinBridge e un convertitore di valute e unita di misura moderno, veloce e utilizzabile offline, ideale per viaggi, acquisti e finanza personale.
+• 无广告且仅本地存储
+无弹窗广告、无用户追踪、无需注册账号。所有收藏与记录仅保存在您的本地设备中。"
+"Chinese Traditional","zh-TW","CoinBridge: 匯率與加密換算","離線法幣與加密匯率換算，內建 24 小時圖表、分帳計算與生物辨識鎖","CoinBridge 是一款快速、重視隱私且離線優先的匯率與單位換算工具，適合旅遊、購物與日常理財使用。
 
-CARATTERISTICHE PRINCIPALI:
+主要功能：
 
-• Conversione istantanea delle valute
-Supporta oltre 150 valute mondiali e le principali criptovalute come Bitcoin (BTC) ed Ethereum (ETH). Tassi archiviati localmente per l uso senza connessione.
+• 即時法幣與加密貨幣換算
+支援包含 BTC、ETH、SOL、BNB 在內的 45 種全球貨幣與主流加密貨幣。內建計算機鍵盤、名稱/代碼/符號即時搜尋與離線快取，無網路也能流暢使用。
 
-• Grafici e tendenze storiche
-Monitora le fluttuazioni dei tassi di cambio su archi temporali di 7 giorni, 30 giorni, 90 giorni e 1 anno.
+• 24 小時加密走勢與歷史圖表
+在換算畫面即可檢視 24 小時加密貨幣價格趨勢，並瀏覽 7 天、30 天、90 天與 1 年歷史匯率走勢。
 
-• Divisione intelligente del conto e mance
-Calcola le mance e suddividi i conti tra amici al ristorante con conversione immediata nella tua valuta nazionale.
+• 智慧帳單與小費分攤
+快速計算聚餐分帳與小費比例，並自動將每人金額換算為本國貨幣。
 
-• Convertitore versatile di unita
-Supporta le principali unita di misura fisiche:
-- Peso e Massa (kg, lb, g, oz, st)
-- Lunghezza e Distanza (km, m, cm, mi, ft, in)
-- Volume e Capacita (l, ml, gal, fl oz, tazza)
-- Temperatura (Celsius, Fahrenheit, Kelvin)
-- Velocita (km/h, mph, m/s, nodi)
+• 重量與長度單位換算
+精準換算日常物理計量單位：
+- 重量與質量（kg, g, mg, t, lb, oz, st, ct）
+- 長度與距離（m, km, cm, mm, mi, yd, ft, in, NM）
 
-• Gesto di scuotimento
-Scuoti lo smartphone per scambiare immediatamente le valute selezionate. Sensibilita regolabile.
+• 搖一搖互換與深淺主題切換
+搖晃手機即可互換貨幣（可調整靈敏度），並於頂部一鍵切換淺色與深色主題。
 
-• Blocco biometrico per la privacy
-Metti al sicuro la cronologia delle tue conversioni tramite impronta digitale, riconoscimento facciale o codice PIN.
+• 生物辨識隱私保護
+透過指紋、臉部辨識或 PIN 碼鎖定 App、保護財務歷史紀錄，並可為高額或加密換算啟用驗證。
 
-• Senza Pubblicita e 100% Privato
-Nessun annuncio pubblicitario, nessun tracciamento dei dati e nessuna registrazione obbligatoria."
-"Vietnamese","vi-VN","CoinBridge: Đổi Tỷ Giá Tiền Tệ","Cong cu chuyen doi tien te va don vi ngoai tuyen, chia hoa don va bao mat","CoinBridge la ung dung chuyen doi ty gia tien te va don vi do luong hien dai, hoat dong hoan toan ngoai tuyen va bao mat tuyet doi.
+• 無廣告且僅儲存在本機
+無廣告干擾、零追蹤、免註冊帳號。所有最愛與歷史紀錄皆僅存放在您的裝置中。"
+"Vietnamese","vi-VN","CoinBridge: Đổi Tiền & Crypto","Đổi tiền tệ & crypto ngoại tuyến, biểu đồ 24h, chia hóa đơn và khóa sinh trắc","CoinBridge là ứng dụng đổi tiền tệ và đơn vị nhanh, riêng tư và hoạt động ngoại tuyến, tối ưu cho du lịch, mua sắm và tài chính hàng ngày.
 
-CAC TINH NANG NOI BAT:
+Tính năng nổi bật:
 
-• Quy doi ty gia tuc thi
-Chuyen doi giua hon 150 loai tien te the gioi cung cac dong tien dien tu pho bien nhu Bitcoin (BTC), Ethereum (ETH). Ty gia duoc luu tren thiet bi de su dung muot ma ngay ca khi khong co mang Internet.
+• Chuyển đổi tiền pháp định & Crypto
+Hỗ trợ 45 loại tiền tệ toàn cầu và tiền mã hóa phổ biến như BTC, ETH, SOL, BNB. Tích hợp bàn phím máy tính, tìm kiếm tức thì theo tên, mã hoặc ký hiệu và bộ nhớ đệm ngoại tuyến.
 
-• Bieu do xu huong ty gia lich su
-Theo doi bien dong ty gia truc quan qua cac moc thoi gian 7 ngay, 30 ngay, 90 ngay va 1 nam.
+• Biểu đồ Crypto 24h & Xu hướng lịch sử
+Theo dõi biến động giá crypto trong 24 giờ ngay trên màn hình chính và xem biểu đồ tỷ giá lịch sử 7 ngày, 30 ngày, 90 ngày và 1 năm.
 
-• Chia hoa don & tinh tien tip thong minh
-Chia tien an uong voi ban be de dang, tinh tien tip nhanh chong va quy doi truc tiep ve dong tien que huong cua ban.
+• Chia hóa đơn & tính tip thông minh
+Chia hóa đơn ăn uống nhanh chóng, cộng tiền tip và tự động quy đổi phần của mỗi người sang đồng tiền của bạn.
 
-• Bo chuyen doi don vi da nang
-Chuyen doi chinh xac giua cac don vi do luong thong dung:
-- Khoi luong & Can nang (kg, lb, g, oz, st)
-- Do dai & Khoang cach (km, m, cm, mi, ft, in)
-- The tich & Dung tich (l, ml, gal, fl oz, cup)
-- Nhiet do (Celsius, Fahrenheit, Kelvin)
-- Van toc (km/h, mph, m/s, knots)
+• Đổi đơn vị khối lượng & chiều dài
+Chuyển đổi chính xác các đơn vị đo lường thông dụng:
+- Khối lượng (kg, g, mg, t, lb, oz, st, ct)
+- Chiều dài (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• Cu chi lac may tien loi
-Lac nhe dien thoai de hoan doi nhanh giua dong tien goc va dong tien quy doi. Co the tuy chinh do nhay cam bien theo y thich.
+• Lắc để đảo chiều & Giao diện Sáng/Tối
+Lắc điện thoại để đổi chỗ tiền tệ với độ nhạy tùy chỉnh, cùng nút chuyển giao diện Sáng/Tối ngay trên thanh tiêu đề.
 
-• Khoa sinh trac hoc bao mat
-Bao ve nhat ky tai chinh va cai dat rieng tu bang van tay, nhan dien khuon mat hoac ma PIN thiet bi.
+• Bảo mật sinh trắc học
+Khóa ứng dụng, bảo vệ lịch sử tài chính và xác thực các chuyển đổi giá trị lớn hoặc crypto bằng vân tay, khuôn mặt hoặc mã PIN.
 
-• 100% Khong Quang Cao & Ton Trong Quyen Rieng Tu
-Khong quang cao lam phien, khong theo doi nguoi dung, khong yeu cau dang ky tai khoan. Moi du lieu luu tru cuc bo tren may cua ban."
-"Korean","ko-KR","CoinBridge: 실시간 환율 계산기","오프라인 지원 실시간 환율 계산기, 단위 변환, 더치페이 및 생체 보안","CoinBridge는 광고 없이 오프라인에서 즉시 사용할 수 있는 스마트 환율 및 단위 계산기입니다. 해외여행, 직구, 일상 업무에 최적화되어 있습니다.
-
-주요 핵심 기능:
-
-• 실시간 환율 계산
-전 세계 150개 이상의 법정 화폐와 비트코인(BTC), 이더리움(ETH) 등 주요 가상자산 환율을 실시간으로 계산합니다. 환율 정보가 기기에 자동 저장되어 비행기 모드나 오프라인 환경에서도 자유롭게 계산할 수 있습니다.
-
-• 과거 환율 동향 차트
-7일, 30일, 90일, 1년 기간의 환율 변동 추이를 직관적인 차트로 확인하고 시세 흐름을 파악하세요.
-
-• 더치페이 및 팁 계산기
-식사 후 인원별 부담금과 팁을 정확히 나누고, 원화 등 자국 통화로 즉시 환산하여 정산할 수 있습니다.
-
-• 다기능 단위 변환기
-일상생활과 업무에 필요한 다양한 단위를 손쉽게 변환하세요:
-- 무게 및 질량 (kg, lb, g, oz, st)
-- 길이 및 거리 (km, m, cm, mi, ft, in)
-- 부피 및 용량 (l, ml, gal, fl oz, cup)
-- 온도 (섭씨, 화씨, 켈빈)
-- 속도 (km/h, mph, m/s, 노트)
-
-• 흔들기 제스처
-기기를 가볍게 흔들면 기준 통화와 환전 통화가 즉시 맞바뀝니다. 감도를 원하는 대로 조정할 수 있습니다.
-
-• 생체 인증 보안 잠금
-지문, 얼굴 인식 또는 기기 PIN 번호로 환전 내역과 즐겨찾기를 안전하게 보호합니다.
-
-• 100% 광고 없음 & 프라이버시 보호
-광고가 전혀 없으며 사용자 데이터를 수집하거나 외부로 전송하지 않습니다. 모든 계산 내역은 오직 사용자의 기기에만 안전하게 보관됩니다."
-"Arabic","ar","CoinBridge: تحويل العملات","محول عملات ووحدات دون اتصال مع مؤشرات حية وتقسيم الفواتير وأمان متقدم","تطبيق CoinBridge هو أداة متطورة وخالية تماماً من الإعلانات لتحويل العملات والوحدات الفيزيائية، وتعمل دون الحاجة إلى اتصال بالإنترنت.
+• Không quảng cáo & Lưu cục bộ
+Không quảng cáo, không theo dõi người dùng, không cần tạo tài khoản. Mọi dữ liệu yêu thích và lịch sử chỉ lưu trên thiết bị của bạn."
+"Arabic","ar","CoinBridge: العملات والكريبتو","محول عملات وكريبتو دون إنترنت مع مخطط 24 ساعة، تقسيم الفاتورة وقفل حيوي","CoinBridge هو محول عملات ووحدات سريع وخاص يعمل دون إنترنت، مصمم للسفر والتسوق والعمليات المالية اليومية.
 
 الميزات الرئيسية:
 
-• تحويل فوري لأسعار الصرف
-تحويل بين أكثر من 150 عملة عالمية بالإضافة إلى العملات الرقمية الرائدة مثل بيتكوين (BTC) وإيثيريوم (ETH). يتم حفظ الأسعار تلقائياً للاستخدام في وضع عدم الاتصال.
+• تحويل فوري للعملات الورقية والرقمية
+حوّل بين 45 عملة عالمية ورقمية منها BTC وETH وSOL وBNB. يضم لوحة حاسبة مدمجة وبحثًا فوريًا بالاسم أو الرمز وذاكرة مؤقتة تعمل دون اتصال.
 
-• مؤشرات أسعار الصرف التاريخية
-رسوم بيانية تفاعلية لمتابعة تحركات أسعار العملات على مدى 7 أيام، 30 يوماً، 90 يوماً وسنة كاملة.
+• مخطط الكريبتو 24 ساعة والاتجاهات التاريخية
+تابع حركة أسعار العملات الرقمية خلال 24 ساعة مباشرة، واستعرض مخططات أسعار الصرف لـ 7 أيام و30 يومًا و90 يومًا وسنة كاملة.
 
-• حاسبة ذكية لتقسيم الفاتورة والإكرامية
-حساب دقيق لتقسيم فواتير المطاعم وتحديد الإكرامية، مع تحويل مباشر إلى عملتك المحلية.
+• تقسيم الفواتير والإكرامية بذكاء
+قسّم فواتير المطاعم مع الأصدقاء وأضف نسبة الإكرامية مع تحويل تلقائي لحصة كل شخص إلى عملتك المحلية.
 
-• محول شامل لمختلف الوحدات
-تحويل دقيق ومريح لمختلف وحدات القياس:
-- الوزن والكتلة (كغ، رطل، غرام، أونصة، ستون)
-- الطول والمسافة (كم، متر، سم، ميل، قدم، بوصة)
-- الحجم والسعة (لتر، مل، جالون، أونصة سائلة، كوب)
-- درجة الحرارة (مئوية، فهرنهايت، كلفن)
-- السرعة (كم/ساعة، ميل/ساعة، م/ثانية، عقدة)
+• محول وحدات الوزن والطول
+تحويل دقيق لوحدات القياس الفيزيائية اليومية:
+- الوزن والكتلة (kg, g, mg, t, lb, oz, st, ct)
+- الطول والمسافة (m, km, cm, mm, mi, yd, ft, in, NM)
 
-• إيماءة هز الهاتف السريعة
-قم بهز هاتفك لتبديل العملة الأساسية مع العملة المحولة على الفور، مع إمكانية تعديل الحساسية.
+• هزّ للتبديل والوضع الفاتح والداكن
+هزّ جهازك لتبديل العملات فورًا بحساسية قابلة للتعديل، وبدّل بين الوضع الفاتح والداكن بلمسة واحدة.
 
-• قفل أمان بيومتري لحماية الخصوصية
-حماية سجلاتك المالية وأزواج العملات المفضلة باستخدام بصمة الإصبع أو بصمة الوجه أو رمز المرور.
+• حماية بالقياسات الحيوية
+اقفل التطبيق واحمِ سجل تحويلاتك، وفعّل التحقق للعمليات الكبيرة أو الرقمية بالبصمة أو الوجه أو رمز PIN.
 
-• 100% بدون إعلانات وبخصوصية كاملة
-لا يحتوي على إعلانات، لا يتتبع المستخدمين، ولا يتطلب أي تسجيل دخول. تبقى جميع سجلاتك على جهازك فقط."
+• بدون إعلانات وتخزين محلي فقط
+لا توجد إعلانات ولا تتبع ولا حاجة لتسجيل حساب. تبقى جميع المفضلات والسجلات على جهازك فقط."
+"Hindi","hi-IN","CoinBridge: मुद्रा व क्रिप्टो","ऑफ़लाइन मुद्रा व क्रिप्टो परिवर्तक, 24h चार्ट, बिल विभाजक व बायोमेट्रिक लॉक","CoinBridge एक तेज़, निजी और ऑफ़लाइन-प्रथम मुद्रा एवं इकाई परिवर्तक है, जिसे यात्रा, खरीदारी और दैनिक वित्त के लिए बनाया गया है।
+
+मुख्य विशेषताएँ:
+
+• लाइव फ़िएट व क्रिप्टो रूपांतरण
+BTC, ETH, SOL और BNB सहित 45 वैश्विक मुद्राओं और प्रमुख क्रिप्टोकरेंसी में रूपांतरण करें। इसमें इन-बिल्ट कैलकुलेटर कीपैड, नाम/कोड/चिह्न से त्वरित खोज और ऑफ़लाइन दर कैशिंग शामिल है।
+
+• 24h क्रिप्टो चार्ट व ऐतिहासिक रुझान
+कन्वर्टर पर सीधे 24 घंटे का क्रिप्टो मूल्य रुझान देखें और 7 दिन, 30 दिन, 90 दिन व 1 वर्ष के ऐतिहासिक विनिमय दर चार्ट जांचें।
+
+• स्मार्ट बिल व टिप विभाजक
+दोस्तों के बीच बिल बाँटें, टिप प्रतिशत जोड़ें और प्रति व्यक्ति राशि को स्वतः अपनी मुद्रा में बदलें।
+
+• वज़न व लंबाई इकाई परिवर्तक
+दैनिक भौतिक इकाइयों को सटीकता से बदलें:
+- वज़न व द्रव्यमान (kg, g, mg, t, lb, oz, st, ct)
+- लंबाई व दूरी (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• शेक-टू-स्वैप व लाइट/डार्क थीम
+समायोज्य संवेदनशीलता के साथ फ़ोन हिलाकर मुद्राएँ बदलें और हेडर से लाइट व डार्क थीम के बीच तुरंत स्विच करें।
+
+• बायोमेट्रिक गोपनीयता सुरक्षा
+फ़िंगरप्रिंट, फ़ेस अनलॉक या PIN से ऐप लॉक करें, इतिहास सुरक्षित रखें और संवेदनशील या क्रिप्टो रूपांतरण सत्यापित करें।
+
+• विज्ञापन-मुक्त व केवल स्थानीय संग्रहण
+कोई विज्ञापन नहीं, कोई ट्रैकिंग नहीं और किसी खाते की आवश्यकता नहीं। आपके सभी पसंदीदा और लॉग केवल आपके डिवाइस पर रहते हैं।"
+"Russian","ru-RU","CoinBridge: Валюты и Крипто","Офлайн-конвертер валют и крипто с графиками 24ч, разделением счёта и защитой","CoinBridge — быстрый, приватный и работающий офлайн конвертер валют и физических единиц для путешествий, покупок и повседневных финансов.
+
+Основные возможности:
+
+• Конвертация фиатных и криптовалют
+Поддержка 45 мировых валют и популярных криптовалют, включая BTC, ETH, SOL и BNB. Встроенный калькулятор, мгновенный поиск по названию, коду или символу и локальный кэш курсов для работы без интернета.
+
+• Мини-график крипто 24ч и история курсов
+Отслеживайте динамику криптовалют за последние 24 часа прямо на главном экране и изучайте исторические графики за 7, 30, 90 дней и 1 год.
+
+• Умное разделение счёта и чаевых
+Делите счета в ресторанах, добавляйте чаевые и автоматически переводите долю каждого участника в свою валюту.
+
+• Конвертер единиц веса и длины
+Точный перевод повседневных физических величин:
+- Вес и масса (kg, g, mg, t, lb, oz, st, ct)
+- Длина и расстояние (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Жест встряхивания и светлая/тёмная тема
+Встряхните устройство для быстрого обмена валют (чувствительность настраивается) и переключайте светлую и тёмную темы прямо в шапке.
+
+• Биометрическая защита
+Блокируйте приложение, скрывайте историю операций и подтверждайте крупные или крипто-расчёты отпечатком пальца, лицом или PIN-кодом.
+
+• Без рекламы и только локальное хранение
+Никакой рекламы, трекеров и обязательных аккаунтов. Избранное и история хранятся исключительно на вашем устройстве."
+"Indonesian","id","CoinBridge: Mata Uang & Kripto","Konverter mata uang & kripto offline, grafik 24j, pembagi tagihan & biometrik","CoinBridge adalah konverter mata uang dan satuan yang cepat, privat, dan siap offline untuk perjalanan, belanja, dan keuangan harian.
+
+Fitur Utama:
+
+• Konversi Fiat & Kripto Langsung
+Konversi 45 mata uang global dan aset kripto utama termasuk BTC, ETH, SOL, dan BNB. Dilengkapi keypad kalkulator, pencarian cepat berdasarkan nama, kode, atau simbol, serta cache offline.
+
+• Grafik Mini Kripto 24j & Tren Historis
+Pantau tren harga kripto 24 jam langsung di layar konverter dan jelajahi grafik kurs historis 7 hari, 30 hari, 90 hari, hingga 1 tahun.
+
+• Pembagi Tagihan & Tip Cerdas
+Bagi tagihan makan bersama teman, tambahkan tip, dan konversi otomatis bagian tiap orang ke mata uang Anda.
+
+• Konverter Satuan Berat & Panjang
+Konversi akurat satuan pengukuran fisik harian:
+- Berat & Massa (kg, g, mg, t, lb, oz, st, ct)
+- Panjang & Jarak (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Goyang untuk Tukar & Tema Terang/Gelap
+Goyangkan ponsel untuk menukar mata uang dengan sensitivitas yang dapat diatur, lalu ganti tema terang atau gelap langsung dari header.
+
+• Keamanan Biometrik
+Kunci aplikasi, lindungi riwayat finansial, dan verifikasi konversi bernilai besar atau kripto menggunakan sidik jari, wajah, atau PIN.
+
+• Tanpa Iklan & Penyimpanan Lokal
+Bebas iklan, tanpa pelacak, dan tanpa perlu akun. Semua favorit dan riwayat tersimpan sepenuhnya di perangkat Anda."
+"Turkish","tr-TR","CoinBridge: Döviz ve Kripto","Çevrimdışı döviz ve kripto çevirici, 24s grafik, hesap bölücü ve biyometrik","CoinBridge; seyahat, alışveriş ve günlük finans için tasarlanmış hızlı, gizli ve çevrimdışı çalışan bir döviz ve birim çeviricidir.
+
+Temel Özellikler:
+
+• Canlı Döviz ve Kripto Çevirme
+BTC, ETH, SOL ve BNB dahil 45 küresel para birimi ve kripto varlık arasında dönüşüm yapın. Dahili hesap makinesi, ad/kod/sembol ile anlık arama ve çevrimdışı önbellek içerir.
+
+• 24s Kripto Mini Grafiği ve Geçmiş Trendler
+Son 24 saatlik kripto fiyat hareketlerini doğrudan ekranda görün; 7 gün, 30 gün, 90 gün ve 1 yıllık kur grafiklerini inceleyin.
+
+• Akıllı Hesap ve Bahşiş Bölücü
+Restoran hesaplarını arkadaşlarınızla paylaşın, bahşiş ekleyin ve kişi başı tutarı otomatik olarak kendi para biriminize çevirin.
+
+• Ağırlık ve Uzunluk Birim Çevirici
+Günlük fiziksel ölçü birimlerini hassas biçimde dönüştürün:
+- Ağırlık ve Kütle (kg, g, mg, t, lb, oz, st, ct)
+- Uzunluk ve Mesafe (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Salla Değiştir ve Açık/Koyu Tema
+Ayarlanabilir hassasiyetle cihazı sallayarak para birimlerini değiştirin ve üst çubuktan açık/koyu tema arasında geçiş yapın.
+
+• Biyometrik Gizlilik Kilidi
+Parmak izi, yüz tanıma veya PIN ile uygulamayı kilitleyin, finansal geçmişi koruyun ve yüksek tutarlı ya da kripto işlemleri doğrulayın.
+
+• Reklamsız ve Yalnızca Yerel Depolama
+Reklam, izleyici veya hesap zorunluluğu yok. Tüm favorileriniz ve geçmişiniz yalnızca cihazınızda saklanır."
+"Thai","th","CoinBridge: แปลงเงิน & คริปโต","แปลงสกุลเงินและคริปโตออฟไลน์ กราฟ 24 ชม. หารบิล และล็อกชีวมิติ","CoinBridge คือแอปแปลงสกุลเงินและหน่วยวัดที่รวดเร็ว เป็นส่วนตัว และใช้งานออฟไลน์ได้ ออกแบบมาเพื่อการเดินทาง ช้อปปิ้ง และการเงินประจำวัน
+
+ฟีเจอร์หลัก:
+
+• แปลงเงินตราและคริปโตแบบเรียลไทม์
+รองรับ 45 สกุลเงินทั่วโลกและคริปโตหลักอย่าง BTC, ETH, SOL และ BNB มาพร้อมแป้นเครื่องคิดเลข ค้นหาด้วยชื่อ รหัส หรือสัญลักษณ์ และแคชออฟไลน์สำหรับใช้งานโดยไม่ใช้อินเทอร์เน็ต
+
+• กราฟคริปโต 24 ชม. และแนวโน้มย้อนหลัง
+ดูแนวโน้มราคาคริปโต 24 ชั่วโมงได้ทันทีบนหน้าแปลงเงิน และสำรวจกราฟอัตราแลกเปลี่ยนย้อนหลัง 7 วัน 30 วัน 90 วัน และ 1 ปี
+
+• เครื่องมือหารบิลและทิปอัจฉริยะ
+หารค่าอาหารกับเพื่อน เพิ่มเปอร์เซ็นต์ทิป และแปลงยอดต่อคนเป็นสกุลเงินหลักของคุณโดยอัตโนมัติ
+
+• แปลงหน่วยน้ำหนักและความยาว
+แปลงหน่วยวัดทางกายภาพที่ใช้ประจำได้อย่างแม่นยำ:
+- น้ำหนักและมวล (kg, g, mg, t, lb, oz, st, ct)
+- ความยาวและระยะทาง (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• เขย่าเพื่อสลับและโหมดสว่าง/มืด
+เขย่าเครื่องเพื่อสลับสกุลเงินพร้อมปรับความไวได้ และสลับโหมดสว่างหรือมืดได้ทันทีจากแถบด้านบน
+
+• ความปลอดภัยชีวมิติ
+ล็อกแอป ปกป้องประวัติการคำนวณ และยืนยันรายการมูลค่าสูงหรือคริปโตด้วยลายนิ้วมือ ใบหน้า หรือรหัส PIN
+
+• ไร้โฆษณาและเก็บข้อมูลเฉพาะในเครื่อง
+ไม่มีโฆษณา ไม่มีการติดตาม และไม่ต้องสมัครบัญชี รายการโปรดและประวัติทั้งหมดจะถูกเก็บไว้ในอุปกรณ์ของคุณเท่านั้น"
+"Dutch","nl-NL","CoinBridge: Valuta & Crypto","Offline valuta- & cryptoconverter met 24u-grafieken, rekening splitsen & slot","CoinBridge is een snelle, privé en offline-first valuta- en eenhedenconverter voor reizen, winkelen en dagelijkse financiën.
+
+Belangrijkste functies:
+
+• Live fiat- en cryptoconversie
+Reken 45 wereldvaluta en grote cryptomunten zoals BTC, ETH, SOL en BNB om. Inclusief ingebouwde rekenmachine, direct zoeken op naam, code of symbool en offline koerscache.
+
+• 24u-cryptografiek & historische trends
+Bekijk de 24-uurs cryptokoers direct in de converter en verken historische wisselkoersgrafieken over 7, 30, 90 dagen en 1 jaar.
+
+• Slim rekening & fooi splitsen
+Splits restaurantrekeningen met vrienden, voeg fooi toe en reken ieders aandeel automatisch om naar je eigen valuta.
+
+• Gewicht- & lengteconverter
+Reken alledaagse fysieke eenheden nauwkeurig om:
+- Gewicht & massa (kg, g, mg, t, lb, oz, st, ct)
+- Lengte & afstand (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Schudden om te wisselen & licht/donker thema
+Schud je toestel om valuta te wisselen met instelbare gevoeligheid en wissel direct tussen licht en donker thema.
+
+• Biometrische beveiliging
+Vergrendel de app, bescherm je financiële geschiedenis en verifieer gevoelige of crypto-omrekeningen met vingerafdruk, gezicht of PIN.
+
+• Zonder reclame & puur lokaal
+Geen advertenties, geen trackers en geen account nodig. Al je favorieten en geschiedenis blijven uitsluitend op je apparaat."
+"Polish","pl-PL","CoinBridge: Waluty i Krypto","Przelicznik walut i krypto offline: wykresy 24h, podział rachunku i biometria","CoinBridge to szybki, prywatny i działający offline przelicznik walut oraz jednostek zaprojektowany do podróży, zakupów i codziennych finansów.
+
+Główne funkcje:
+
+• Przeliczanie walut fiat i kryptowalut
+Obsługa 45 walut światowych i popularnych kryptowalut, w tym BTC, ETH, SOL i BNB. Zawiera wbudowany kalkulator, błyskawiczne wyszukiwanie po nazwie, kodzie lub symbolu oraz pamięć podręczną offline.
+
+• Miniwykres krypto 24h i trendy historyczne
+Śledź zmiany kursów kryptowalut z ostatnich 24 godzin bezpośrednio w kalkulatorze oraz analizuj wykresy kursów z 7, 30, 90 dni i 1 roku.
+
+• Podział rachunku i napiwków
+Dziel rachunki ze znajomymi, doliczaj napiwek i automatycznie przeliczaj kwotę na osobę na swoją walutę.
+
+• Przelicznik jednostek wagi i długości
+Dokładna konwersja codziennych jednostek fizycznych:
+- Waga i masa (kg, g, mg, t, lb, oz, st, ct)
+- Długość i odległość (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Potrząśnij, aby zamienić i tryb jasny/ciemny
+Potrząśnij telefonem, aby zamienić waluty (z regulacją czułości) i przełączaj motyw jasny lub ciemny jednym stuknięciem.
+
+• Zabezpieczenia biometryczne
+Blokuj aplikację, chroń historię finansową i potwierdzaj wrażliwe lub krypto przeliczenia odciskiem palca, twarzą lub kodem PIN.
+
+• Bez reklam i wyłącznie lokalnie
+Zero reklam, zero śledzenia i brak kont. Wszystkie ulubione i historia pozostają wyłącznie na Twoim urządzeniu."
+"Ukrainian","uk","CoinBridge: Валюти і Крипто","Офлайн-конвертер валют і крипто, графіки 24г, поділ рахунку та біометрія","CoinBridge — швидкий, приватний офлайн-конвертер валют і фізичних одиниць для подорожей, покупок і щоденних фінансів.
+
+Ключові можливості:
+
+• Конвертація фіатних і криптовалют
+Підтримка 45 світових валют і популярних криптовалют, зокрема BTC, ETH, SOL і BNB. Вбудований калькулятор, миттєвий пошук за назвою, кодом або символом та локальний кеш курсів для роботи офлайн.
+
+• Мініграфік крипто 24г та історія курсів
+Переглядайте 24-годинну динаміку криптовалют безпосередньо в конвертері та досліджуйте історичні графіки за 7, 30, 90 днів і 1 рік.
+
+• Розумний поділ рахунку й чайових
+Діліть рахунки з друзями, додавайте чайові та автоматично конвертуйте суму на особу у свою валюту.
+
+• Конвертер одиниць ваги й довжини
+Точний перерахунок щоденних фізичних величин:
+- Вага й маса (kg, g, mg, t, lb, oz, st, ct)
+- Довжина й відстань (m, km, cm, mm, mi, yd, ft, in, NM)
+
+• Струшування для обміну та світла/темна тема
+Струсіть пристрій для швидкого обміну валют (чутливість налаштовується) та перемикайте світлу й темну теми в заголовку.
+
+• Біометричний захист
+Блокуйте додаток, захищайте історію операцій і підтверджуйте великі або крипто-конвертації відбитком пальця, обличчям чи PIN-кодом.
+
+• Без реклами й лише локальне збереження
+Жодної реклами, трекерів і реєстрації акаунтів. Усі вибрані пари та історія зберігаються виключно на вашому пристрої."

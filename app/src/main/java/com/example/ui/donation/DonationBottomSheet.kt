@@ -40,9 +40,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.Emerald500
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -88,21 +90,21 @@ fun DonationBottomSheet(
                     }
                     Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = "Support CoinBridge",
+                        text = stringResource(R.string.support_coinbridge_header),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 IconButton(onClick = onDismiss, modifier = Modifier.testTag("close_donation_sheet")) {
-                    Icon(imageVector = Icons.Default.Close, contentDescription = "Close")
+                    Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.action_close))
                 }
             }
 
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "100% Ad-Free, Private & Offline-First. Independent development made possible by users like you.",
+                text = stringResource(R.string.support_development_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -129,12 +131,12 @@ fun DonationBottomSheet(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "Active Supporter ($supporterTier)",
+                                text = stringResource(R.string.active_supporter_badge, supporterTier),
                                 fontWeight = FontWeight.Bold,
                                 color = Emerald500
                             )
                             Text(
-                                text = "Thank you! All donation prompts are permanently disabled.",
+                                text = stringResource(R.string.supporter_thank_you),
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -155,15 +157,15 @@ fun DonationBottomSheet(
 private fun GooglePlayDonationSection() {
     val context = LocalContext.current
     val tiers = listOf(
-        Tuple4(DonationManager.PRODUCT_TIER_199, "Tier 1", "$1.99", "Espresso Tip ☕"),
-        Tuple4(DonationManager.PRODUCT_TIER_499, "Tier 2", "$4.99", "Coffee & Pastry 🥐"),
-        Tuple4(DonationManager.PRODUCT_TIER_999, "Tier 3", "$9.99", "Developer Lunch 🍱"),
-        Tuple4(DonationManager.PRODUCT_TIER_1999, "Tier 4", "$19.99", "Golden Sponsor 🌟")
+        Tuple4(DonationManager.PRODUCT_TIER_199, "Tier 1", "$1.99", stringResource(R.string.tier_1_title)),
+        Tuple4(DonationManager.PRODUCT_TIER_499, "Tier 2", "$4.99", stringResource(R.string.tier_2_title)),
+        Tuple4(DonationManager.PRODUCT_TIER_999, "Tier 3", "$9.99", stringResource(R.string.tier_3_title)),
+        Tuple4(DonationManager.PRODUCT_TIER_1999, "Tier 4", "$19.99", stringResource(R.string.tier_4_title))
     )
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            text = "Google Play In-App Purchase (1-Tap Google Pay)",
+            text = stringResource(R.string.google_play_purchase_title),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold
         )
@@ -190,7 +192,7 @@ private fun GooglePlayDonationSection() {
                     Column {
                         Text(text = label, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         Text(
-                            text = "Native Android Play Store Billing",
+                            text = stringResource(R.string.native_play_billing),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

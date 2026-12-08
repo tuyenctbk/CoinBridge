@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +26,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -43,10 +46,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.BillSplitResult
 import com.example.data.model.Currency
 import com.example.ui.calculator.ExpressionEvaluator.toCleanString
@@ -71,7 +76,7 @@ fun BillSplitterScreen(
 
     if (showForeignSheet) {
         CurrencySelectionSheet(
-            title = "Select Bill Foreign Currency",
+            title = stringResource(R.string.select_foreign_currency),
             onCurrencySelected = { viewModel.setBillForeignCurrency(it) },
             onDismiss = { showForeignSheet = false }
         )
@@ -79,7 +84,7 @@ fun BillSplitterScreen(
 
     if (showHomeSheet) {
         CurrencySelectionSheet(
-            title = "Select Home Currency",
+            title = stringResource(R.string.select_home_currency),
             onCurrencySelected = { viewModel.setBillHomeCurrency(it) },
             onDismiss = { showHomeSheet = false }
         )
@@ -112,7 +117,8 @@ fun BillSplitterScreen(
                         homeCurrency = homeCurrency,
                         onAmountChanged = { viewModel.setBillAmount(it) },
                         onOpenForeignSheet = { showForeignSheet = true },
-                        onOpenHomeSheet = { showHomeSheet = true }
+                        onOpenHomeSheet = { showHomeSheet = true },
+                        onSwapCurrencies = { viewModel.swapBillCurrencies() }
                     )
 
                     TipSelectorCard(
@@ -157,7 +163,8 @@ fun BillSplitterScreen(
                     homeCurrency = homeCurrency,
                     onAmountChanged = { viewModel.setBillAmount(it) },
                     onOpenForeignSheet = { showForeignSheet = true },
-                    onOpenHomeSheet = { showHomeSheet = true }
+                    onOpenHomeSheet = { showHomeSheet = true },
+                    onSwapCurrencies = { viewModel.swapBillCurrencies() }
                 )
 
                 TipSelectorCard(
@@ -197,19 +204,19 @@ private fun HeroTitleCard() {
         ) {
             Icon(
                 imageVector = Icons.Default.Restaurant,
-                contentDescription = "Bill Splitter",
+                contentDescription = stringResource(R.string.bill_splitter_title),
                 modifier = Modifier.padding(end = 14.dp),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer
             )
             Column {
                 Text(
-                    text = "Travel Bill Splitter & Calculator",
+                    text = stringResource(R.string.bill_splitter_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
                 Text(
-                    text = "Calculate foreign restaurant & taxi bills, add tips, and split directly in your home currency.",
+                    text = stringResource(R.string.bill_splitter_subtitle),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
                 )
@@ -225,7 +232,8 @@ private fun BillDetailsCard(
     homeCurrency: Currency,
     onAmountChanged: (String) -> Unit,
     onOpenForeignSheet: () -> Unit,
-    onOpenHomeSheet: () -> Unit
+    onOpenHomeSheet: () -> Unit,
+    onSwapCurrencies: () -> Unit
 ) {
     Surface(
         modifier = Modifier
@@ -241,7 +249,7 @@ private fun BillDetailsCard(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = "Bill Details",
+                text = stringResource(R.string.bill_details_header),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -257,9 +265,9 @@ private fun BillDetailsCard(
                     modifier = Modifier
                         .weight(1f)
                         .testTag("bill_amount_input"),
-                    label = { Text("Original Bill Amount") },
+                    label = { Text(stringResource(R.string.original_bill_amount)) },
                     placeholder = { Text("0.00") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp)
                 )
@@ -285,33 +293,49 @@ private fun BillDetailsCard(
                 }
             }
 
-            // Home Currency Selector Row
+            // Home Currency Selector Row + Quick Swap
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Convert to Home Currency:",
+                    text = stringResource(R.string.convert_to_home_label),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
                 )
 
-                Surface(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(16.dp))
-                        .dpadFocusable(shape = RoundedCornerShape(16.dp))
-                        .clickable { onOpenHomeSheet() }
-                        .testTag("home_currency_btn"),
-                    color = MaterialTheme.colorScheme.surfaceVariant
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(
+                        onClick = onSwapCurrencies,
+                        modifier = Modifier
+                            .testTag("bill_swap_currencies_btn")
+                            .dpadFocusable(shape = CircleShape)
                     ) {
-                        Text(homeCurrency.flagOrIcon, fontSize = 20.sp)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(homeCurrency.code, fontWeight = FontWeight.Bold)
+                        Icon(
+                            imageVector = Icons.Default.SwapHoriz,
+                            contentDescription = stringResource(R.string.action_swap),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .dpadFocusable(shape = RoundedCornerShape(16.dp))
+                            .clickable { onOpenHomeSheet() }
+                            .testTag("home_currency_btn"),
+                        color = MaterialTheme.colorScheme.surfaceVariant
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(homeCurrency.flagOrIcon, fontSize = 20.sp)
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(homeCurrency.code, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
@@ -337,18 +361,18 @@ private fun TipSelectorCard(
                 .padding(16.dp)
         ) {
             Text(
-                text = "Tip Percentage",
+                text = stringResource(R.string.tip_percentage),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(10.dp))
 
             val tips = listOf(0f, 10f, 15f, 18f, 20f)
-            Row(
+            LazyRow(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                tips.forEach { pct ->
+                items(tips) { pct ->
                     FilterChip(
                         selected = tipPercentage == pct,
                         onClick = { onTipSelected(pct) },
@@ -383,10 +407,10 @@ private fun SplitCounterCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Group, contentDescription = "People", tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Default.Group, contentDescription = stringResource(R.string.split_count), tint = MaterialTheme.colorScheme.primary)
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Split Among",
+                    text = stringResource(R.string.split_count),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
@@ -399,11 +423,11 @@ private fun SplitCounterCard(
                         .testTag("split_minus")
                         .dpadFocusable(shape = CircleShape)
                 ) {
-                    Icon(Icons.Default.Remove, contentDescription = "Decrease")
+                    Icon(Icons.Default.Remove, contentDescription = stringResource(R.string.action_decrease))
                 }
 
                 Text(
-                    text = "$splitCount ${if (splitCount == 1) "person" else "people"}",
+                    text = if (splitCount == 1) stringResource(R.string.person_single) else stringResource(R.string.people_count, splitCount),
                     fontWeight = FontWeight.Bold,
                     fontSize = 16.sp,
                     modifier = Modifier.padding(horizontal = 8.dp).testTag("split_count_text")
@@ -415,7 +439,7 @@ private fun SplitCounterCard(
                         .testTag("split_plus")
                         .dpadFocusable(shape = CircleShape)
                 ) {
-                    Icon(Icons.Default.Add, contentDescription = "Increase")
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.action_increase))
                 }
             }
         }
@@ -440,7 +464,7 @@ private fun BillResultCard(res: BillSplitResult) {
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             Text(
-                text = "Split Calculation Summary",
+                text = stringResource(R.string.split_summary_header),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -460,7 +484,7 @@ private fun BillResultCard(res: BillSplitResult) {
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "EACH PERSON PAYS",
+                        text = stringResource(R.string.each_person_pays),
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -487,7 +511,7 @@ private fun BillResultCard(res: BillSplitResult) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Total Bill (incl. tip):")
+                Text(stringResource(R.string.total_bill_incl_tip))
                 Text(
                     "${res.fromCurrency.symbol} ${res.totalBillAmount.toCleanString()} ${res.fromCurrency.code}",
                     fontWeight = FontWeight.Bold
@@ -498,7 +522,7 @@ private fun BillResultCard(res: BillSplitResult) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Tip Amount (${res.tipPercentage.toInt()}%):")
+                Text(stringResource(R.string.tip_amount_label, res.tipPercentage.toInt()))
                 Text(
                     "${res.fromCurrency.symbol} ${res.tipAmount.toCleanString()} ${res.fromCurrency.code}",
                     fontWeight = FontWeight.Bold
@@ -509,7 +533,7 @@ private fun BillResultCard(res: BillSplitResult) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Conversion Rate:")
+                Text(stringResource(R.string.conversion_rate_label))
                 Text(
                     "1 ${res.fromCurrency.code} = ${res.conversionRate.toCleanString()} ${res.toCurrency.code}",
                     fontWeight = FontWeight.Medium,

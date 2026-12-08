@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">離線隱私匯率換算</string>
+    <string name="splash_loading">載入匯率中…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">略過</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_get_started">開始使用</string>
+    <string name="onboarding_badge_1">法幣與加密</string>
+    <string name="onboarding_title_1">即時匯率與 24h 加密圖表</string>
+    <string name="onboarding_desc_1">換算全球貨幣與加密貨幣，內建 24 小時走勢圖與即時搜尋。</string>
+    <string name="onboarding_badge_2">離線可用</string>
+    <string name="onboarding_title_2">計算機、分帳與單位</string>
+    <string name="onboarding_desc_2">含小費分帳、單位換算與計算機，無網路也能隨時使用。</string>
+    <string name="onboarding_badge_3">生物辨識隱私</string>
+    <string name="onboarding_title_3">指紋與臉部鎖定</string>
+    <string name="onboarding_desc_3">以生物辨識保護敏感換算與歷史紀錄，支援深淺主題切換。</string>
+    <string name="replay_onboarding_btn">歡迎指南</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">匯率</string>
+    <string name="tab_unit">單位</string>
+    <string name="tab_bill_splitter">分帳</string>
+    <string name="tab_rate_trends">走勢</string>
+    <string name="tab_saved">已儲存</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">返回</string>
+    <string name="action_close">關閉</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_clear">清除</string>
+    <string name="action_clear_all">全部清除</string>
+    <string name="action_copy">複製</string>
+    <string name="action_copied_value">已複製 %1$s</string>
+    <string name="action_search">搜尋</string>
+    <string name="action_sync">同步</string>
+    <string name="action_swap">互換</string>
+    <string name="action_remove">移除</string>
+    <string name="action_dismiss">關閉</string>
+    <string name="action_keypad">鍵盤</string>
+    <string name="action_decrease">減少</string>
+    <string name="action_increase">增加</string>
+    <string name="action_unstar">取消最愛</string>
+    <string name="action_maybe_later">稍後</string>
+    <string name="action_say_thanks">贊助</string>
+    <string name="status_offline">離線</string>
+    <string name="status_online">線上</string>
+    <string name="status_offline_cached">離線快取</string>
+    <string name="status_live_rates">即時匯率</string>
+    <string name="toggle_dark_mode">深色模式</string>
+    <string name="toggle_light_mode">淺色模式</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">選擇貨幣</string>
+    <string name="select_base_currency">基準貨幣</string>
+    <string name="add_target_currency">新增目標貨幣</string>
+    <string name="search_currency_placeholder">搜尋名稱、代碼或符號</string>
+    <string name="currency_search_results_count">找到 %1$d 項</string>
+    <string name="currency_search_empty">找不到「%1$s」</string>
+    <string name="currency_search_reset">清除搜尋</string>
+    <string name="filter_all">全部</string>
+    <string name="filter_popular">熱門</string>
+    <string name="filter_fiat">法幣</string>
+    <string name="filter_crypto">加密</string>
+    <string name="base_currency_label">基準</string>
+    <string name="target_conversions_header">目標貨幣</string>
+    <string name="add_target_button">新增</string>
+    <string name="instant_conversion">即時匯率</string>
+    <string name="last_synced">更新: %1$s</string>
+    <string name="calculations_completed">已完成 %1$d 次計算！</string>
+    <string name="milestone_satisfaction_msg">無廣告且離線優先。自願贊助支持獨立開發。</string>
+    <string name="shake_detected_toast">搖一搖：已互換貨幣</string>
+    <string name="live_rate_trends_card">即時走勢</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">24 小時加密走勢</string>
+    <string name="crypto_24h_at_time">24 小時 • %1$s</string>
+    <string name="crypto_24h_low">低: %1$s</string>
+    <string name="crypto_24h_high">高: %1$s</string>
+    <string name="favorite_saved_toast">已儲存 %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">已移除 %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">已驗證 • 已儲存</string>
+    <string name="clip_label_currency">貨幣數值</string>
+    <string name="clip_label_unit">單位數值</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">來源貨幣</string>
+    <string name="select_target_currency">目標貨幣</string>
+    <string name="time_horizon_label">時間範圍</string>
+    <string name="historical_rate_label">%1$s ➔ %2$s 匯率</string>
+    <string name="fetching_rate_trends">載入走勢中…</string>
+    <string name="no_historical_data">暫無資料</string>
+    <string name="chart_date_inspect">日期: %1$s</string>
+    <string name="chart_latest_date">最新: %1$s</string>
+    <string name="range_7d">7天</string>
+    <string name="range_30d">30天</string>
+    <string name="range_90d">90天</string>
+    <string name="range_1y">1年</string>
+    <string name="stat_low">低: %1$s</string>
+    <string name="stat_avg">均: %1$s</string>
+    <string name="stat_high">高: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">帳單分攤</string>
+    <string name="bill_splitter_subtitle">計算分帳與小費，並換算為本國貨幣。</string>
+    <string name="bill_details_header">帳單明細</string>
+    <string name="select_foreign_currency">帳單貨幣</string>
+    <string name="select_home_currency">本國貨幣</string>
+    <string name="original_bill_amount">帳單金額</string>
+    <string name="convert_to_home_label">本國貨幣:</string>
+    <string name="tip_percentage">小費</string>
+    <string name="split_count">分攤</string>
+    <string name="people_count">%1$d 人</string>
+    <string name="person_single">1 人</string>
+    <string name="split_summary_header">摘要</string>
+    <string name="each_person_pays">每人應付</string>
+    <string name="total_bill_incl_tip">總計（含小費）:</string>
+    <string name="tip_amount_label">小費 (%1$d%%):</string>
+    <string name="conversion_rate_label">匯率:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">重量</string>
+    <string name="category_length">長度</string>
+    <string name="select_source_unit">來源 (%1$s)</string>
+    <string name="select_target_unit">目標 (%1$s)</string>
+    <string name="search_unit_placeholder">搜尋單位或符號</string>
+    <string name="no_matching_units">無相符單位</string>
+    <string name="all_category_equivalents">全部%1$s</string>
+    <string name="tap_to_target_unit">點擊選擇</string>
+    <string name="recent_unit_conversions">最近單位</string>
+    <string name="no_recent_unit_conversions">尚無單位歷史紀錄。</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">最愛</string>
+    <string name="saved_currency_pairs">已存貨幣</string>
+    <string name="saved_unit_pairs">已存單位</string>
+    <string name="currency_history_logs">匯率紀錄</string>
+    <string name="unit_history_logs">單位紀錄</string>
+    <string name="clear_history_dialog_title">清除紀錄？</string>
+    <string name="clear_history_dialog_msg">確定永久刪除所有已儲存的匯率與單位紀錄？</string>
+    <string name="history_cleared_toast">紀錄已清除</string>
+    <string name="no_favorite_currencies">尚無最愛貨幣對。</string>
+    <string name="no_favorite_units">尚無最愛單位。</string>
+    <string name="no_currency_history">尚無匯率歷史紀錄。</string>
+    <string name="no_unit_history">尚無單位歷史紀錄。</string>
+    <string name="privacy_tagline">無廣告 • 零追蹤 • 離線可用</string>
+    <string name="rate_app_btn">評分</string>
+    <string name="share_app_btn">分享</string>
+    <string name="privacy_biometric_lock">生物辨識鎖</string>
+    <string name="secure_financial_logs">鎖定 App 與紀錄</string>
+    <string name="lock_app_now">立即鎖定</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">啟用鎖定</string>
+    <string name="biometric_enable_subtitle">驗證生物辨識以啟用 App 鎖定</string>
+    <string name="biometric_enabled_toast">已啟用生物辨識鎖</string>
+    <string name="biometric_configure_toast">請在「已儲存」中設定生物辨識</string>
+    <string name="biometric_open_settings_toast">請開啟安全性設定以註冊</string>
+    <string name="biometric_not_enrolled_session_toast">未註冊生物辨識 — 已解鎖</string>
+    <string name="biometric_confirm_delete_title">確認刪除</string>
+    <string name="biometric_confirm_delete_subtitle">驗證身分以清除歷史紀錄</string>
+    <string name="biometric_confirm_delete_desc">保護您的財務紀錄</string>
+    <string name="biometric_auth_error_toast">驗證錯誤: %1$s</string>
+    <string name="biometric_verify_error_toast">驗證失敗: %1$s</string>
+    <string name="app_locked_title">CoinBridge 已鎖定</string>
+    <string name="app_locked_subtitle">使用指紋或臉部辨識解鎖</string>
+    <string name="biometric_prompt_default_title">解鎖 CoinBridge</string>
+    <string name="biometric_prompt_default_desc">驗證身分以繼續</string>
+    <string name="unlock_biometrics_btn">解鎖</string>
+    <string name="use_passcode_btn">使用 PIN / 密碼</string>
+    <string name="biometric_enroll_settings_btn">設定生物辨識</string>
+    <string name="biometric_history_locked_title">歷史紀錄已保護</string>
+    <string name="biometric_history_locked_desc">解鎖以檢視 %1$d 筆紀錄。</string>
+    <string name="biometric_unlock_history_btn">解鎖紀錄</string>
+    <string name="biometric_lock_history_btn">鎖定紀錄</string>
+    <string name="biometric_sensitive_title">驗證換算</string>
+    <string name="biometric_sensitive_subtitle">以生物辨識確認 %1$s %2$s</string>
+    <string name="biometric_sensitive_badge">受保護</string>
+    <string name="biometric_verified_badge">已驗證</string>
+    <string name="biometric_protect_history_label">保護歷史紀錄</string>
+    <string name="biometric_protect_history_desc">檢視紀錄需生物辨識</string>
+    <string name="biometric_protect_sensitive_label">敏感換算防護</string>
+    <string name="biometric_protect_sensitive_desc">≥1,000 或加密貨幣需驗證</string>
+    <string name="biometric_status_ready">指紋 / 臉部與 PIN 已就緒</string>
+    <string name="biometric_status_pin_only">PIN 已就緒（可在設定中註冊生物辨識）</string>
+    <string name="biometric_status_none">裝置尚未設定鎖定</string>
+    <string name="biometric_status_no_hw">無生物辨識感測器；請設定 PIN</string>
+    <string name="biometric_status_hw_unavailable">感測器暫時無法使用</string>
+    <string name="biometric_status_update_req">需要安全性更新</string>
+    <string name="biometric_status_unavailable">無法使用生物辨識</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">搖一搖互換</string>
+    <string name="shake_gesture_subtitle">搖晃裝置以互換貨幣</string>
+    <string name="shake_sensitivity_label">靈敏度: %1$s</string>
+    <string name="shake_tier_high">高</string>
+    <string name="shake_tier_high_desc">輕甩手腕</string>
+    <string name="shake_tier_standard">標準</string>
+    <string name="shake_tier_standard_desc">一般搖晃</string>
+    <string name="shake_tier_low">低</string>
+    <string name="shake_tier_low_desc">用力搖晃（減少誤觸）</string>
+    <string name="shake_preset_gentle">輕柔</string>
+    <string name="shake_preset_normal">標準</string>
+    <string name="shake_preset_firm">用力</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">贊助</string>
+    <string name="support_coinbridge_header">贊助 CoinBridge</string>
+    <string name="support_development_desc">無廣告、隱私安全且離線優先。由自願贊助維持開發。</string>
+    <string name="support_card_supporter_desc">謝謝！您的支持讓 CoinBridge 保持無廣告與隱私安全。</string>
+    <string name="support_card_prompt_desc">無廣告零追蹤。自願贊助支持匯率與新功能更新。</string>
+    <string name="support_card_cta_supporter">贊助者選項</string>
+    <string name="support_card_cta_tip">贊助 / 打賞</string>
+    <string name="supporter_badge_short">贊助者</string>
+    <string name="active_supporter_badge">贊助者 (%1$s)</string>
+    <string name="supporter_thank_you">謝謝！贊助提醒已關閉。</string>
+    <string name="support_hero_supporter_title">非常感謝！</string>
+    <string name="support_hero_supporter_sub">等級: %1$s</string>
+    <string name="support_hero_sub">讓 CoinBridge 保持快速與無廣告</string>
+    <string name="support_hero_body">獨立離線換算工具，零廣告、零資料收集。</string>
+    <string name="badge_ad_free">無廣告</string>
+    <string name="badge_zero_trackers">零追蹤</string>
+    <string name="badge_offline_first">離線</string>
+    <string name="google_play_purchase_title">Google Play 等級</string>
+    <string name="native_play_billing">Google Play 結帳</string>
+    <string name="billing_unavailable_toast">無法使用 Google Play 結帳。</string>
+    <string name="tip_via_play_btn">贊助 %1$s</string>
+    <string name="tier_1_title">濃縮咖啡</string>
+    <string name="tier_1_desc">給獨立開發者快速打氣。</string>
+    <string name="tier_2_title">咖啡與甜甜圈</string>
+    <string name="tier_2_desc">支持更新與錯誤修復。</string>
+    <string name="tier_3_title">開發動力</string>
+    <string name="tier_3_desc">支持 API 與新功能開發。</string>
+    <string name="tier_4_title">白金贊助</string>
+    <string name="tier_4_desc">贊助無廣告優質軟體。</string>
+    <string name="tier_supporter_fallback">贊助者</string>
+    <string name="faq_header">常見問題</string>
+    <string name="faq_q1">有付費鎖定功能嗎？</string>
+    <string name="faq_a1">沒有。所有功能皆免費提供。</string>
+    <string name="faq_q2">贊助後會獲得什麼？</string>
+    <string name="faq_a2">解鎖贊助者徽章並隱藏贊助提示。</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">完成 10 次換算！</string>
+    <string name="milestone_10_desc">已完成 10 次換算。自願贊助幫助維持無廣告體驗。</string>
+    <string name="milestone_25_title">完成 25 次換算！</string>
+    <string name="milestone_25_desc">已完成 25 次換算。支持 CoinBridge 保持快速與隱私。</string>
+    <string name="milestone_50_title">完成 50 次換算！</string>
+    <string name="milestone_50_desc">已完成 50 次換算！歡迎贊助支持未來更新。</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">喜歡 %1$s 嗎？</string>
+    <string name="rating_dialog_question">這款 App 對您的換算有幫助嗎？</string>
+    <string name="rating_dialog_positive">超喜歡！</string>
+    <string name="rating_dialog_feedback">還需改進</string>
+    <string name="rating_thanks_toast">感謝為 %1$s 評分！</string>
+    <string name="rating_feedback_toast">感謝回饋！我們會持續改進。</string>
+    <string name="share_dialog_title">分享 %1$s？</string>
+    <string name="share_dialog_msg">無廣告、離線又重視隱私。快把 %1$s 分享給好友！</string>
+    <string name="share_dialog_confirm">分享</string>
+    <string name="share_intent_subject">CoinBridge 換算器</string>
+    <string name="share_intent_text">推薦 CoinBridge：無廣告、離線可用的 Android 匯率與單位換算器！</string>
+    <string name="share_chooser_title">分享 CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">快速小工具</string>
+    <string name="glance_widget_offline">離線</string>
+    <string name="glance_widget_live">即時</string>
+    <string name="glance_widget_sync">同步小工具</string>
+</resources>

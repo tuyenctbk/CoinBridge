@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">ऑफ़लाइन व निजी मुद्रा परिवर्तक</string>
+    <string name="splash_loading">दरें लोड हो रही हैं…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_next">आगे</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_badge_1">फ़िएट व क्रिप्टो</string>
+    <string name="onboarding_title_1">लाइव दरें व 24h क्रिप्टो</string>
+    <string name="onboarding_desc_1">24 घंटे के चार्ट और त्वरित खोज के साथ मुद्रा व क्रिप्टो बदलें।</string>
+    <string name="onboarding_badge_2">ऑफ़लाइन तैयार</string>
+    <string name="onboarding_title_2">कैलकुलेटर, बिल व इकाइयाँ</string>
+    <string name="onboarding_desc_2">टिप सहित बिल बाँटें, इकाइयाँ बदलें और ऑफ़लाइन गणना करें।</string>
+    <string name="onboarding_badge_3">बायोमेट्रिक सुरक्षा</string>
+    <string name="onboarding_title_3">फ़िंगरप्रिंट व फ़ेस लॉक</string>
+    <string name="onboarding_desc_3">बायोमेट्रिक लॉक और लाइट/डार्क थीम से इतिहास व रूपांतरण सुरक्षित रखें।</string>
+    <string name="replay_onboarding_btn">परिचय गाइड</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">मुद्रा</string>
+    <string name="tab_unit">इकाइयाँ</string>
+    <string name="tab_bill_splitter">बिल</string>
+    <string name="tab_rate_trends">रुझान</string>
+    <string name="tab_saved">सहेजे गए</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">वापस</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_clear">साफ़ करें</string>
+    <string name="action_clear_all">सभी साफ़ करें</string>
+    <string name="action_copy">कॉपी</string>
+    <string name="action_copied_value">%1$s कॉपी किया गया</string>
+    <string name="action_search">खोजें</string>
+    <string name="action_sync">सिंक</string>
+    <string name="action_swap">बदलें</string>
+    <string name="action_remove">हटाएँ</string>
+    <string name="action_dismiss">बंद करें</string>
+    <string name="action_keypad">कीपैड</string>
+    <string name="action_decrease">घटाएँ</string>
+    <string name="action_increase">बढ़ाएँ</string>
+    <string name="action_unstar">पसंदीदा हटाएँ</string>
+    <string name="action_maybe_later">बाद में</string>
+    <string name="action_say_thanks">टिप</string>
+    <string name="status_offline">ऑफ़लाइन</string>
+    <string name="status_online">ऑनलाइन</string>
+    <string name="status_offline_cached">ऑफ़लाइन कैश</string>
+    <string name="status_live_rates">लाइव दरें</string>
+    <string name="toggle_dark_mode">डार्क मोड</string>
+    <string name="toggle_light_mode">लाइट मोड</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">मुद्रा चुनें</string>
+    <string name="select_base_currency">आधार मुद्रा</string>
+    <string name="add_target_currency">लक्ष्य जोड़ें</string>
+    <string name="search_currency_placeholder">नाम, कोड या चिह्न खोजें</string>
+    <string name="currency_search_results_count">%1$d मिले</string>
+    <string name="currency_search_empty">\"%1$s\" के लिए कोई परिणाम नहीं</string>
+    <string name="currency_search_reset">खोज साफ़ करें</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_popular">लोकप्रिय</string>
+    <string name="filter_fiat">फ़िएट</string>
+    <string name="filter_crypto">क्रिप्टो</string>
+    <string name="base_currency_label">आधार</string>
+    <string name="target_conversions_header">लक्ष्य मुद्राएँ</string>
+    <string name="add_target_button">जोड़ें</string>
+    <string name="instant_conversion">तत्काल दर</string>
+    <string name="last_synced">सिंक: %1$s</string>
+    <string name="calculations_completed">%1$d गणनाएँ पूर्ण!</string>
+    <string name="milestone_satisfaction_msg">विज्ञापन-मुक्त व ऑफ़लाइन। स्वैच्छिक टिप स्वतंत्र विकास में मदद करते हैं।</string>
+    <string name="shake_detected_toast">शेक: मुद्राएँ बदल दी गईं</string>
+    <string name="live_rate_trends_card">लाइव रुझान</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">24h क्रिप्टो रुझान</string>
+    <string name="crypto_24h_at_time">24h • %1$s</string>
+    <string name="crypto_24h_low">न्यूनतम: %1$s</string>
+    <string name="crypto_24h_high">अधिकतम: %1$s</string>
+    <string name="favorite_saved_toast">सहेजा गया %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">हटाया गया %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">सत्यापित • सहेजा गया</string>
+    <string name="clip_label_currency">मुद्रा मान</string>
+    <string name="clip_label_unit">इकाई मान</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">स्रोत मुद्रा</string>
+    <string name="select_target_currency">लक्ष्य मुद्रा</string>
+    <string name="time_horizon_label">अवधि</string>
+    <string name="historical_rate_label">%1$s ➔ %2$s दर</string>
+    <string name="fetching_rate_trends">रुझान लोड हो रहे हैं…</string>
+    <string name="no_historical_data">कोई डेटा उपलब्ध नहीं</string>
+    <string name="chart_date_inspect">दिनांक: %1$s</string>
+    <string name="chart_latest_date">नवीनतम: %1$s</string>
+    <string name="range_7d">7दि</string>
+    <string name="range_30d">30दि</string>
+    <string name="range_90d">90दि</string>
+    <string name="range_1y">1व</string>
+    <string name="stat_low">न्यूनतम: %1$s</string>
+    <string name="stat_avg">औसत: %1$s</string>
+    <string name="stat_high">अधिकतम: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">बिल विभाजक</string>
+    <string name="bill_splitter_subtitle">बिल बाँटें, टिप जोड़ें और अपनी मुद्रा में बदलें।</string>
+    <string name="bill_details_header">बिल विवरण</string>
+    <string name="select_foreign_currency">बिल मुद्रा</string>
+    <string name="select_home_currency">आपकी मुद्रा</string>
+    <string name="original_bill_amount">बिल राशि</string>
+    <string name="convert_to_home_label">आपकी मुद्रा:</string>
+    <string name="tip_percentage">टिप</string>
+    <string name="split_count">विभाजन</string>
+    <string name="people_count">%1$d लोग</string>
+    <string name="person_single">1 व्यक्ति</string>
+    <string name="split_summary_header">सारांश</string>
+    <string name="each_person_pays">प्रति व्यक्ति</string>
+    <string name="total_bill_incl_tip">कुल (टिप सहित):</string>
+    <string name="tip_amount_label">टिप (%1$d%%):</string>
+    <string name="conversion_rate_label">दर:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">वज़न</string>
+    <string name="category_length">लंबाई</string>
+    <string name="select_source_unit">स्रोत (%1$s)</string>
+    <string name="select_target_unit">लक्ष्य (%1$s)</string>
+    <string name="search_unit_placeholder">इकाई या चिह्न खोजें</string>
+    <string name="no_matching_units">कोई इकाई नहीं मिली</string>
+    <string name="all_category_equivalents">सभी %1$s</string>
+    <string name="tap_to_target_unit">चुनने के लिए टैप करें</string>
+    <string name="recent_unit_conversions">हाल की इकाइयाँ</string>
+    <string name="no_recent_unit_conversions">अभी कोई इकाई इतिहास नहीं।</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">पसंदीदा</string>
+    <string name="saved_currency_pairs">सहेजी गई मुद्राएँ</string>
+    <string name="saved_unit_pairs">सहेजी गई इकाइयाँ</string>
+    <string name="currency_history_logs">मुद्रा इतिहास</string>
+    <string name="unit_history_logs">इकाई इतिहास</string>
+    <string name="clear_history_dialog_title">इतिहास साफ़ करें?</string>
+    <string name="clear_history_dialog_msg">क्या सभी सहेजे गए मुद्रा और इकाई लॉग स्थायी रूप से हटाएँ?</string>
+    <string name="history_cleared_toast">इतिहास साफ़ किया गया</string>
+    <string name="no_favorite_currencies">अभी कोई पसंदीदा जोड़ी नहीं।</string>
+    <string name="no_favorite_units">अभी कोई पसंदीदा इकाई नहीं।</string>
+    <string name="no_currency_history">अभी कोई मुद्रा इतिहास नहीं।</string>
+    <string name="no_unit_history">अभी कोई इकाई इतिहास नहीं।</string>
+    <string name="privacy_tagline">विज्ञापन-मुक्त • कोई ट्रैकर नहीं • ऑफ़लाइन</string>
+    <string name="rate_app_btn">रेट करें</string>
+    <string name="share_app_btn">साझा करें</string>
+    <string name="privacy_biometric_lock">बायोमेट्रिक लॉक</string>
+    <string name="secure_financial_logs">ऐप व लॉग लॉक करें</string>
+    <string name="lock_app_now">अभी लॉक करें</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">लॉक चालू करें</string>
+    <string name="biometric_enable_subtitle">ऐप लॉक चालू करने हेतु सत्यापित करें</string>
+    <string name="biometric_enabled_toast">बायोमेट्रिक लॉक चालू हुआ</string>
+    <string name="biometric_configure_toast">सहेजे गए में बायोमेट्रिक सेट करें</string>
+    <string name="biometric_open_settings_toast">नामांकन हेतु सुरक्षा सेटिंग खोलें</string>
+    <string name="biometric_not_enrolled_session_toast">कोई बायोमेट्रिक नहीं — अनलॉक</string>
+    <string name="biometric_confirm_delete_title">हटाने की पुष्टि</string>
+    <string name="biometric_confirm_delete_subtitle">इतिहास मिटाने के लिए सत्यापित करें</string>
+    <string name="biometric_confirm_delete_desc">आपके वित्तीय लॉग सुरक्षित रखता है</string>
+    <string name="biometric_auth_error_toast">प्रमाणीकरण त्रुटि: %1$s</string>
+    <string name="biometric_verify_error_toast">सत्यापन विफल: %1$s</string>
+    <string name="app_locked_title">CoinBridge लॉक है</string>
+    <string name="app_locked_subtitle">फ़िंगरप्रिंट या फ़ेस अनलॉक उपयोग करें</string>
+    <string name="biometric_prompt_default_title">CoinBridge अनलॉक करें</string>
+    <string name="biometric_prompt_default_desc">जारी रखने के लिए सत्यापित करें</string>
+    <string name="unlock_biometrics_btn">अनलॉक करें</string>
+    <string name="use_passcode_btn">PIN / पासकोड उपयोग करें</string>
+    <string name="biometric_enroll_settings_btn">बायोमेट्रिक सेट करें</string>
+    <string name="biometric_history_locked_title">इतिहास सुरक्षित है</string>
+    <string name="biometric_history_locked_desc">%1$d रिकॉर्ड देखने के लिए अनलॉक करें।</string>
+    <string name="biometric_unlock_history_btn">इतिहास अनलॉक करें</string>
+    <string name="biometric_lock_history_btn">इतिहास लॉक करें</string>
+    <string name="biometric_sensitive_title">रूपांतरण सत्यापित करें</string>
+    <string name="biometric_sensitive_subtitle">बायोमेट्रिक से %1$s %2$s की पुष्टि करें</string>
+    <string name="biometric_sensitive_badge">सुरक्षित</string>
+    <string name="biometric_verified_badge">सत्यापित</string>
+    <string name="biometric_protect_history_label">इतिहास सुरक्षित करें</string>
+    <string name="biometric_protect_history_desc">लॉग हेतु बायोमेट्रिक आवश्यक</string>
+    <string name="biometric_protect_sensitive_label">संवेदनशील सुरक्षा</string>
+    <string name="biometric_protect_sensitive_desc">≥1,000 या क्रिप्टो सत्यापित करें</string>
+    <string name="biometric_status_ready">फ़िंगरप्रिंट / फ़ेस व PIN तैयार</string>
+    <string name="biometric_status_pin_only">PIN तैयार (सेटिंग में बायोमेट्रिक जोड़ें)</string>
+    <string name="biometric_status_none">डिवाइस पर कोई लॉक नहीं</string>
+    <string name="biometric_status_no_hw">बायोमेट्रिक सेंसर नहीं; PIN सेट करें</string>
+    <string name="biometric_status_hw_unavailable">सेंसर अस्थायी रूप से अनुपलब्ध</string>
+    <string name="biometric_status_update_req">सुरक्षा अपडेट आवश्यक है</string>
+    <string name="biometric_status_unavailable">बायोमेट्रिक अनुपलब्ध</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">हिलाकर बदलें</string>
+    <string name="shake_gesture_subtitle">मुद्राएँ पलटने हेतु फ़ोन हिलाएँ</string>
+    <string name="shake_sensitivity_label">संवेदनशीलता: %1$s</string>
+    <string name="shake_tier_high">उच्च</string>
+    <string name="shake_tier_high_desc">हल्का कलाई झटका</string>
+    <string name="shake_tier_standard">मानक</string>
+    <string name="shake_tier_standard_desc">सामान्य हिलाना</string>
+    <string name="shake_tier_low">निम्न</string>
+    <string name="shake_tier_low_desc">मज़बूत हिलाना (कम ग़लत ट्रिगर)</string>
+    <string name="shake_preset_gentle">हल्का</string>
+    <string name="shake_preset_normal">सामान्य</string>
+    <string name="shake_preset_firm">तेज़</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">समर्थन</string>
+    <string name="support_coinbridge_header">CoinBridge का समर्थन करें</string>
+    <string name="support_development_desc">विज्ञापन-मुक्त, निजी व ऑफ़लाइन। स्वैच्छिक टिप द्वारा संचालित।</string>
+    <string name="support_card_supporter_desc">धन्यवाद! आपका समर्थन CoinBridge को निजी व विज्ञापन-मुक्त रखता है।</string>
+    <string name="support_card_prompt_desc">कोई विज्ञापन या ट्रैकिंग नहीं। स्वैच्छिक टिप अपडेट जारी रखते हैं।</string>
+    <string name="support_card_cta_supporter">समर्थक विकल्प</string>
+    <string name="support_card_cta_tip">समर्थन / टिप</string>
+    <string name="supporter_badge_short">समर्थक</string>
+    <string name="active_supporter_badge">समर्थक (%1$s)</string>
+    <string name="supporter_thank_you">धन्यवाद! समर्थन संदेश बंद कर दिए गए।</string>
+    <string name="support_hero_supporter_title">बहुत धन्यवाद!</string>
+    <string name="support_hero_supporter_sub">स्तर: %1$s</string>
+    <string name="support_hero_sub">CoinBridge को तेज़ व विज्ञापन-मुक्त रखें</string>
+    <string name="support_hero_body">बिना विज्ञापन और बिना डेटा संग्रह वाला स्वतंत्र ऑफ़लाइन परिवर्तक।</string>
+    <string name="badge_ad_free">विज्ञापन-मुक्त</string>
+    <string name="badge_zero_trackers">कोई ट्रैकर नहीं</string>
+    <string name="badge_offline_first">ऑफ़लाइन</string>
+    <string name="google_play_purchase_title">Google Play स्तर</string>
+    <string name="native_play_billing">Google Play बिलिंग</string>
+    <string name="billing_unavailable_toast">Google Play बिलिंग अनुपलब्ध है।</string>
+    <string name="tip_via_play_btn">%1$s टिप दें</string>
+    <string name="tier_1_title">एस्प्रेसो</string>
+    <string name="tier_1_desc">इंडी डेवलपर के लिए छोटा प्रोत्साहन।</string>
+    <string name="tier_2_title">कॉफ़ी व डोनट</string>
+    <string name="tier_2_desc">अपडेट और सुधारों में सहायक।</string>
+    <string name="tier_3_title">डेव ईंधन</string>
+    <string name="tier_3_desc">API और नई सुविधाओं का समर्थन।</string>
+    <string name="tier_4_title">प्लैटिनम</string>
+    <string name="tier_4_desc">विज्ञापन-मुक्त सॉफ़्टवेयर का प्रायोजन।</string>
+    <string name="tier_supporter_fallback">समर्थक</string>
+    <string name="faq_header">सामान्य प्रश्न</string>
+    <string name="faq_q1">क्या कोई सुविधा लॉक है?</string>
+    <string name="faq_a1">नहीं। सभी सुविधाएँ सभी के लिए निःशुल्क हैं।</string>
+    <string name="faq_q2">टिप देने से क्या होता है?</string>
+    <string name="faq_a2">समर्थक बैज खुलता है और टिप संदेश छिप जाते हैं।</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 रूपांतरण पूर्ण!</string>
+    <string name="milestone_10_desc">10 रूपांतरण पूरे हुए। स्वैच्छिक टिप CoinBridge को विज्ञापन-मुक्त रखते हैं।</string>
+    <string name="milestone_25_title">25 रूपांतरण पूर्ण!</string>
+    <string name="milestone_25_desc">25 रूपांतरण पूरे हुए। CoinBridge को तेज़ व निजी रखने में मदद करें।</string>
+    <string name="milestone_50_title">50 रूपांतरण पूर्ण!</string>
+    <string name="milestone_50_desc">50 रूपांतरण पूरे हुए! भविष्य के अपडेट हेतु टिप देकर समर्थन करें।</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">क्या %1$s पसंद आया?</string>
+    <string name="rating_dialog_question">क्या ऐप आपके रूपांतरणों में मददगार है?</string>
+    <string name="rating_dialog_positive">बेहतरीन!</string>
+    <string name="rating_dialog_feedback">सुधार चाहिए</string>
+    <string name="rating_thanks_toast">%1$s को रेट करने के लिए धन्यवाद!</string>
+    <string name="rating_feedback_toast">धन्यवाद! हम सुधार करते रहेंगे।</string>
+    <string name="share_dialog_title">%1$s साझा करें?</string>
+    <string name="share_dialog_msg">विज्ञापन-मुक्त, ऑफ़लाइन और निजी। दोस्तों संग %1$s साझा करें!</string>
+    <string name="share_dialog_confirm">साझा करें</string>
+    <string name="share_intent_subject">CoinBridge परिवर्तक</string>
+    <string name="share_intent_text">CoinBridge आज़माएँ: Android के लिए विज्ञापन-मुक्त, ऑफ़लाइन मुद्रा और इकाई परिवर्तक!</string>
+    <string name="share_chooser_title">CoinBridge साझा करें</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">त्वरित विजेट</string>
+    <string name="glance_widget_offline">ऑफ़लाइन</string>
+    <string name="glance_widget_live">लाइव</string>
+    <string name="glance_widget_sync">विजेट सिंक</string>
+</resources>

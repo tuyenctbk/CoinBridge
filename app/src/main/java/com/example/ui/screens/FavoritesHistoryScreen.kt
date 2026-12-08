@@ -29,7 +29,10 @@ import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Straighten
@@ -38,6 +41,7 @@ import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import com.common.shake.ui.ShakeSensitivitySettingCard
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -65,6 +69,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import com.example.R
 import com.example.data.local.ConversionHistoryEntity
 import com.example.data.local.FavoritePairEntity
 import com.example.data.local.FavoriteUnitPairEntity
@@ -87,6 +94,9 @@ fun FavoritesHistoryScreen(
     viewModel: CoinBridgeViewModel,
     onOpenDonationSheet: () -> Unit = {},
     onOpenSupportScreen: () -> Unit = {},
+    onNavigateToConverter: () -> Unit = {},
+    onNavigateToUnit: () -> Unit = {},
+    onReplayOnboarding: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -99,6 +109,9 @@ fun FavoritesHistoryScreen(
     val isOffline by viewModel.isOffline.collectAsState()
     val lastSync by viewModel.lastSyncTimestamp.collectAsState()
     val isBiometricLockEnabled by viewModel.isBiometricLockEnabled.collectAsState()
+    val isHistoryProtectionEnabled by viewModel.isHistoryProtectionEnabled.collectAsState()
+    val isFinancialHistoryUnlocked by viewModel.isFinancialHistoryUnlocked.collectAsState()
+    val isSensitiveConversionAuthEnabled by viewModel.isSensitiveConversionAuthEnabled.collectAsState()
     val biometricStatus by viewModel.biometricStatus.collectAsState()
     val isShakeEnabled by viewModel.isShakeEnabled.collectAsState()
     val shakeThresholdGForce by viewModel.shakeThresholdGForce.collectAsState()
@@ -109,22 +122,43 @@ fun FavoritesHistoryScreen(
     var showClearConfirmDialog by remember { mutableStateOf(false) }
 
     val sdf = remember { SimpleDateFormat("MMM dd, yyyy HH:mm", Locale.getDefault()) }
-    val lastSyncFormatted = if (lastSync > 0) sdf.format(Date(lastSync)) else "Offline Cached"
+    val lastSyncFormatted = if (lastSync > 0) sdf.format(Date(lastSync)) else stringResource(R.string.status_offline_cached)
+
+    val isHistoryLocked = isHistoryProtectionEnabled && !isFinancialHistoryUnlocked
+
+    fun requestUnlockHistory() {
+        if (activity != null && biometricStatus.canAuthenticate) {
+            BiometricAuthManager.promptBiometric(
+                activity = activity,
+                title = context.getString(R.string.biometric_history_locked_title),
+                subtitle = context.getString(R.string.biometric_protect_history_desc),
+                onSuccess = {
+                    viewModel.unlockFinancialHistory()
+                },
+                onError = { err ->
+                    Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
+                }
+            )
+        } else {
+            viewModel.unlockFinancialHistory()
+            Toast.makeText(context, context.getString(R.string.biometric_not_enrolled_session_toast), Toast.LENGTH_SHORT).show()
+        }
+    }
 
     fun requestClearHistory() {
         if (isBiometricLockEnabled && activity != null) {
             BiometricAuthManager.promptBiometric(
                 activity = activity,
-                title = "Confirm History Deletion",
-                subtitle = "Authenticate to permanently clear conversion history",
-                description = "Verification required to protect sensitive financial records",
+                title = context.getString(R.string.biometric_confirm_delete_title),
+                subtitle = context.getString(R.string.biometric_confirm_delete_subtitle),
+                description = context.getString(R.string.biometric_confirm_delete_desc),
                 onSuccess = {
                     viewModel.clearHistory()
                     viewModel.clearUnitHistory()
-                    Toast.makeText(context, "All conversion history cleared", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.history_cleared_toast), Toast.LENGTH_SHORT).show()
                 },
                 onError = { err ->
-                    Toast.makeText(context, "Authentication error: $err", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.biometric_auth_error_toast, err), Toast.LENGTH_SHORT).show()
                 }
             )
         } else {
@@ -136,24 +170,24 @@ fun FavoritesHistoryScreen(
         AlertDialog(
             onDismissRequest = { showClearConfirmDialog = false },
             icon = { Icon(Icons.Default.DeleteSweep, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
-            title = { Text("Clear All Conversion History?") },
-            text = { Text("This will permanently remove all currency and unit conversion log records from your device.") },
+            title = { Text(stringResource(R.string.clear_history_dialog_title)) },
+            text = { Text(stringResource(R.string.clear_history_dialog_msg)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         viewModel.clearHistory()
                         viewModel.clearUnitHistory()
                         showClearConfirmDialog = false
-                        Toast.makeText(context, "History cleared", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.history_cleared_toast), Toast.LENGTH_SHORT).show()
                     },
                     modifier = Modifier.testTag("confirm_clear_history_btn")
                 ) {
-                    Text("Clear All", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.action_clear_all), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showClearConfirmDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.action_cancel))
                 }
             }
         )
@@ -192,29 +226,39 @@ fun FavoritesHistoryScreen(
                     item {
                         BiometricSecurityCard(
                             isBiometricEnabled = isBiometricLockEnabled,
+                            isHistoryProtectionEnabled = isHistoryProtectionEnabled,
+                            isSensitiveConversionAuthEnabled = isSensitiveConversionAuthEnabled,
                             biometricStatusDescription = biometricStatus.description,
                             canAuthenticate = biometricStatus.canAuthenticate,
-                            onToggle = { enabled ->
-                                if (enabled && activity != null) {
+                            hasBiometricEnrolled = biometricStatus.hasBiometricEnrolled,
+                            onToggleAppLock = { enabled ->
+                                if (enabled && activity != null && biometricStatus.canAuthenticate) {
                                     BiometricAuthManager.promptBiometric(
                                         activity = activity,
-                                        title = "Enable App Lock",
-                                        subtitle = "Verify biometrics to enable CoinBridge privacy lock",
+                                        title = context.getString(R.string.biometric_enable_quick_action),
+                                        subtitle = context.getString(R.string.biometric_enable_subtitle),
                                         onSuccess = {
                                             viewModel.setBiometricLockEnabled(true)
-                                            Toast.makeText(context, "Biometric lock enabled", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.biometric_enabled_toast), Toast.LENGTH_SHORT).show()
                                         },
                                         onError = { err ->
-                                            Toast.makeText(context, "Could not verify: $err", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, context.getString(R.string.biometric_verify_error_toast, err), Toast.LENGTH_SHORT).show()
                                         }
                                     )
                                 } else {
                                     viewModel.setBiometricLockEnabled(enabled)
                                 }
                             },
-                            onLockNow = {
-                                viewModel.lockApp()
-                            }
+                            onToggleHistoryProtection = { viewModel.setHistoryProtectionEnabled(it) },
+                            onToggleSensitiveConversion = { viewModel.setSensitiveConversionAuthEnabled(it) },
+                            onEnrollBiometrics = {
+                                try {
+                                    context.startActivity(BiometricAuthManager.createBiometricEnrollIntent())
+                                } catch (_: Exception) {
+                                    Toast.makeText(context, context.getString(R.string.biometric_open_settings_toast), Toast.LENGTH_SHORT).show()
+                                }
+                            },
+                            onLockNow = { viewModel.lockApp() }
                         )
                     }
 
@@ -235,16 +279,17 @@ fun FavoritesHistoryScreen(
                             supporterTier = supporterTier,
                             onOpenSupportScreen = onOpenSupportScreen,
                             onRateApp = { viewModel.triggerManualRating() },
-                            onShareApp = { viewModel.triggerManualShare() }
+                            onShareApp = { viewModel.triggerManualShare() },
+                            onReplayOnboarding = onReplayOnboarding
                         )
                     }
 
                     item {
-                        SectionHeader(icon = Icons.Default.Star, title = "Saved Currency Pairs")
+                        SectionHeader(icon = Icons.Default.Star, title = stringResource(R.string.saved_currency_pairs))
                     }
 
                     if (favoritePairs.isEmpty()) {
-                        item { EmptyCard(text = "No saved favorite currency pairs yet. Tap the star icon on any pair to save.") }
+                        item { EmptyCard(text = stringResource(R.string.no_favorite_currencies)) }
                     } else {
                         items(favoritePairs, key = { it.id }) { fav ->
                             FavoritePairItem(
@@ -252,6 +297,7 @@ fun FavoritesHistoryScreen(
                                 onSelect = {
                                     viewModel.setBaseCurrency(Currency.find(fav.fromCode))
                                     viewModel.addTargetCurrency(Currency.find(fav.toCode))
+                                    onNavigateToConverter()
                                 },
                                 onDelete = { viewModel.toggleFavoritePair(fav.fromCode, fav.toCode) }
                             )
@@ -260,11 +306,11 @@ fun FavoritesHistoryScreen(
 
                     item {
                         Spacer(modifier = Modifier.height(4.dp))
-                        SectionHeader(icon = Icons.Default.Straighten, title = "Saved Unit Pairs")
+                        SectionHeader(icon = Icons.Default.Straighten, title = stringResource(R.string.saved_unit_pairs))
                     }
 
                     if (favoriteUnits.isEmpty()) {
-                        item { EmptyCard(text = "No saved unit pairs yet. Tap the star icon on any unit conversion to save.") }
+                        item { EmptyCard(text = stringResource(R.string.no_favorite_units)) }
                     } else {
                         items(favoriteUnits, key = { it.id }) { fav ->
                             FavoriteUnitItem(
@@ -275,6 +321,7 @@ fun FavoritesHistoryScreen(
                                     viewModel.setUnitCategory(f.category)
                                     viewModel.setUnitFrom(f)
                                     viewModel.setUnitTo(t)
+                                    onNavigateToUnit()
                                 },
                                 onDelete = { viewModel.toggleFavoriteUnit(fav.fromUnitId, fav.toUnitId) }
                             )
@@ -295,20 +342,49 @@ fun FavoritesHistoryScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            SectionHeader(icon = Icons.Default.History, title = "Currency Conversion Logs")
-                            if (historyList.isNotEmpty() || unitHistoryList.isNotEmpty()) {
-                                IconButton(
-                                    onClick = { requestClearHistory() },
-                                    modifier = Modifier.testTag("clear_history_btn")
-                                ) {
-                                    Icon(Icons.Default.DeleteSweep, contentDescription = "Clear History", tint = MaterialTheme.colorScheme.error)
+                            SectionHeader(icon = Icons.Default.History, title = stringResource(R.string.currency_history_logs))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (isHistoryProtectionEnabled && !isHistoryLocked) {
+                                    IconButton(
+                                        onClick = { viewModel.lockFinancialHistory() },
+                                        modifier = Modifier.testTag("lock_history_btn")
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Lock,
+                                            contentDescription = stringResource(R.string.biometric_lock_history_btn),
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                                if (!isHistoryLocked && (historyList.isNotEmpty() || unitHistoryList.isNotEmpty())) {
+                                    IconButton(
+                                        onClick = { requestClearHistory() },
+                                        modifier = Modifier.testTag("clear_history_btn")
+                                    ) {
+                                        Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(R.string.action_clear_all), tint = MaterialTheme.colorScheme.error)
+                                    }
                                 }
                             }
                         }
                     }
 
-                    if (historyList.isEmpty()) {
-                        item { EmptyCard(text = "No currency conversions logged yet.") }
+                    if (isHistoryLocked) {
+                        item {
+                            BiometricHistoryGateCard(
+                                recordCount = historyList.size,
+                                canAuthenticate = biometricStatus.canAuthenticate,
+                                onUnlock = { requestUnlockHistory() },
+                                onOpenSettings = {
+                                    try {
+                                        context.startActivity(BiometricAuthManager.createBiometricEnrollIntent())
+                                    } catch (_: Exception) {
+                                        Unit
+                                    }
+                                }
+                            )
+                        }
+                    } else if (historyList.isEmpty()) {
+                        item { EmptyCard(text = stringResource(R.string.no_currency_history)) }
                     } else {
                         items(historyList, key = { it.id }) { item ->
                             HistoryRowItem(history = item, sdf = sdf)
@@ -317,11 +393,11 @@ fun FavoritesHistoryScreen(
 
                     item {
                         Spacer(modifier = Modifier.height(4.dp))
-                        SectionHeader(icon = Icons.Default.Straighten, title = "Unit Conversion Logs")
+                        SectionHeader(icon = Icons.Default.Straighten, title = stringResource(R.string.unit_history_logs))
                     }
 
                     if (unitHistoryList.isEmpty()) {
-                        item { EmptyCard(text = "No unit conversions logged yet.") }
+                        item { EmptyCard(text = stringResource(R.string.no_unit_history)) }
                     } else {
                         items(unitHistoryList, key = { it.id }) { item ->
                             UnitHistoryRowItem(history = item, sdf = sdf)
@@ -350,29 +426,39 @@ fun FavoritesHistoryScreen(
                 item {
                     BiometricSecurityCard(
                         isBiometricEnabled = isBiometricLockEnabled,
+                        isHistoryProtectionEnabled = isHistoryProtectionEnabled,
+                        isSensitiveConversionAuthEnabled = isSensitiveConversionAuthEnabled,
                         biometricStatusDescription = biometricStatus.description,
                         canAuthenticate = biometricStatus.canAuthenticate,
-                        onToggle = { enabled ->
-                            if (enabled && activity != null) {
+                        hasBiometricEnrolled = biometricStatus.hasBiometricEnrolled,
+                        onToggleAppLock = { enabled ->
+                            if (enabled && activity != null && biometricStatus.canAuthenticate) {
                                 BiometricAuthManager.promptBiometric(
                                     activity = activity,
-                                    title = "Enable App Lock",
-                                    subtitle = "Verify biometrics to enable CoinBridge privacy lock",
+                                    title = context.getString(R.string.biometric_enable_quick_action),
+                                    subtitle = context.getString(R.string.biometric_enable_subtitle),
                                     onSuccess = {
                                         viewModel.setBiometricLockEnabled(true)
-                                        Toast.makeText(context, "Biometric lock enabled", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, context.getString(R.string.biometric_enabled_toast), Toast.LENGTH_SHORT).show()
                                     },
                                     onError = { err ->
-                                        Toast.makeText(context, "Could not verify: $err", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, context.getString(R.string.biometric_verify_error_toast, err), Toast.LENGTH_SHORT).show()
                                     }
                                 )
                             } else {
                                 viewModel.setBiometricLockEnabled(enabled)
                             }
                         },
-                        onLockNow = {
-                            viewModel.lockApp()
-                        }
+                        onToggleHistoryProtection = { viewModel.setHistoryProtectionEnabled(it) },
+                        onToggleSensitiveConversion = { viewModel.setSensitiveConversionAuthEnabled(it) },
+                        onEnrollBiometrics = {
+                            try {
+                                context.startActivity(BiometricAuthManager.createBiometricEnrollIntent())
+                            } catch (_: Exception) {
+                                Toast.makeText(context, context.getString(R.string.biometric_open_settings_toast), Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        onLockNow = { viewModel.lockApp() }
                     )
                 }
 
@@ -393,17 +479,18 @@ fun FavoritesHistoryScreen(
                         supporterTier = supporterTier,
                         onOpenSupportScreen = onOpenSupportScreen,
                         onRateApp = { viewModel.triggerManualRating() },
-                        onShareApp = { viewModel.triggerManualShare() }
+                        onShareApp = { viewModel.triggerManualShare() },
+                        onReplayOnboarding = onReplayOnboarding
                     )
                 }
 
                 // 4. Favorite Pairs Section
                 item {
-                    SectionHeader(icon = Icons.Default.Star, title = "Saved Currency Pairs")
+                    SectionHeader(icon = Icons.Default.Star, title = stringResource(R.string.saved_currency_pairs))
                 }
 
                 if (favoritePairs.isEmpty()) {
-                    item { EmptyCard(text = "No saved favorite currency pairs yet. Tap the star icon on any pair to save.") }
+                    item { EmptyCard(text = stringResource(R.string.no_favorite_currencies)) }
                 } else {
                     items(favoritePairs, key = { it.id }) { fav ->
                         FavoritePairItem(
@@ -411,6 +498,7 @@ fun FavoritesHistoryScreen(
                             onSelect = {
                                 viewModel.setBaseCurrency(Currency.find(fav.fromCode))
                                 viewModel.addTargetCurrency(Currency.find(fav.toCode))
+                                onNavigateToConverter()
                             },
                             onDelete = { viewModel.toggleFavoritePair(fav.fromCode, fav.toCode) }
                         )
@@ -419,11 +507,11 @@ fun FavoritesHistoryScreen(
 
                 // 4b. Favorite Unit Pairs Section
                 item {
-                    SectionHeader(icon = Icons.Default.Straighten, title = "Saved Unit Pairs")
+                    SectionHeader(icon = Icons.Default.Straighten, title = stringResource(R.string.saved_unit_pairs))
                 }
 
                 if (favoriteUnits.isEmpty()) {
-                    item { EmptyCard(text = "No saved unit pairs yet. Tap the star icon on any unit conversion to save.") }
+                    item { EmptyCard(text = stringResource(R.string.no_favorite_units)) }
                 } else {
                     items(favoriteUnits, key = { it.id }) { fav ->
                         FavoriteUnitItem(
@@ -434,6 +522,7 @@ fun FavoritesHistoryScreen(
                                 viewModel.setUnitCategory(f.category)
                                 viewModel.setUnitFrom(f)
                                 viewModel.setUnitTo(t)
+                                onNavigateToUnit()
                             },
                             onDelete = { viewModel.toggleFavoriteUnit(fav.fromUnitId, fav.toUnitId) }
                         )
@@ -447,20 +536,49 @@ fun FavoritesHistoryScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        SectionHeader(icon = Icons.Default.History, title = "Currency Conversion Logs")
-                        if (historyList.isNotEmpty() || unitHistoryList.isNotEmpty()) {
-                            IconButton(
-                                onClick = { requestClearHistory() },
-                                modifier = Modifier.testTag("clear_history_btn")
-                            ) {
-                                Icon(Icons.Default.DeleteSweep, contentDescription = "Clear History", tint = MaterialTheme.colorScheme.error)
+                        SectionHeader(icon = Icons.Default.History, title = stringResource(R.string.currency_history_logs))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (isHistoryProtectionEnabled && !isHistoryLocked) {
+                                IconButton(
+                                    onClick = { viewModel.lockFinancialHistory() },
+                                    modifier = Modifier.testTag("lock_history_btn")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Lock,
+                                        contentDescription = stringResource(R.string.biometric_lock_history_btn),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                            if (!isHistoryLocked && (historyList.isNotEmpty() || unitHistoryList.isNotEmpty())) {
+                                IconButton(
+                                    onClick = { requestClearHistory() },
+                                    modifier = Modifier.testTag("clear_history_btn")
+                                ) {
+                                    Icon(Icons.Default.DeleteSweep, contentDescription = stringResource(R.string.action_clear_all), tint = MaterialTheme.colorScheme.error)
+                                }
                             }
                         }
                     }
                 }
 
-                if (historyList.isEmpty()) {
-                    item { EmptyCard(text = "No currency conversions logged yet.") }
+                if (isHistoryLocked) {
+                    item {
+                        BiometricHistoryGateCard(
+                            recordCount = historyList.size,
+                            canAuthenticate = biometricStatus.canAuthenticate,
+                            onUnlock = { requestUnlockHistory() },
+                            onOpenSettings = {
+                                try {
+                                    context.startActivity(BiometricAuthManager.createBiometricEnrollIntent())
+                                } catch (_: Exception) {
+                                    Unit
+                                }
+                            }
+                        )
+                    }
+                } else if (historyList.isEmpty()) {
+                    item { EmptyCard(text = stringResource(R.string.no_currency_history)) }
                 } else {
                     items(historyList, key = { it.id }) { item ->
                         HistoryRowItem(history = item, sdf = sdf)
@@ -469,11 +587,11 @@ fun FavoritesHistoryScreen(
 
                 // 5b. Unit Conversion History Section
                 item {
-                    SectionHeader(icon = Icons.Default.Straighten, title = "Unit Conversion Logs")
+                    SectionHeader(icon = Icons.Default.Straighten, title = stringResource(R.string.unit_history_logs))
                 }
 
                 if (unitHistoryList.isEmpty()) {
-                    item { EmptyCard(text = "No unit conversions logged yet.") }
+                    item { EmptyCard(text = stringResource(R.string.no_unit_history)) }
                 } else {
                     items(unitHistoryList, key = { it.id }) { item ->
                         UnitHistoryRowItem(history = item, sdf = sdf)
@@ -492,7 +610,8 @@ private fun SupportDevelopmentCard(
     supporterTier: String,
     onOpenSupportScreen: () -> Unit,
     onRateApp: () -> Unit = {},
-    onShareApp: () -> Unit = {}
+    onShareApp: () -> Unit = {},
+    onReplayOnboarding: () -> Unit = {}
 ) {
     Card(
         modifier = Modifier
@@ -532,12 +651,12 @@ private fun SupportDevelopmentCard(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = if (isSupporter) "Active Supporter ($supporterTier)" else "Support Independent Development",
+                        text = if (isSupporter) stringResource(R.string.active_supporter_badge, supporterTier) else stringResource(R.string.support_coinbridge_header),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "100% Ad-Free • Zero Trackers • Offline-First",
+                        text = stringResource(R.string.privacy_tagline),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -547,11 +666,7 @@ private fun SupportDevelopmentCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             Text(
-                text = if (isSupporter) {
-                    "Thank you for backing CoinBridge! Your voluntary contribution ensures this utility remains completely ad-free, private, and subscription-free for everyone."
-                } else {
-                    "CoinBridge is built with no third-party ads or analytics tracking. If our fast converter and travel bill tools have helped you, voluntary tips help maintain the project!"
-                },
+                text = stringResource(if (isSupporter) R.string.support_card_supporter_desc else R.string.support_card_prompt_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -575,7 +690,7 @@ private fun SupportDevelopmentCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (isSupporter) "View Supporter Perks & Options" else "Support Development / Tip ☕",
+                    text = stringResource(if (isSupporter) R.string.support_card_cta_supporter else R.string.support_card_cta_tip),
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -596,7 +711,7 @@ private fun SupportDevelopmentCard(
                 ) {
                     Icon(Icons.Default.ThumbUp, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Rate App", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.rate_app_btn), style = MaterialTheme.typography.labelMedium)
                 }
 
                 OutlinedButton(
@@ -608,8 +723,21 @@ private fun SupportDevelopmentCard(
                 ) {
                     Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Share", style = MaterialTheme.typography.labelMedium)
+                    Text(stringResource(R.string.share_app_btn), style = MaterialTheme.typography.labelMedium)
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            TextButton(
+                onClick = onReplayOnboarding,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("replay_onboarding_btn")
+            ) {
+                Icon(Icons.Default.School, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.replay_onboarding_btn), style = MaterialTheme.typography.labelMedium)
             }
         }
     }
@@ -677,19 +805,19 @@ private fun SyncStatusCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = if (isOffline) Icons.Default.WifiOff else Icons.Default.CloudDone,
-                        contentDescription = "Sync state",
+                        contentDescription = stringResource(if (isOffline) R.string.status_offline else R.string.status_online),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (isOffline) "Offline Cache Mode" else "Live Rates Active",
+                        text = stringResource(if (isOffline) R.string.status_offline_cached else R.string.status_live_rates),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Last synced: $lastSyncFormatted",
+                    text = stringResource(R.string.last_synced, lastSyncFormatted),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -698,9 +826,99 @@ private fun SyncStatusCard(
                 onClick = onSync,
                 modifier = Modifier.testTag("force_sync_btn")
             ) {
-                Icon(Icons.Default.Refresh, contentDescription = "Sync", modifier = Modifier.size(16.dp))
+                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.action_sync), modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Sync")
+                Text(stringResource(R.string.action_sync))
+            }
+        }
+    }
+}
+
+@Composable
+private fun BiometricHistoryGateCard(
+    recordCount: Int,
+    canAuthenticate: Boolean,
+    onUnlock: () -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("biometric_history_gate_card"),
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(22.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(56.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Fingerprint,
+                    contentDescription = stringResource(R.string.biometric_history_locked_title),
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(30.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(
+                text = stringResource(R.string.biometric_history_locked_title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = stringResource(R.string.biometric_history_locked_desc, recordCount),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(
+                onClick = onUnlock,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("unlock_history_biometric_btn")
+            ) {
+                Icon(
+                    imageVector = Icons.Default.LockOpen,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = stringResource(R.string.biometric_unlock_history_btn),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            if (!canAuthenticate) {
+                Spacer(modifier = Modifier.height(8.dp))
+                TextButton(onClick = onOpenSettings) {
+                    Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(stringResource(R.string.biometric_enroll_settings_btn), fontSize = 12.sp)
+                }
             }
         }
     }
@@ -709,9 +927,15 @@ private fun SyncStatusCard(
 @Composable
 private fun BiometricSecurityCard(
     isBiometricEnabled: Boolean,
+    isHistoryProtectionEnabled: Boolean,
+    isSensitiveConversionAuthEnabled: Boolean,
     biometricStatusDescription: String,
     canAuthenticate: Boolean,
-    onToggle: (Boolean) -> Unit,
+    hasBiometricEnrolled: Boolean,
+    onToggleAppLock: (Boolean) -> Unit,
+    onToggleHistoryProtection: (Boolean) -> Unit,
+    onToggleSensitiveConversion: (Boolean) -> Unit,
+    onEnrollBiometrics: () -> Unit,
     onLockNow: () -> Unit
 ) {
     Card(
@@ -729,13 +953,16 @@ private fun BiometricSecurityCard(
                 .fillMaxWidth()
                 .padding(20.dp)
         ) {
-            // Header Row
+            // 1. App Lock Header Row
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
                     Box(
                         modifier = Modifier
                             .size(38.dp)
@@ -745,7 +972,7 @@ private fun BiometricSecurityCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Fingerprint,
-                            contentDescription = "Security",
+                            contentDescription = stringResource(R.string.privacy_biometric_lock),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(22.dp)
                         )
@@ -753,12 +980,12 @@ private fun BiometricSecurityCard(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "Privacy & Biometric Lock",
+                            text = stringResource(R.string.privacy_biometric_lock),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "Secure financial logs & settings",
+                            text = stringResource(R.string.secure_financial_logs),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -767,8 +994,64 @@ private fun BiometricSecurityCard(
 
                 Switch(
                     checked = isBiometricEnabled,
-                    onCheckedChange = { onToggle(it) },
+                    onCheckedChange = onToggleAppLock,
                     modifier = Modifier.testTag("biometric_toggle_switch")
+                )
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // 2. Protect Personal Financial History Toggle
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(
+                        text = stringResource(R.string.biometric_protect_history_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = stringResource(R.string.biometric_protect_history_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = isHistoryProtectionEnabled,
+                    onCheckedChange = onToggleHistoryProtection,
+                    modifier = Modifier.testTag("biometric_history_toggle_switch")
+                )
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            // 3. Protect Sensitive Conversions Toggle
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                    Text(
+                        text = stringResource(R.string.biometric_protect_sensitive_label),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = stringResource(R.string.biometric_protect_sensitive_desc),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Switch(
+                    checked = isSensitiveConversionAuthEnabled,
+                    onCheckedChange = onToggleSensitiveConversion,
+                    modifier = Modifier.testTag("biometric_sensitive_toggle_switch")
                 )
             }
 
@@ -799,8 +1082,27 @@ private fun BiometricSecurityCard(
                 }
             }
 
+            if (!hasBiometricEnrolled) {
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedButton(
+                    onClick = onEnrollBiometrics,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("enroll_biometrics_settings_btn"),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Settings,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(stringResource(R.string.biometric_enroll_settings_btn))
+                }
+            }
+
             if (isBiometricEnabled) {
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 OutlinedButton(
                     onClick = onLockNow,
                     modifier = Modifier
@@ -814,7 +1116,7 @@ private fun BiometricSecurityCard(
                         modifier = Modifier.size(16.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text("Lock App Now")
+                    Text(stringResource(R.string.lock_app_now))
                 }
             }
         }
@@ -853,7 +1155,7 @@ private fun FavoritePairItem(
             }
 
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Star, contentDescription = "Unstar", tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Default.Star, contentDescription = stringResource(R.string.action_unstar), tint = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -935,7 +1237,7 @@ private fun FavoriteUnitItem(
             }
 
             IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Star, contentDescription = "Unstar", tint = MaterialTheme.colorScheme.primary)
+                Icon(Icons.Default.Star, contentDescription = stringResource(R.string.action_unstar), tint = MaterialTheme.colorScheme.primary)
             }
         }
     }

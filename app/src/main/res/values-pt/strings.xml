@@ -1,157 +1,271 @@
 <resources>
-    <!-- App Platform & Identity -->
+    <!-- App Identity & Splash -->
     <string name="app_name">CoinBridge</string>
-    <string name="splash_tagline">Conversor de moedas rápido, offline e privado</string>
-    <string name="splash_loading">Carregando taxas de câmbio atualizadas…</string>
+    <string name="splash_tagline">Câmbio privado e offline</string>
+    <string name="splash_loading">Carregando taxas…</string>
 
-    <!-- Navigation Tabs -->
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Pular</string>
+    <string name="onboarding_next">Avançar</string>
+    <string name="onboarding_get_started">Começar</string>
+    <string name="onboarding_badge_1">Fiat e Cripto</string>
+    <string name="onboarding_title_1">Taxas ao vivo e Cripto 24h</string>
+    <string name="onboarding_desc_1">Converta moedas e cripto com gráficos 24h e busca instantânea.</string>
+    <string name="onboarding_badge_2">Offline</string>
+    <string name="onboarding_title_2">Calculadora, Contas e Unidades</string>
+    <string name="onboarding_desc_2">Divida contas com gorjeta, converta unidades e calcule offline.</string>
+    <string name="onboarding_badge_3">Privacidade biométrica</string>
+    <string name="onboarding_title_3">Bloqueio digital e facial</string>
+    <string name="onboarding_desc_3">Proteja conversões sensíveis e histórico com biometria e temas claro/escuro.</string>
+    <string name="replay_onboarding_btn">Guia inicial</string>
+
+    <!-- Navigation -->
     <string name="tab_currency">Moedas</string>
     <string name="tab_unit">Unidades</string>
-    <string name="tab_bill_splitter">Divisão de Conta</string>
+    <string name="tab_bill_splitter">Contas</string>
     <string name="tab_rate_trends">Tendências</string>
-    <string name="tab_saved">Salvos e Segurança</string>
+    <string name="tab_saved">Salvos</string>
 
-    <!-- General Actions & Labels -->
+    <!-- Common Actions & Status -->
     <string name="action_back">Voltar</string>
     <string name="action_close">Fechar</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="action_save">Salvar</string>
     <string name="action_clear">Limpar</string>
     <string name="action_clear_all">Limpar tudo</string>
     <string name="action_copy">Copiar</string>
-    <string name="action_copied">Copiado para a área de transferência</string>
+    <string name="action_copied_value">Copiado %1$s</string>
     <string name="action_search">Buscar</string>
-    <string name="action_sync">Sincronizar</string>
-    <string name="action_settings">Configurações</string>
-    <string name="action_maybe_later">Talvez mais tarde</string>
-    <string name="action_say_thanks">Agradecer</string>
+    <string name="action_sync">Atualizar</string>
+    <string name="action_swap">Inverter</string>
+    <string name="action_remove">Remover</string>
+    <string name="action_dismiss">Dispensar</string>
+    <string name="action_keypad">Teclado</string>
+    <string name="action_decrease">Diminuir</string>
+    <string name="action_increase">Aumentar</string>
+    <string name="action_unstar">Desfavoritar</string>
+    <string name="action_maybe_later">Depois</string>
+    <string name="action_say_thanks">Apoiar</string>
     <string name="status_offline">Offline</string>
     <string name="status_online">Online</string>
+    <string name="status_offline_cached">Cache offline</string>
+    <string name="status_live_rates">Taxas ao vivo</string>
+    <string name="toggle_dark_mode">Modo escuro</string>
+    <string name="toggle_light_mode">Modo claro</string>
 
-    <!-- Currency Converter Screen -->
-    <string name="select_base_currency">Selecionar moeda base</string>
-    <string name="add_target_currency">Adicionar moeda de destino</string>
-    <string name="search_currency_placeholder">Buscar moeda (ex.: BRL, USD, BTC)</string>
-    <string name="base_currency_label">Moeda base</string>
-    <string name="target_conversions_header">Conversões de destino</string>
-    <string name="add_target_button">Adicionar destino</string>
-    <string name="instant_conversion">Conversão instantânea</string>
-    <string name="last_synced">Última sincr.: %1$s</string>
-    <string name="calculations_completed">%1$d cálculos concluídos!</string>
-    <string name="milestone_satisfaction_msg">O CoinBridge é 100% livre de anúncios e funciona offline. Se está sendo útil em suas viagens ou finanças, seu apoio voluntário mantém o desenvolvimento independente!</string>
-    <string name="shake_detected_toast">Movimento detectado: moedas invertidas!</string>
-    <string name="live_rate_trends_card">Tendências de câmbio ao vivo</string>
+    <!-- Converter -->
+    <string name="select_currency_title">Escolher moeda</string>
+    <string name="select_base_currency">Moeda base</string>
+    <string name="add_target_currency">Adicionar destino</string>
+    <string name="search_currency_placeholder">Buscar nome, código ou símbolo</string>
+    <string name="currency_search_results_count">%1$d encontradas</string>
+    <string name="currency_search_empty">Nada encontrado para \"%1$s\"</string>
+    <string name="currency_search_reset">Limpar busca</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_popular">Populares</string>
+    <string name="filter_fiat">Fiat</string>
+    <string name="filter_crypto">Cripto</string>
+    <string name="base_currency_label">Base</string>
+    <string name="target_conversions_header">Destinos</string>
+    <string name="add_target_button">Adicionar</string>
+    <string name="instant_conversion">Taxa instantânea</string>
+    <string name="last_synced">Atual.: %1$s</string>
+    <string name="calculations_completed">%1$d cálculos!</string>
+    <string name="milestone_satisfaction_msg">Sem anúncios e offline. Gorjetas voluntárias apoiam o desenvolvimento independente.</string>
+    <string name="shake_detected_toast">Agitado: moedas invertidas</string>
+    <string name="live_rate_trends_card">Tendências</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">Tendência cripto 24h</string>
+    <string name="crypto_24h_at_time">24h • %1$s</string>
+    <string name="crypto_24h_low">Mín: %1$s</string>
+    <string name="crypto_24h_high">Máx: %1$s</string>
+    <string name="favorite_saved_toast">Salvo %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Removido %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Verificado • Salvo</string>
+    <string name="clip_label_currency">Valor da moeda</string>
+    <string name="clip_label_unit">Valor da unidade</string>
 
-    <!-- Rate Trends Screen -->
-    <string name="rate_trends_title">Histórico de tendências de taxas</string>
-    <string name="historical_rate_label">Taxa histórica %1$s ➔ %2$s</string>
-    <string name="fetching_rate_trends">Obtendo tendências de câmbio…</string>
-    <string name="no_historical_data">Sem dados históricos disponíveis</string>
+    <!-- Trends -->
+    <string name="select_from_currency">Moeda origem</string>
+    <string name="select_target_currency">Moeda destino</string>
+    <string name="time_horizon_label">Período</string>
+    <string name="historical_rate_label">Taxa %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">Carregando tendências…</string>
+    <string name="no_historical_data">Sem dados disponíveis</string>
+    <string name="chart_date_inspect">Data: %1$s</string>
+    <string name="chart_latest_date">Último: %1$s</string>
     <string name="range_7d">7D</string>
     <string name="range_30d">30D</string>
     <string name="range_90d">90D</string>
     <string name="range_1y">1A</string>
-    <string name="stat_low">Mín.: %1$s</string>
-    <string name="stat_avg">Média: %1$s</string>
-    <string name="stat_high">Máx.: %1$s</string>
-    <string name="stat_change">Variação</string>
+    <string name="stat_low">Mín: %1$s</string>
+    <string name="stat_avg">Méd: %1$s</string>
+    <string name="stat_high">Máx: %1$s</string>
 
-    <!-- Smart Bill Splitter Screen -->
-    <string name="bill_splitter_title">Divisor de conta inteligente</string>
-    <string name="original_bill_amount">Valor original da conta</string>
-    <string name="tip_percentage">Porcentagem de gorjeta</string>
-    <string name="split_count">Dividir entre</string>
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Dividir conta</string>
+    <string name="bill_splitter_subtitle">Divida contas, adicione gorjeta e converta para sua moeda.</string>
+    <string name="bill_details_header">Detalhes</string>
+    <string name="select_foreign_currency">Moeda da conta</string>
+    <string name="select_home_currency">Sua moeda</string>
+    <string name="original_bill_amount">Valor</string>
+    <string name="convert_to_home_label">Sua moeda:</string>
+    <string name="tip_percentage">Gorjeta</string>
+    <string name="split_count">Dividir</string>
     <string name="people_count">%1$d pessoas</string>
     <string name="person_single">1 pessoa</string>
-    <string name="per_person_label">Por pessoa</string>
-    <string name="total_bill_incl_tip">Total com gorjeta:</string>
-    <string name="tip_amount_label">Valor da gorjeta (%1$d%%):</string>
-    <string name="conversion_rate_label">Taxa de conversão:</string>
-    <string name="home_currency_label">Moeda de origem</string>
-    <string name="foreign_currency_label">Moeda estrangeira</string>
+    <string name="split_summary_header">Resumo</string>
+    <string name="each_person_pays">POR PESSOA</string>
+    <string name="total_bill_incl_tip">Total (com gorjeta):</string>
+    <string name="tip_amount_label">Gorjeta (%1$d%%):</string>
+    <string name="conversion_rate_label">Taxa:</string>
 
-    <!-- Unit Converter Screen -->
-    <string name="unit_converter_title">Conversor de unidades</string>
-    <string name="category_weight">Peso e Massa</string>
-    <string name="category_length">Comprimento e Distância</string>
-    <string name="category_volume">Volume e Capacidade</string>
-    <string name="category_temperature">Temperatura</string>
-    <string name="category_speed">Velocidade</string>
-    <string name="search_unit_placeholder">Buscar unidade por nome ou símbolo…</string>
-    <string name="all_category_equivalents">Equivalentes em %1$s</string>
-    <string name="tap_to_target_unit">Toque para definir destino</string>
-    <string name="recent_unit_conversions">Conversões recentes</string>
-    <string name="no_recent_unit_conversions">Nenhuma conversão registrada ainda.</string>
-    <string name="log_unit_conversion">Salvar no histórico</string>
+    <!-- Unit Converter -->
+    <string name="category_weight">Peso</string>
+    <string name="category_length">Comprimento</string>
+    <string name="select_source_unit">Origem (%1$s)</string>
+    <string name="select_target_unit">Destino (%1$s)</string>
+    <string name="search_unit_placeholder">Buscar unidade ou símbolo</string>
+    <string name="no_matching_units">Nenhuma unidade encontrada</string>
+    <string name="all_category_equivalents">Todos em %1$s</string>
+    <string name="tap_to_target_unit">Toque para escolher</string>
+    <string name="recent_unit_conversions">Unidades recentes</string>
+    <string name="no_recent_unit_conversions">Sem histórico de unidades.</string>
 
-    <!-- Favorites, History & Security Screen -->
-    <string name="saved_security_title">Salvos e Segurança</string>
+    <!-- Saved, History & Security -->
     <string name="tab_favorites">Favoritos</string>
-    <string name="tab_history">Histórico</string>
-    <string name="tab_settings">Configurações</string>
-    <string name="clear_history_dialog_title">Limpar todo o histórico?</string>
-    <string name="clear_history_dialog_msg">Isso removerá permanentemente todos os registros de conversão do seu dispositivo.</string>
-    <string name="no_favorite_currencies">Nenhum par de moedas favorito salvo. Toque na estrela para salvar.</string>
-    <string name="no_favorite_units">Nenhum par de unidades favorito salvo. Toque na estrela para salvar.</string>
-    <string name="no_currency_history">Nenhum histórico de conversão de moedas.</string>
-    <string name="no_unit_history">Nenhum histórico de conversão de unidades.</string>
-    <string name="privacy_tagline">100% Sem Anúncios • Zero Rastreadores • Offline</string>
-    <string name="rate_app_btn">Avaliar aplicativo</string>
+    <string name="saved_currency_pairs">Moedas salvas</string>
+    <string name="saved_unit_pairs">Unidades salvas</string>
+    <string name="currency_history_logs">Histórico de moedas</string>
+    <string name="unit_history_logs">Histórico de unidades</string>
+    <string name="clear_history_dialog_title">Limpar histórico?</string>
+    <string name="clear_history_dialog_msg">Excluir permanentemente todos os registros de moedas e unidades?</string>
+    <string name="history_cleared_toast">Histórico limpo</string>
+    <string name="no_favorite_currencies">Nenhum par favorito ainda.</string>
+    <string name="no_favorite_units">Nenhuma unidade favorita ainda.</string>
+    <string name="no_currency_history">Sem histórico de moedas ainda.</string>
+    <string name="no_unit_history">Sem histórico de unidades ainda.</string>
+    <string name="privacy_tagline">Sem anúncios • Sem rastreio • Offline</string>
+    <string name="rate_app_btn">Avaliar</string>
     <string name="share_app_btn">Compartilhar</string>
-    <string name="privacy_biometric_lock">Privacidade e Bloqueio biométrico</string>
-    <string name="secure_financial_logs">Proteja registros financeiros e ajustes</string>
+    <string name="privacy_biometric_lock">Bloqueio biométrico</string>
+    <string name="secure_financial_logs">Bloquear app e registros</string>
     <string name="lock_app_now">Bloquear agora</string>
 
-    <!-- Biometric Lock Screen -->
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Ativar bloqueio</string>
+    <string name="biometric_enable_subtitle">Verifique a biometria para ativar o bloqueio</string>
+    <string name="biometric_enabled_toast">Bloqueio biométrico ativado</string>
+    <string name="biometric_configure_toast">Configure a biometria em Salvos</string>
+    <string name="biometric_open_settings_toast">Abra Segurança para cadastrar</string>
+    <string name="biometric_not_enrolled_session_toast">Sem biometria cadastrada — desbloqueado</string>
+    <string name="biometric_confirm_delete_title">Confirmar exclusão</string>
+    <string name="biometric_confirm_delete_subtitle">Autentique para limpar o histórico</string>
+    <string name="biometric_confirm_delete_desc">Protege seus registros financeiros</string>
+    <string name="biometric_auth_error_toast">Erro de auth: %1$s</string>
+    <string name="biometric_verify_error_toast">Falha na verificação: %1$s</string>
     <string name="app_locked_title">CoinBridge bloqueado</string>
-    <string name="app_locked_subtitle">Desbloqueie o CoinBridge para acessar cotações e registros</string>
-    <string name="unlock_biometrics_btn">Desbloquear com biometria</string>
-    <string name="use_passcode_btn">Usar código PIN / Senha</string>
+    <string name="app_locked_subtitle">Use digital ou desbloqueio facial</string>
+    <string name="biometric_prompt_default_title">Desbloquear CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Autentique para continuar</string>
+    <string name="unlock_biometrics_btn">Desbloquear</string>
+    <string name="use_passcode_btn">Usar PIN / Senha</string>
+    <string name="biometric_enroll_settings_btn">Configurar biometria</string>
+    <string name="biometric_history_locked_title">Histórico protegido</string>
+    <string name="biometric_history_locked_desc">Desbloqueie para ver %1$d registros.</string>
+    <string name="biometric_unlock_history_btn">Desbloquear histórico</string>
+    <string name="biometric_lock_history_btn">Bloquear histórico</string>
+    <string name="biometric_sensitive_title">Verificar conversão</string>
+    <string name="biometric_sensitive_subtitle">Confirme %1$s %2$s com biometria</string>
+    <string name="biometric_sensitive_badge">Protegido</string>
+    <string name="biometric_verified_badge">Verificado</string>
+    <string name="biometric_protect_history_label">Proteger histórico</string>
+    <string name="biometric_protect_history_desc">Exigir biometria nos registros</string>
+    <string name="biometric_protect_sensitive_label">Guarda sensível</string>
+    <string name="biometric_protect_sensitive_desc">Verificar ≥1.000 ou cripto</string>
+    <string name="biometric_status_ready">Digital / Rosto e PIN prontos</string>
+    <string name="biometric_status_pin_only">PIN pronto (Cadastre biometria em Ajustes)</string>
+    <string name="biometric_status_none">Nenhum bloqueio no dispositivo</string>
+    <string name="biometric_status_no_hw">Sem sensor biométrico; defina um PIN</string>
+    <string name="biometric_status_hw_unavailable">Sensor temporariamente indisponível</string>
+    <string name="biometric_status_update_req">Atualização de segurança necessária</string>
+    <string name="biometric_status_unavailable">Biometria indisponível</string>
 
-    <!-- Shake Sensitivity Controller -->
-    <string name="shake_gesture_title">Gesto de agitação</string>
-    <string name="shake_gesture_subtitle">Agite o dispositivo para inverter as moedas</string>
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Agitar para inverter</string>
+    <string name="shake_gesture_subtitle">Agite o aparelho para inverter moedas</string>
     <string name="shake_sensitivity_label">Sensibilidade: %1$s</string>
     <string name="shake_tier_high">Alta</string>
-    <string name="shake_tier_high_desc">Aciona com leve movimento do pulso</string>
+    <string name="shake_tier_high_desc">Giro leve de pulso</string>
     <string name="shake_tier_standard">Padrão</string>
-    <string name="shake_tier_standard_desc">Agitação intencional da mão</string>
+    <string name="shake_tier_standard_desc">Agito normal</string>
     <string name="shake_tier_low">Baixa</string>
-    <string name="shake_tier_low_desc">Agitação vigorosa (evita disparos no bolso)</string>
-    <string name="shake_preset_gentle">Suave (1.8g)</string>
-    <string name="shake_preset_normal">Normal (2.5g)</string>
-    <string name="shake_preset_firm">Firme (3.5g)</string>
+    <string name="shake_tier_low_desc">Agito firme (menos acionamentos)</string>
+    <string name="shake_preset_gentle">Suave</string>
+    <string name="shake_preset_normal">Normal</string>
+    <string name="shake_preset_firm">Firme</string>
 
-    <!-- Support Development & In-App Purchases -->
-    <string name="support_development_title">Apoiar o desenvolvimento</string>
-    <string name="support_coinbridge_header">Apoiar o CoinBridge</string>
-    <string name="support_development_desc">100% livre de anúncios, privado e offline. O desenvolvimento independente é viabilizado por usuários como você.</string>
-    <string name="active_supporter_badge">Apoiador ativo (%1$s)</string>
-    <string name="supporter_thank_you">Muito obrigado! Todos os avisos de doação foram desativados.</string>
-    <string name="google_play_purchase_title">Compra no Google Play</string>
-    <string name="native_play_billing">Faturamento seguro do Google Play</string>
-    <string name="paypal_support_title">PayPal e QR Code ao vivo</string>
-    <string name="scan_with_camera">Escanear com a câmera ou app PayPal</string>
-    <string name="open_paypal">Abrir PayPal</string>
-    <string name="kofi_support_title">Pagar um café no Ko-fi</string>
-    <string name="kofi_support_desc">Gorjetas diretas para desenvolvedores independentes.</string>
-    <string name="open_kofi">Abrir página do Ko-fi</string>
-    <string name="copy_kofi_link">Copiar link do Ko-fi</string>
-    <string name="tier_coffee">Nível Café ($1.99)</string>
-    <string name="tier_supporter">Nível Apoiador ($4.99)</string>
-    <string name="tier_pro">Patrocinador Pro ($9.99)</string>
-    <string name="tier_champion">Patrocinador Campeão ($19.99)</string>
+    <!-- Support & Billing -->
+    <string name="support_development_title">Apoiar</string>
+    <string name="support_coinbridge_header">Apoie o CoinBridge</string>
+    <string name="support_development_desc">Sem anúncios, privado e offline. Mantido por gorjetas voluntárias.</string>
+    <string name="support_card_supporter_desc">Obrigado! Seu apoio mantém o CoinBridge privado e sem anúncios.</string>
+    <string name="support_card_prompt_desc">Sem anúncios nem rastreio. Gorjetas mantêm taxas e recursos atualizados.</string>
+    <string name="support_card_cta_supporter">Opções de apoiador</string>
+    <string name="support_card_cta_tip">Apoiar / Gorjeta</string>
+    <string name="supporter_badge_short">APOIADOR</string>
+    <string name="active_supporter_badge">Apoiador (%1$s)</string>
+    <string name="supporter_thank_you">Obrigado! Avisos de apoio desativados.</string>
+    <string name="support_hero_supporter_title">Muito obrigado!</string>
+    <string name="support_hero_supporter_sub">Nível: %1$s</string>
+    <string name="support_hero_sub">Mantenha o CoinBridge rápido e sem anúncios</string>
+    <string name="support_hero_body">Conversor offline independente sem anúncios e sem coleta de dados.</string>
+    <string name="badge_ad_free">Sem anúncios</string>
+    <string name="badge_zero_trackers">Sem rastreio</string>
+    <string name="badge_offline_first">Offline</string>
+    <string name="google_play_purchase_title">Níveis Google Play</string>
+    <string name="native_play_billing">Cobrança Google Play</string>
+    <string name="billing_unavailable_toast">Cobrança do Google Play indisponível.</string>
+    <string name="tip_via_play_btn">Apoiar %1$s</string>
+    <string name="tier_1_title">Expresso</string>
+    <string name="tier_1_desc">Força rápida ao dev indie.</string>
+    <string name="tier_2_title">Café e Donut</string>
+    <string name="tier_2_desc">Mantém atualizações e correções.</string>
+    <string name="tier_3_title">Combustível Dev</string>
+    <string name="tier_3_desc">Apoia APIs e novos recursos.</string>
+    <string name="tier_4_title">Platina</string>
+    <string name="tier_4_desc">Patrocina software sem anúncios.</string>
+    <string name="tier_supporter_fallback">Apoiador</string>
+    <string name="faq_header">Perguntas frequentes</string>
+    <string name="faq_q1">Algum recurso é pago?</string>
+    <string name="faq_a1">Não. Todos os recursos são gratuitos para todos.</string>
+    <string name="faq_q2">O que uma gorjeta oferece?</string>
+    <string name="faq_a2">Desbloqueia o selo Apoiador e oculta avisos de apoio.</string>
 
-    <!-- Engagement Dialogs: Rating & Sharing -->
-    <string name="rating_dialog_title">Está gostando do %1$s?</string>
-    <string name="rating_dialog_question">O aplicativo tem ajudado nas suas conversões e contas?</string>
-    <string name="rating_dialog_positive">Sim, adorei! 👍</string>
-    <string name="rating_dialog_feedback">Pode melhorar 💬</string>
-    <string name="share_dialog_title">Compartilhar o %1$s com amigos?</string>
-    <string name="share_dialog_msg">O %1$s não tem anúncios, funciona offline e respeita sua privacidade. Se for útil para você, compartilhe com familiares ou amigos de viagem!</string>
-    <string name="share_dialog_confirm">Compartilhar agora 🚀</string>
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 conversões!</string>
+    <string name="milestone_10_desc">10 conversões feitas. Gorjetas mantêm o CoinBridge sem anúncios.</string>
+    <string name="milestone_25_title">25 conversões!</string>
+    <string name="milestone_25_desc">25 conversões feitas. Ajude a manter o CoinBridge rápido e privado.</string>
+    <string name="milestone_50_title">50 conversões!</string>
+    <string name="milestone_50_desc">50 conversões feitas! Deixe uma gorjeta para apoiar futuras atualizações.</string>
 
-    <!-- Quick Glance Widget Preview -->
-    <string name="glance_widget_preview">Widget rápido Android 12+</string>
-    <string name="glance_widget_sync">Sincronizar Widget</string>
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">Curtindo o %1$s?</string>
+    <string name="rating_dialog_question">O app ajuda nas suas conversões?</string>
+    <string name="rating_dialog_positive">Adorei!</string>
+    <string name="rating_dialog_feedback">Pode melhorar</string>
+    <string name="rating_thanks_toast">Obrigado por avaliar o %1$s!</string>
+    <string name="rating_feedback_toast">Obrigado! Vamos continuar melhorando.</string>
+    <string name="share_dialog_title">Compartilhar %1$s?</string>
+    <string name="share_dialog_msg">Sem anúncios, offline e privado. Compartilhe o %1$s com amigos!</string>
+    <string name="share_dialog_confirm">Compartilhar</string>
+    <string name="share_intent_subject">Conversor CoinBridge</string>
+    <string name="share_intent_text">Experimente o CoinBridge: conversor de moedas e unidades offline e sem anúncios para Android!</string>
+    <string name="share_chooser_title">Compartilhar CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Widget rápido</string>
+    <string name="glance_widget_offline">OFFLINE</string>
+    <string name="glance_widget_live">AO VIVO</string>
+    <string name="glance_widget_sync">Atualizar widget</string>
 </resources>

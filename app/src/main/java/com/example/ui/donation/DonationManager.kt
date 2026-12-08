@@ -18,6 +18,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.example.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -181,18 +182,18 @@ object DonationManager {
             }
         } else {
             Log.w(TAG, "Billing not available for $productId")
-            Toast.makeText(context, "Google Play Store billing is currently connecting or unavailable.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.billing_unavailable_toast), Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun handlePurchase(context: Context, purchase: Purchase) {
         if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
             val tierName = when (purchase.products.firstOrNull()) {
-                PRODUCT_TIER_199 -> "Tier 1 ($1.99)"
-                PRODUCT_TIER_499 -> "Tier 2 ($4.99)"
-                PRODUCT_TIER_999 -> "Tier 3 ($9.99)"
-                PRODUCT_TIER_1999 -> "Tier 4 ($19.99)"
-                else -> "Supporter Tier"
+                PRODUCT_TIER_199 -> "${context.getString(R.string.tier_1_title)} ($1.99)"
+                PRODUCT_TIER_499 -> "${context.getString(R.string.tier_2_title)} ($4.99)"
+                PRODUCT_TIER_999 -> "${context.getString(R.string.tier_3_title)} ($9.99)"
+                PRODUCT_TIER_1999 -> "${context.getString(R.string.tier_4_title)} ($19.99)"
+                else -> context.getString(R.string.tier_supporter_fallback)
             }
             completeDonation(context, tierName)
 

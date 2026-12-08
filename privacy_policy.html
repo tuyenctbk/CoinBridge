@@ -95,61 +95,71 @@
         a:hover {
             text-decoration: underline;
         }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92em;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <span class="badge">Privacy-First Architecture</span>
         <h1>Privacy Policy for CoinBridge</h1>
-        <div class="effective-date">Last Updated &amp; Effective Date: November 9, 2026</div>
+        <div class="effective-date">Last Updated &amp; Effective Date: December 7, 2026</div>
 
-        <p>Welcome to <strong>CoinBridge</strong>. Your privacy is paramount to us. This Privacy Policy explains our practices regarding data collection, usage, and protection when you use the CoinBridge mobile application.</p>
+        <p>Welcome to <strong>CoinBridge</strong>. Your privacy is fundamental to our design. This Privacy Policy explains how the CoinBridge Android application (<code>com.soloprono.coinbridge</code>) handles device storage, hardware sensors, biometric authentication, and public exchange rate requests.</p>
 
-        <h2>1. Zero Personal Data Collection (100% Ad-Free &amp; Tracker-Free)</h2>
-        <p>CoinBridge does <strong>NOT</strong> collect, harvest, store, or transmit any personally identifiable information (PII). We do not require account creation, registration, email sign-ins, phone numbers, or social media logins to use the application.</p>
+        <h2>1. Zero Personal Data Collection (Ad-Free &amp; Tracker-Free)</h2>
+        <p>CoinBridge does <strong>NOT</strong> collect, sell, rent, or transmit any personally identifiable information (PII). No account creation, email address, phone number, or social login is required to use any feature.</p>
         <ul>
-            <li>No user profiling or cross-site tracking.</li>
-            <li>No third-party advertising SDKs or programmatic ad networks.</li>
-            <li>No analytics trackers that log personal device identifiers (such as IMEI or Android Advertising ID).</li>
+            <li>No third-party advertising SDKs or ad networks.</li>
+            <li>No behavioral analytics, telemetry, or cross-app tracking.</li>
+            <li>No collection of hardware or advertising identifiers (such as IMEI, MAC address, or Android Advertising ID).</li>
         </ul>
 
-        <h2>2. Local On-Device Data Storage (Room Database &amp; SharedPreferences)</h2>
-        <p>All data generated through your use of CoinBridge is stored <strong>strictly on your local device</strong> using secure Android Room SQLite storage and SharedPreferences:</p>
+        <h2>2. Local On-Device Storage (Room Database &amp; SharedPreferences)</h2>
+        <p>All app state and calculation records are stored <strong>strictly on your device</strong> within Android's private app sandbox using Room SQLite and SharedPreferences:</p>
         <ul>
-            <li><strong>Favorites &amp; History:</strong> Custom currency pairs, unit conversions, and calculation logs remain stored solely in local app sandbox storage.</li>
-            <li><strong>Preferences:</strong> User preferences (e.g., base currency, target currencies, shake gesture sensitivity) are stored locally in private SharedPreferences.</li>
-            <li><strong>Data Deletion:</strong> You can clear your entire history and stored preferences at any time directly from the app's "Saved &amp; Security" tab or by clearing app storage in Android System Settings.</li>
+            <li><strong>Favorites &amp; Conversion History:</strong> Saved currency pairs, unit pairs (weight &amp; length), and conversion logs remain exclusively on your device.</li>
+            <li><strong>Cached Exchange Rates:</strong> Latest fiat, crypto, and trend snapshots are cached locally so the converter, calculator, and bill splitter work fully offline.</li>
+            <li><strong>App Preferences:</strong> Selected currencies, light/dark theme preference, onboarding completion status, shake sensitivity, biometric protection toggles, and local milestone/engagement counters (used solely for respectful on-device cooldowns) are stored locally in SharedPreferences and are never transmitted to any server.</li>
+            <li><strong>Full User Control &amp; Deletion:</strong> You can delete all conversion logs at any time from the <em>Saved</em> tab, or remove all local data by clearing app storage or uninstalling CoinBridge in Android Settings.</li>
         </ul>
 
-        <h2>3. Sensor &amp; Hardware Usage (Shake Gesture)</h2>
-        <p>CoinBridge utilizes your device's built-in <strong>accelerometer sensor</strong> to offer an optional "Shake to Swap" feature, allowing you to quickly invert currency or unit pairs. Sensor readings are processed exclusively in real-time on your device's local memory to detect acceleration thresholds and are never logged, stored, or transmitted over any network.</p>
+        <h2>3. Device Sensors (Shake to Swap)</h2>
+        <p>CoinBridge optionally reads your device's built-in <strong>accelerometer sensor</strong> to power the "Shake to Swap" gesture for quickly inverting currencies. Motion readings are evaluated solely in real time in temporary device memory and are never saved or sent over any network. You may disable this feature at any time in the <em>Saved</em> tab.</p>
 
         <h2>4. Biometric Security (Android BiometricPrompt)</h2>
-        <p>CoinBridge includes an optional biometric app lock to secure your financial calculation logs. When enabled, authentication is handled directly by the secure Android OS subsystem (via <code>androidx.biometric.BiometricPrompt</code>). CoinBridge <strong>never</strong> accesses, reads, or stores your fingerprint, facial recognition, or PIN/passcode data.</p>
-
-        <h2>5. Network Communications &amp; Public Rate Feeds</h2>
-        <p>To provide accurate conversion rates, CoinBridge connects to public, reputable exchange rate APIs (such as the open Frankfurter API and Coinbase API). These network requests:</p>
+        <p>CoinBridge offers optional fingerprint, face unlock, and device PIN/passcode protection via the official Android OS subsystem (<code>androidx.biometric.BiometricPrompt</code>) for:</p>
         <ul>
-            <li>Transmit only standard HTTP GET queries specifying standard currency codes (e.g., USD, EUR, BTC).</li>
-            <li>Do not transmit personal identity tokens or user data.</li>
-            <li>Cache rates locally so that full functionality remains available even when your device is completely offline or in airplane mode.</li>
+            <li>Locking access to the application.</li>
+            <li>Protecting personal currency and unit conversion history logs and deletion actions.</li>
+            <li>Verifying sensitive conversions (such as high-value amounts or cryptocurrency conversions) when Sensitive Guard is enabled.</li>
+        </ul>
+        <p>Authentication is processed entirely inside Android's hardware-backed security layer. CoinBridge <strong>never</strong> accesses, reads, or stores your biometric templates, fingerprints, facial data, or device passcode.</p>
+
+        <h2>5. Public Market &amp; Exchange Rate Feeds</h2>
+        <p>When online, CoinBridge fetches live fiat exchange rates, historical rate trends, cryptocurrency prices, and 24-hour crypto market charts from public rate providers (the Frankfurter API and Coinbase public market API). These requests:</p>
+        <ul>
+            <li>Use standard anonymous HTTPS GET requests containing only public currency pair symbols (for example, <code>USD</code>, <code>EUR</code>, <code>BTC</code>) and date ranges.</li>
+            <li>Never include user identifiers, device IDs, or personal conversion history.</li>
         </ul>
 
-        <h2>6. Voluntary Support &amp; Donations (Google Play Billing)</h2>
-        <p>CoinBridge offers voluntary in-app supporter tiers. Transactions are processed securely through the official <strong>Google Play In-App Billing</strong> system. We do not process, receive, or store your credit card, debit card, or payment credentials.</p>
+        <h2>6. Voluntary Support &amp; In-App Purchases (Google Play Billing)</h2>
+        <p>Every feature of CoinBridge is accessible without paywalls. Optional voluntary supporter tiers are processed exclusively through <strong>Google Play In-App Billing</strong>. CoinBridge does not collect, process, or store your payment card or billing credentials.</p>
 
         <h2>7. Children's Privacy</h2>
-        <p>CoinBridge does not knowingly collect or solicit personal information from children under the age of 13. Because our app does not collect personal information from any user, it is compliant with the Children's Online Privacy Protection Act (COPPA) and international child privacy standards.</p>
+        <p>Because CoinBridge does not collect personal information from any user of any age, it complies with the Children's Online Privacy Protection Act (COPPA) and global child data protection regulations.</p>
 
         <h2>8. Changes to This Privacy Policy</h2>
-        <p>We may periodically update this Privacy Policy to reflect app updates or regulatory obligations. Any revisions will be reflected with an updated "Last Updated" date at the top of this document.</p>
+        <p>We may update this Privacy Policy as new features are introduced or legal requirements evolve. Updates will be reflected by the "Last Updated" date at the top of this page.</p>
 
         <h2>9. Developer Contact</h2>
-        <p>If you have any questions or feedback regarding this Privacy Policy or the security of CoinBridge, please contact us directly:</p>
+        <p>If you have any questions about this Privacy Policy or how CoinBridge protects your privacy, please contact us:</p>
         <div class="contact-box">
             <strong>Developer:</strong> CoinBridge Indie Development<br>
             <strong>Support Email:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a><br>
-            <strong>Application:</strong> CoinBridge (Android)
+            <strong>Application:</strong> CoinBridge (Android — <code>com.soloprono.coinbridge</code>)
         </div>
     </div>
 </body>

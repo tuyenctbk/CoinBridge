@@ -1,52 +1,98 @@
 <resources>
-    <!-- App Platform & Identity -->
+    <!-- App Identity & Splash -->
     <string name="app_name">CoinBridge</string>
-    <string name="splash_tagline">Fast, Offline &amp; Private Currency Exchange</string>
-    <string name="splash_loading">Loading latest exchange rates…</string>
+    <string name="splash_tagline">Offline &amp; Private Currency Exchange</string>
+    <string name="splash_loading">Loading rates…</string>
 
-    <!-- Navigation Tabs -->
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_badge_1">Fiat &amp; Crypto</string>
+    <string name="onboarding_title_1">Live Rates &amp; 24h Crypto</string>
+    <string name="onboarding_desc_1">Convert global currencies and crypto with 24h charts and instant search.</string>
+    <string name="onboarding_badge_2">Offline Ready</string>
+    <string name="onboarding_title_2">Calculator, Bills &amp; Units</string>
+    <string name="onboarding_desc_2">Split bills with tip, convert units, and calculate anywhere offline.</string>
+    <string name="onboarding_badge_3">Biometric Privacy</string>
+    <string name="onboarding_title_3">Fingerprint &amp; Face Lock</string>
+    <string name="onboarding_desc_3">Protect sensitive conversions and history with biometrics and light/dark themes.</string>
+    <string name="replay_onboarding_btn">Welcome Guide</string>
+
+    <!-- Navigation -->
     <string name="tab_currency">Currency</string>
-    <string name="tab_unit">Unit</string>
-    <string name="tab_bill_splitter">Bill Splitter</string>
-    <string name="tab_rate_trends">Rate Trends</string>
-    <string name="tab_saved">Saved &amp; Security</string>
+    <string name="tab_unit">Units</string>
+    <string name="tab_bill_splitter">Bills</string>
+    <string name="tab_rate_trends">Trends</string>
+    <string name="tab_saved">Saved</string>
 
-    <!-- General Actions & Labels -->
+    <!-- Common Actions & Status -->
     <string name="action_back">Back</string>
     <string name="action_close">Close</string>
     <string name="action_cancel">Cancel</string>
-    <string name="action_save">Save</string>
     <string name="action_clear">Clear</string>
     <string name="action_clear_all">Clear All</string>
     <string name="action_copy">Copy</string>
-    <string name="action_copied">Copied to clipboard</string>
+    <string name="action_copied_value">Copied %1$s</string>
     <string name="action_search">Search</string>
     <string name="action_sync">Sync</string>
-    <string name="action_settings">Settings</string>
-    <string name="action_maybe_later">Maybe Later</string>
-    <string name="action_say_thanks">Say Thanks</string>
+    <string name="action_swap">Swap</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="action_keypad">Keypad</string>
+    <string name="action_decrease">Decrease</string>
+    <string name="action_increase">Increase</string>
+    <string name="action_unstar">Unstar</string>
+    <string name="action_maybe_later">Later</string>
+    <string name="action_say_thanks">Tip</string>
     <string name="status_offline">Offline</string>
     <string name="status_online">Online</string>
+    <string name="status_offline_cached">Offline Cache</string>
+    <string name="status_live_rates">Live Rates</string>
+    <string name="toggle_dark_mode">Dark Mode</string>
+    <string name="toggle_light_mode">Light Mode</string>
 
-    <!-- Currency Converter Screen -->
-    <string name="select_base_currency">Select Base Currency</string>
-    <string name="add_target_currency">Add Target Currency</string>
-    <string name="search_currency_placeholder">Search currency (e.g. EUR, BTC, Yen)</string>
-    <string name="base_currency_label">Base Currency</string>
-    <string name="target_conversions_header">Target Conversions</string>
-    <string name="add_target_button">Add Target</string>
-    <string name="instant_conversion">Instant Conversion</string>
-    <string name="last_synced">Last synced: %1$s</string>
-    <string name="calculations_completed">%1$d Calculations Completed!</string>
-    <string name="milestone_satisfaction_msg">CoinBridge is 100% ad-free &amp; offline-first. If it\'s helping you with your travels or trades, voluntary support keeps development independent!</string>
-    <string name="shake_detected_toast">Shake detected: Swapped currencies!</string>
-    <string name="live_rate_trends_card">Live Rate Trends</string>
+    <!-- Converter -->
+    <string name="select_currency_title">Select Currency</string>
+    <string name="select_base_currency">Base Currency</string>
+    <string name="add_target_currency">Add Target</string>
+    <string name="search_currency_placeholder">Search name, code, or symbol</string>
+    <string name="currency_search_results_count">%1$d found</string>
+    <string name="currency_search_empty">No match for \"%1$s\"</string>
+    <string name="currency_search_reset">Clear Search</string>
+    <string name="filter_all">All</string>
+    <string name="filter_popular">Popular</string>
+    <string name="filter_fiat">Fiat</string>
+    <string name="filter_crypto">Crypto</string>
+    <string name="base_currency_label">Base</string>
+    <string name="target_conversions_header">Targets</string>
+    <string name="add_target_button">Add</string>
+    <string name="instant_conversion">Instant Rate</string>
+    <string name="last_synced">Synced: %1$s</string>
+    <string name="calculations_completed">%1$d Calculations!</string>
+    <string name="milestone_satisfaction_msg">Ad-free &amp; offline-first. Voluntary tips support independent development.</string>
+    <string name="shake_detected_toast">Shake: Currencies swapped</string>
+    <string name="live_rate_trends_card">Live Trends</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">24h crypto trend</string>
+    <string name="crypto_24h_at_time">24h • %1$s</string>
+    <string name="crypto_24h_low">L: %1$s</string>
+    <string name="crypto_24h_high">H: %1$s</string>
+    <string name="favorite_saved_toast">Saved %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Removed %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Verified • Saved</string>
+    <string name="clip_label_currency">Currency Value</string>
+    <string name="clip_label_unit">Unit Value</string>
 
-    <!-- Rate Trends Screen -->
-    <string name="rate_trends_title">Historical Rate Trends</string>
-    <string name="historical_rate_label">%1$s ➔ %2$s Historical Rate</string>
-    <string name="fetching_rate_trends">Fetching exchange rate trends…</string>
-    <string name="no_historical_data">No historical data available</string>
+    <!-- Trends -->
+    <string name="select_from_currency">From Currency</string>
+    <string name="select_target_currency">Target Currency</string>
+    <string name="time_horizon_label">Time Range</string>
+    <string name="historical_rate_label">%1$s ➔ %2$s Rate</string>
+    <string name="fetching_rate_trends">Loading trends…</string>
+    <string name="no_historical_data">No data available</string>
+    <string name="chart_date_inspect">Date: %1$s</string>
+    <string name="chart_latest_date">Latest: %1$s</string>
     <string name="range_7d">7D</string>
     <string name="range_30d">30D</string>
     <string name="range_90d">90D</string>
@@ -54,104 +100,172 @@
     <string name="stat_low">Low: %1$s</string>
     <string name="stat_avg">Avg: %1$s</string>
     <string name="stat_high">High: %1$s</string>
-    <string name="stat_change">Change</string>
 
-    <!-- Smart Bill Splitter Screen -->
-    <string name="bill_splitter_title">Smart Bill Splitter</string>
-    <string name="original_bill_amount">Original Bill Amount</string>
-    <string name="tip_percentage">Tip Percentage</string>
-    <string name="split_count">Split Between</string>
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Bill Splitter</string>
+    <string name="bill_splitter_subtitle">Split bills, add tips, and convert to home currency.</string>
+    <string name="bill_details_header">Bill Details</string>
+    <string name="select_foreign_currency">Bill Currency</string>
+    <string name="select_home_currency">Home Currency</string>
+    <string name="original_bill_amount">Bill Amount</string>
+    <string name="convert_to_home_label">Home Currency:</string>
+    <string name="tip_percentage">Tip</string>
+    <string name="split_count">Split</string>
     <string name="people_count">%1$d people</string>
     <string name="person_single">1 person</string>
-    <string name="per_person_label">Per Person</string>
-    <string name="total_bill_incl_tip">Total Bill (incl. tip):</string>
-    <string name="tip_amount_label">Tip Amount (%1$d%%):</string>
-    <string name="conversion_rate_label">Conversion Rate:</string>
-    <string name="home_currency_label">Home Currency</string>
-    <string name="foreign_currency_label">Foreign Currency</string>
+    <string name="split_summary_header">Summary</string>
+    <string name="each_person_pays">PER PERSON</string>
+    <string name="total_bill_incl_tip">Total (incl. tip):</string>
+    <string name="tip_amount_label">Tip (%1$d%%):</string>
+    <string name="conversion_rate_label">Rate:</string>
 
-    <!-- Unit Converter Screen -->
-    <string name="unit_converter_title">Unit Converter</string>
-    <string name="category_weight">Weight &amp; Mass</string>
-    <string name="category_length">Length &amp; Distance</string>
-    <string name="category_volume">Volume &amp; Capacity</string>
-    <string name="category_temperature">Temperature</string>
-    <string name="category_speed">Speed</string>
-    <string name="search_unit_placeholder">Search unit by name or symbol…</string>
-    <string name="all_category_equivalents">All %1$s Equivalents</string>
-    <string name="tap_to_target_unit">Tap to target</string>
-    <string name="recent_unit_conversions">Recent Unit Conversions</string>
-    <string name="no_recent_unit_conversions">No recent unit conversions logged yet.</string>
-    <string name="log_unit_conversion">Save to History</string>
+    <!-- Unit Converter -->
+    <string name="category_weight">Weight</string>
+    <string name="category_length">Length</string>
+    <string name="select_source_unit">Source (%1$s)</string>
+    <string name="select_target_unit">Target (%1$s)</string>
+    <string name="search_unit_placeholder">Search unit or symbol</string>
+    <string name="no_matching_units">No matching units</string>
+    <string name="all_category_equivalents">All %1$s</string>
+    <string name="tap_to_target_unit">Tap to select</string>
+    <string name="recent_unit_conversions">Recent Units</string>
+    <string name="no_recent_unit_conversions">No unit history yet.</string>
 
-    <!-- Favorites, History & Security Screen -->
-    <string name="saved_security_title">Saved &amp; Security</string>
+    <!-- Saved, History & Security -->
     <string name="tab_favorites">Favorites</string>
-    <string name="tab_history">History</string>
-    <string name="tab_settings">Settings</string>
-    <string name="clear_history_dialog_title">Clear All Conversion History?</string>
-    <string name="clear_history_dialog_msg">This will permanently remove all currency and unit conversion log records from your device.</string>
-    <string name="no_favorite_currencies">No saved favorite currency pairs yet. Tap the star icon on any pair to save.</string>
-    <string name="no_favorite_units">No saved unit pairs yet. Tap the star icon on any unit conversion to save.</string>
-    <string name="no_currency_history">No currency conversions logged yet.</string>
-    <string name="no_unit_history">No unit conversions logged yet.</string>
-    <string name="privacy_tagline">100% Ad-Free • Zero Trackers • Offline-First</string>
-    <string name="rate_app_btn">Rate App</string>
+    <string name="saved_currency_pairs">Saved Currencies</string>
+    <string name="saved_unit_pairs">Saved Units</string>
+    <string name="currency_history_logs">Currency History</string>
+    <string name="unit_history_logs">Unit History</string>
+    <string name="clear_history_dialog_title">Clear History?</string>
+    <string name="clear_history_dialog_msg">Permanently delete all saved currency and unit logs?</string>
+    <string name="history_cleared_toast">History cleared</string>
+    <string name="no_favorite_currencies">No favorite pairs yet.</string>
+    <string name="no_favorite_units">No favorite units yet.</string>
+    <string name="no_currency_history">No currency history yet.</string>
+    <string name="no_unit_history">No unit history yet.</string>
+    <string name="privacy_tagline">Ad-Free • Zero Trackers • Offline</string>
+    <string name="rate_app_btn">Rate</string>
     <string name="share_app_btn">Share</string>
-    <string name="privacy_biometric_lock">Privacy &amp; Biometric Lock</string>
-    <string name="secure_financial_logs">Secure financial logs &amp; settings</string>
-    <string name="lock_app_now">Lock App Now</string>
+    <string name="privacy_biometric_lock">Biometric Lock</string>
+    <string name="secure_financial_logs">Lock app &amp; logs</string>
+    <string name="lock_app_now">Lock Now</string>
 
-    <!-- Biometric Lock Screen -->
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Enable Lock</string>
+    <string name="biometric_enable_subtitle">Verify biometrics to enable app lock</string>
+    <string name="biometric_enabled_toast">Biometric lock enabled</string>
+    <string name="biometric_configure_toast">Set up biometrics in Saved</string>
+    <string name="biometric_open_settings_toast">Open Security settings to enroll</string>
+    <string name="biometric_not_enrolled_session_toast">No biometrics enrolled — unlocked</string>
+    <string name="biometric_confirm_delete_title">Confirm Deletion</string>
+    <string name="biometric_confirm_delete_subtitle">Authenticate to clear history</string>
+    <string name="biometric_confirm_delete_desc">Protects your financial logs</string>
+    <string name="biometric_auth_error_toast">Auth error: %1$s</string>
+    <string name="biometric_verify_error_toast">Verify failed: %1$s</string>
     <string name="app_locked_title">CoinBridge Locked</string>
-    <string name="app_locked_subtitle">Unlock CoinBridge to access currency rates and financial logs</string>
-    <string name="unlock_biometrics_btn">Unlock with Biometrics</string>
-    <string name="use_passcode_btn">Use Passcode / PIN</string>
+    <string name="app_locked_subtitle">Use fingerprint or face unlock</string>
+    <string name="biometric_prompt_default_title">Unlock CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Authenticate to continue</string>
+    <string name="unlock_biometrics_btn">Unlock</string>
+    <string name="use_passcode_btn">Use PIN / Passcode</string>
+    <string name="biometric_enroll_settings_btn">Set Up Biometrics</string>
+    <string name="biometric_history_locked_title">History Protected</string>
+    <string name="biometric_history_locked_desc">Unlock to view %1$d records.</string>
+    <string name="biometric_unlock_history_btn">Unlock History</string>
+    <string name="biometric_lock_history_btn">Lock History</string>
+    <string name="biometric_sensitive_title">Verify Conversion</string>
+    <string name="biometric_sensitive_subtitle">Confirm %1$s %2$s with biometrics</string>
+    <string name="biometric_sensitive_badge">Protected</string>
+    <string name="biometric_verified_badge">Verified</string>
+    <string name="biometric_protect_history_label">Protect History</string>
+    <string name="biometric_protect_history_desc">Require biometrics for logs</string>
+    <string name="biometric_protect_sensitive_label">Sensitive Guard</string>
+    <string name="biometric_protect_sensitive_desc">Verify ≥1,000 or crypto</string>
+    <string name="biometric_status_ready">Fingerprint / Face &amp; PIN Ready</string>
+    <string name="biometric_status_pin_only">PIN Ready (Enroll biometrics in Settings)</string>
+    <string name="biometric_status_none">No lock enrolled on device</string>
+    <string name="biometric_status_no_hw">No biometric sensor; set a PIN</string>
+    <string name="biometric_status_hw_unavailable">Sensor temporarily unavailable</string>
+    <string name="biometric_status_update_req">Security update required</string>
+    <string name="biometric_status_unavailable">Biometrics unavailable</string>
 
-    <!-- Shake Sensitivity Controller -->
-    <string name="shake_gesture_title">Shake Gesture</string>
-    <string name="shake_gesture_subtitle">Shake device to quick-swap currencies</string>
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Shake to Swap</string>
+    <string name="shake_gesture_subtitle">Shake device to swap currencies</string>
     <string name="shake_sensitivity_label">Sensitivity: %1$s</string>
     <string name="shake_tier_high">High</string>
-    <string name="shake_tier_high_desc">Triggers with light wrist flick</string>
+    <string name="shake_tier_high_desc">Light wrist flick</string>
     <string name="shake_tier_standard">Standard</string>
-    <string name="shake_tier_standard_desc">Deliberate hand shake</string>
+    <string name="shake_tier_standard_desc">Normal hand shake</string>
     <string name="shake_tier_low">Low</string>
-    <string name="shake_tier_low_desc">Vigorous shake (prevents false pocket triggers)</string>
-    <string name="shake_preset_gentle">Gentle (1.8g)</string>
-    <string name="shake_preset_normal">Normal (2.5g)</string>
-    <string name="shake_preset_firm">Firm (3.5g)</string>
+    <string name="shake_tier_low_desc">Firm shake (fewer false triggers)</string>
+    <string name="shake_preset_gentle">Gentle</string>
+    <string name="shake_preset_normal">Normal</string>
+    <string name="shake_preset_firm">Firm</string>
 
-    <!-- Support Development & In-App Purchases -->
-    <string name="support_development_title">Support Development</string>
+    <!-- Support & Billing -->
+    <string name="support_development_title">Support</string>
     <string name="support_coinbridge_header">Support CoinBridge</string>
-    <string name="support_development_desc">100% Ad-Free, Private &amp; Offline-First. Independent development made possible by users like you.</string>
-    <string name="active_supporter_badge">Active Supporter (%1$s)</string>
-    <string name="supporter_thank_you">Thank you! All donation prompts are permanently disabled.</string>
-    <string name="google_play_purchase_title">Google Play In-App Purchase</string>
-    <string name="native_play_billing">Native Android Play Store Billing</string>
-    <string name="paypal_support_title">PayPal &amp; Live QR Code</string>
-    <string name="scan_with_camera">Scan with Camera or PayPal App</string>
-    <string name="open_paypal">Open PayPal</string>
-    <string name="kofi_support_title">Buy Me a Coffee on Ko-fi</string>
-    <string name="kofi_support_desc">Direct tip jar for open-source &amp; indie application developers.</string>
-    <string name="open_kofi">Open Ko-fi Page</string>
-    <string name="copy_kofi_link">Copy Ko-fi Link</string>
-    <string name="tier_coffee">Coffee Tier ($1.99)</string>
-    <string name="tier_supporter">Supporter Tier ($4.99)</string>
-    <string name="tier_pro">Pro Sponsor ($9.99)</string>
-    <string name="tier_champion">Champion Sponsor ($19.99)</string>
+    <string name="support_development_desc">Ad-free, private &amp; offline-first. Powered by voluntary tips.</string>
+    <string name="support_card_supporter_desc">Thank you! Your support keeps CoinBridge ad-free and private.</string>
+    <string name="support_card_prompt_desc">No ads or tracking. Voluntary tips help keep rates &amp; features updated.</string>
+    <string name="support_card_cta_supporter">Supporter Options</string>
+    <string name="support_card_cta_tip">Support / Tip</string>
+    <string name="supporter_badge_short">SUPPORTER</string>
+    <string name="active_supporter_badge">Supporter (%1$s)</string>
+    <string name="supporter_thank_you">Thank you! Support prompts disabled.</string>
+    <string name="support_hero_supporter_title">Thank You!</string>
+    <string name="support_hero_supporter_sub">Tier: %1$s</string>
+    <string name="support_hero_sub">Keep CoinBridge fast &amp; ad-free</string>
+    <string name="support_hero_body">Independent offline converter with zero ads and zero data collection.</string>
+    <string name="badge_ad_free">Ad-Free</string>
+    <string name="badge_zero_trackers">No Trackers</string>
+    <string name="badge_offline_first">Offline</string>
+    <string name="google_play_purchase_title">Google Play Tiers</string>
+    <string name="native_play_billing">Google Play Billing</string>
+    <string name="billing_unavailable_toast">Google Play billing unavailable.</string>
+    <string name="tip_via_play_btn">Tip %1$s</string>
+    <string name="tier_1_title">Espresso</string>
+    <string name="tier_1_desc">Quick boost for indie dev.</string>
+    <string name="tier_2_title">Coffee &amp; Donut</string>
+    <string name="tier_2_desc">Fuels updates &amp; bug fixes.</string>
+    <string name="tier_3_title">Dev Fuel</string>
+    <string name="tier_3_desc">Supports APIs &amp; new features.</string>
+    <string name="tier_4_title">Platinum</string>
+    <string name="tier_4_desc">Sponsors ad-free software.</string>
+    <string name="tier_supporter_fallback">Supporter</string>
+    <string name="faq_header">FAQ</string>
+    <string name="faq_q1">Are features locked behind tips?</string>
+    <string name="faq_a1">No. Every feature is free for everyone.</string>
+    <string name="faq_q2">What does a tip do?</string>
+    <string name="faq_a2">Unlocks the Supporter badge and hides tip prompts.</string>
 
-    <!-- Engagement Dialogs: Rating & Sharing -->
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 Conversions!</string>
+    <string name="milestone_10_desc">10 conversions done. Voluntary tips help keep CoinBridge ad-free.</string>
+    <string name="milestone_25_title">25 Conversions!</string>
+    <string name="milestone_25_desc">25 conversions done. Help keep CoinBridge fast and private.</string>
+    <string name="milestone_50_title">50 Conversions!</string>
+    <string name="milestone_50_desc">50 conversions done! Leave a tip to support future updates.</string>
+
+    <!-- Engagement Dialogs -->
     <string name="rating_dialog_title">Enjoying %1$s?</string>
-    <string name="rating_dialog_question">Are you finding the app helpful for your conversions and calculations?</string>
-    <string name="rating_dialog_positive">Yes, loving it! 👍</string>
-    <string name="rating_dialog_feedback">Needs work 💬</string>
-    <string name="share_dialog_title">Share %1$s with Friends?</string>
-    <string name="share_dialog_msg">%1$s is 100%% ad-free, works completely offline, and respects privacy. If you find it helpful, share it with family, colleagues, or fellow travelers!</string>
-    <string name="share_dialog_confirm">Share Now 🚀</string>
+    <string name="rating_dialog_question">Is the app helpful for your conversions?</string>
+    <string name="rating_dialog_positive">Love it!</string>
+    <string name="rating_dialog_feedback">Needs work</string>
+    <string name="rating_thanks_toast">Thanks for rating %1$s!</string>
+    <string name="rating_feedback_toast">Thanks! We\'ll keep improving.</string>
+    <string name="share_dialog_title">Share %1$s?</string>
+    <string name="share_dialog_msg">Ad-free, offline, and private. Share %1$s with friends!</string>
+    <string name="share_dialog_confirm">Share</string>
+    <string name="share_intent_subject">CoinBridge Converter</string>
+    <string name="share_intent_text">Try CoinBridge: ad-free, offline currency &amp; unit converter for Android!</string>
+    <string name="share_chooser_title">Share CoinBridge</string>
 
-    <!-- Quick Glance Widget Preview -->
-    <string name="glance_widget_preview">Android 12+ Quick Glance Widget</string>
-    <string name="glance_widget_sync">Sync Glance Widget</string>
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Quick Glance Widget</string>
+    <string name="glance_widget_offline">OFFLINE</string>
+    <string name="glance_widget_live">LIVE</string>
+    <string name="glance_widget_sync">Sync Widget</string>
 </resources>

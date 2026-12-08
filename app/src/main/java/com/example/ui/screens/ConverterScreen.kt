@@ -32,8 +32,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.Keyboard
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -59,12 +61,17 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import androidx.fragment.app.FragmentActivity
+import com.example.R
 import com.example.data.model.Currency
 import com.example.ui.calculator.ExpressionEvaluator.toCleanString
 import com.example.ui.components.CalculatorKeypad
+import com.example.ui.components.Crypto24hMiniChart
 import com.example.ui.components.CurrencySelectionSheet
 import com.example.ui.components.RateTrendChart
 import com.example.ui.components.WidgetPreviewCard
+import com.example.ui.security.BiometricAuthManager
 import com.example.ui.theme.dpadFocusable
 import com.example.ui.donation.DonationManager
 import com.example.ui.viewmodel.CoinBridgeViewModel
@@ -82,6 +89,60 @@ fun ConverterScreen(
     val evaluatedAmount by viewModel.evaluatedAmount.collectAsState()
     val convertedValues by viewModel.convertedValues.collectAsState()
     val isOffline by viewModel.isOffline.collectAsState()
+    val crypto24hPair by viewModel.crypto24hPair.collectAsState()
+    val crypto24hPoints by viewModel.crypto24hPoints.collectAsState()
+    val crypto24hIsLoading by viewModel.crypto24hIsLoading.collectAsState()
+    val isSensitiveAuthEnabled by viewModel.isSensitiveConversionAuthEnabled.collectAsState()
+    val isSensitiveSessionVerified by viewModel.isSensitiveSessionVerified.collectAsState()
+    val biometricStatus by viewModel.biometricStatus.collectAsState()
+
+    val activity = context as? FragmentActivity
+    val isCurrentConversionSensitive = remember(evaluatedAmount, baseCurrency) {
+        BiometricAuthManager.isSensitiveConversion(evaluatedAmount, baseCurrency.isCrypto)
+    }
+
+    fun triggerSensitiveBiometricAuth(onVerified: () -> Unit) {
+        if (activity != null && biometricStatus.canAuthenticate) {
+            BiometricAuthManager.promptBiometric(
+                activity = activity,
+                title = context.getString(R.string.biometric_sensitive_title),
+                subtitle = context.getString(
+                    R.string.biometric_sensitive_subtitle,
+                    evaluatedAmount.toCleanString(),
+                    baseCurrency.code
+                ),
+                onSuccess = {
+                    viewModel.markSensitiveSessionVerified()
+                    onVerified()
+                },
+                onError = { err ->
+                    Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
+                }
+            )
+        } else {
+            onVerified()
+        }
+    }
+
+    fun handleKeypadClick(key: String) {
+        if (key == "=" && viewModel.requiresBiometricForCurrentConversion()) {
+            triggerSensitiveBiometricAuth {
+                viewModel.onKeyInput("=")
+                Toast.makeText(context, context.getString(R.string.identity_verified_toast), Toast.LENGTH_SHORT).show()
+            }
+        } else {
+            viewModel.onKeyInput(key)
+        }
+    }
+
+    val availableCryptosForMiniChart = remember(baseCurrency, targetCurrencies) {
+        if (baseCurrency.isCrypto) {
+            listOf(baseCurrency)
+        } else {
+            val fromTargets = targetCurrencies.filter { it.isCrypto }
+            if (fromTargets.isNotEmpty()) fromTargets else listOf(Currency.find("BTC"), Currency.find("ETH"))
+        }
+    }
 
     val showMilestoneBanner by DonationManager.showMilestoneBanner.collectAsState()
     val operationCount by DonationManager.operationCount.collectAsState()
@@ -103,7 +164,7 @@ fun ConverterScreen(
 
     if (showBaseSheet) {
         CurrencySelectionSheet(
-            title = "Select Base Currency",
+            title = stringResource(R.string.select_base_currency),
             onCurrencySelected = { viewModel.setBaseCurrency(it) },
             onDismiss = { showBaseSheet = false }
         )
@@ -111,7 +172,7 @@ fun ConverterScreen(
 
     if (showTargetSheet) {
         CurrencySelectionSheet(
-            title = "Add Target Currency",
+            title = stringResource(R.string.add_target_currency),
             onCurrencySelected = { viewModel.addTargetCurrency(it) },
             onDismiss = { showTargetSheet = false }
         )
@@ -159,8 +220,23 @@ fun ConverterScreen(
                                 baseCurrency = baseCurrency,
                                 expressionInput = expressionInput,
                                 evaluatedAmount = evaluatedAmount,
+                                showSensitiveGuardBadge = isSensitiveAuthEnabled && isCurrentConversionSensitive && biometricStatus.canAuthenticate,
+                                isSensitiveVerified = isSensitiveSessionVerified,
+                                onVerifySensitive = { triggerSensitiveBiometricAuth {} },
                                 onOpenSheet = { showBaseSheet = true },
                                 onToggleKeypad = { showKeypad = !showKeypad }
+                            )
+                        }
+
+                        item {
+                            Crypto24hMiniChart(
+                                cryptoCurrency = crypto24hPair.first,
+                                fiatCurrency = crypto24hPair.second,
+                                points = crypto24hPoints,
+                                isLoading = crypto24hIsLoading,
+                                availableCryptos = availableCryptosForMiniChart,
+                                onSelectCrypto = { viewModel.selectCryptoFor24hChart(it) },
+                                onRefresh = { viewModel.loadCrypto24hTrend() }
                             )
                         }
 
@@ -193,11 +269,11 @@ fun ConverterScreen(
                             item {
                                 Spacer(modifier = Modifier.height(4.dp))
                                 val firstTarget = targetCurrencies.firstOrNull() ?: Currency.ALL_CURRENCIES.first()
-                                val rate = convertedValues[firstTarget.code] ?: 1.0
+                                val unitRate = viewModel.getUnitRate(baseCurrency.code, firstTarget.code)
                                 WidgetPreviewCard(
                                     baseCurrency = baseCurrency,
                                     targetCurrency = firstTarget,
-                                    rate = if (evaluatedAmount > 0) rate / evaluatedAmount else rate,
+                                    rate = unitRate,
                                     isOffline = isOffline,
                                     onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
                                     onRefresh = { viewModel.refreshRates() }
@@ -216,11 +292,11 @@ fun ConverterScreen(
                 ) {
                     if (!isCompactHeight) {
                         val firstTarget = targetCurrencies.firstOrNull() ?: Currency.ALL_CURRENCIES.first()
-                        val rate = convertedValues[firstTarget.code] ?: 1.0
+                        val unitRate = viewModel.getUnitRate(baseCurrency.code, firstTarget.code)
                         WidgetPreviewCard(
                             baseCurrency = baseCurrency,
                             targetCurrency = firstTarget,
-                            rate = if (evaluatedAmount > 0) rate / evaluatedAmount else rate,
+                            rate = unitRate,
                             isOffline = isOffline,
                             onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
                             onRefresh = { viewModel.refreshRates() },
@@ -229,7 +305,7 @@ fun ConverterScreen(
                     }
 
                     CalculatorKeypad(
-                        onKeyClick = { viewModel.onKeyInput(it) },
+                        onKeyClick = { handleKeypadClick(it) },
                         isCompact = isCompactHeight,
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
@@ -264,8 +340,23 @@ fun ConverterScreen(
                             baseCurrency = baseCurrency,
                             expressionInput = expressionInput,
                             evaluatedAmount = evaluatedAmount,
+                            showSensitiveGuardBadge = isSensitiveAuthEnabled && isCurrentConversionSensitive && biometricStatus.canAuthenticate,
+                            isSensitiveVerified = isSensitiveSessionVerified,
+                            onVerifySensitive = { triggerSensitiveBiometricAuth {} },
                             onOpenSheet = { showBaseSheet = true },
                             onToggleKeypad = { showKeypad = !showKeypad }
+                        )
+                    }
+
+                    item {
+                        Crypto24hMiniChart(
+                            cryptoCurrency = crypto24hPair.first,
+                            fiatCurrency = crypto24hPair.second,
+                            points = crypto24hPoints,
+                            isLoading = crypto24hIsLoading,
+                            availableCryptos = availableCryptosForMiniChart,
+                            onSelectCrypto = { viewModel.selectCryptoFor24hChart(it) },
+                            onRefresh = { viewModel.loadCrypto24hTrend() }
                         )
                     }
 
@@ -296,11 +387,11 @@ fun ConverterScreen(
                     item {
                         Spacer(modifier = Modifier.height(4.dp))
                         val firstTarget = targetCurrencies.firstOrNull() ?: Currency.ALL_CURRENCIES.first()
-                        val rate = convertedValues[firstTarget.code] ?: 1.0
+                        val unitRate = viewModel.getUnitRate(baseCurrency.code, firstTarget.code)
                         WidgetPreviewCard(
                             baseCurrency = baseCurrency,
                             targetCurrency = firstTarget,
-                            rate = if (evaluatedAmount > 0) rate / evaluatedAmount else rate,
+                            rate = unitRate,
                             isOffline = isOffline,
                             onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
                             onRefresh = { viewModel.refreshRates() }
@@ -312,7 +403,7 @@ fun ConverterScreen(
 
                 AnimatedVisibility(visible = showKeypad) {
                     CalculatorKeypad(
-                        onKeyClick = { viewModel.onKeyInput(it) },
+                        onKeyClick = { handleKeypadClick(it) },
                         modifier = Modifier.padding(bottom = 8.dp)
                     )
                 }
@@ -333,8 +424,10 @@ private fun LiveTrendsSection(
     val trendTo by viewModel.trendToCurrency.collectAsState()
     val trendDaysRange by viewModel.trendDaysRange.collectAsState()
 
-    androidx.compose.runtime.LaunchedEffect(baseCurrency, primaryTarget) {
-        viewModel.setTrendPair(baseCurrency, primaryTarget)
+    androidx.compose.runtime.LaunchedEffect(baseCurrency.code, primaryTarget.code) {
+        if (trendFrom.code != baseCurrency.code || trendTo.code != primaryTarget.code) {
+            viewModel.setTrendPair(baseCurrency, primaryTarget)
+        }
     }
 
     Card(
@@ -361,7 +454,7 @@ private fun LiveTrendsSection(
                     Text("📈", fontSize = 20.sp)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Live Rate Trends",
+                        text = stringResource(R.string.live_rate_trends_card),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -372,7 +465,11 @@ private fun LiveTrendsSection(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    listOf(7 to "7D", 30 to "30D", 90 to "90D").forEach { (days, label) ->
+                    listOf(
+                        7 to R.string.range_7d,
+                        30 to R.string.range_30d,
+                        90 to R.string.range_90d
+                    ).forEach { (days, labelRes) ->
                         val isSelected = trendDaysRange == days
                         Surface(
                             modifier = Modifier
@@ -383,7 +480,7 @@ private fun LiveTrendsSection(
                             contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
                         ) {
                             Text(
-                                text = label,
+                                text = stringResource(labelRes),
                                 fontSize = 12.sp,
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -436,16 +533,16 @@ private fun MilestoneSatisfactionCard(
                     Text("🎉", fontSize = 20.sp)
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "$operationCount Calculations Completed!",
+                        text = stringResource(R.string.calculations_completed, operationCount),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }
-                IconButton(onClick = onDismiss, modifier = Modifier.size(24.dp)) {
+                IconButton(onClick = onDismiss) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Dismiss",
+                        contentDescription = stringResource(R.string.action_dismiss),
                         tint = MaterialTheme.colorScheme.onTertiaryContainer
                     )
                 }
@@ -454,7 +551,7 @@ private fun MilestoneSatisfactionCard(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "CoinBridge is 100% ad-free & offline-first. If it's helping you with your travels or trades, voluntary support keeps development independent!",
+                text = stringResource(R.string.milestone_satisfaction_msg),
                 fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.9f)
             )
@@ -467,7 +564,7 @@ private fun MilestoneSatisfactionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 TextButton(onClick = onDismiss) {
-                    Text("Maybe Later", fontSize = 12.sp, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                    Text(stringResource(R.string.action_maybe_later), fontSize = 12.sp, color = MaterialTheme.colorScheme.onTertiaryContainer)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
@@ -475,7 +572,7 @@ private fun MilestoneSatisfactionCard(
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onTertiaryContainer),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Text("Say Thanks ☕", color = MaterialTheme.colorScheme.tertiaryContainer, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text(stringResource(R.string.action_say_thanks), color = MaterialTheme.colorScheme.tertiaryContainer, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 }
             }
         }
@@ -492,7 +589,7 @@ private fun TargetHeaderRow(onAddTarget: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Target Conversions",
+            text = stringResource(R.string.target_conversions_header),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold
         )
@@ -503,9 +600,9 @@ private fun TargetHeaderRow(onAddTarget: () -> Unit) {
                 .testTag("add_target_btn")
                 .dpadFocusable(shape = RoundedCornerShape(24.dp))
         ) {
-            Icon(Icons.Default.Add, contentDescription = "Add Target")
+            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_target_currency))
             Spacer(modifier = Modifier.width(4.dp))
-            Text("Add Target")
+            Text(stringResource(R.string.add_target_button))
         }
     }
 }
@@ -515,6 +612,9 @@ private fun BaseCurrencyCard(
     baseCurrency: Currency,
     expressionInput: String,
     evaluatedAmount: Double,
+    showSensitiveGuardBadge: Boolean = false,
+    isSensitiveVerified: Boolean = false,
+    onVerifySensitive: () -> Unit = {},
     onOpenSheet: () -> Unit,
     onToggleKeypad: () -> Unit
 ) {
@@ -561,17 +661,51 @@ private fun BaseCurrencyCard(
                     }
                 }
 
-                IconButton(
-                    onClick = onToggleKeypad,
-                    modifier = Modifier
-                        .testTag("toggle_keypad")
-                        .dpadFocusable(shape = RoundedCornerShape(50))
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Keyboard,
-                        contentDescription = "Keypad",
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (showSensitiveGuardBadge) {
+                        Surface(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(enabled = !isSensitiveVerified) { onVerifySensitive() }
+                                .testTag("sensitive_biometric_badge"),
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = if (isSensitiveVerified) Icons.Default.VerifiedUser else Icons.Default.Fingerprint,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(15.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = stringResource(
+                                        if (isSensitiveVerified) R.string.biometric_verified_badge else R.string.biometric_sensitive_badge
+                                    ),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(6.dp))
+                    }
+
+                    IconButton(
+                        onClick = onToggleKeypad,
+                        modifier = Modifier
+                            .testTag("toggle_keypad")
+                            .dpadFocusable(shape = RoundedCornerShape(50))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Keyboard,
+                            contentDescription = stringResource(R.string.action_keypad),
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
                 }
             }
 
@@ -640,12 +774,15 @@ private fun TargetCurrencyCard(
                             fontWeight = FontWeight.Bold,
                             fontSize = 18.sp
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        IconButton(onClick = onSwap, modifier = Modifier.size(28.dp).testTag("swap_${targetCurrency.code}")) {
+                        IconButton(
+                            onClick = onSwap,
+                            modifier = Modifier.testTag("swap_${targetCurrency.code}")
+                        ) {
                             Icon(
                                 imageVector = Icons.Default.SwapVert,
-                                contentDescription = "Swap Currency",
-                                tint = MaterialTheme.colorScheme.primary
+                                contentDescription = stringResource(R.string.action_swap),
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(20.dp)
                             )
                         }
                     }
@@ -662,9 +799,9 @@ private fun TargetCurrencyCard(
                     horizontalAlignment = Alignment.End,
                     modifier = Modifier.clickable {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText("Currency Value", convertedValue.toCleanString())
+                        val clip = ClipData.newPlainText(context.getString(R.string.clip_label_currency), convertedValue.toCleanString())
                         clipboard.setPrimaryClip(clip)
-                        Toast.makeText(context, "Copied ${convertedValue.toCleanString()} to clipboard", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.action_copied_value, convertedValue.toCleanString()), Toast.LENGTH_SHORT).show()
                     }
                 ) {
                     Text(
@@ -676,25 +813,22 @@ private fun TargetCurrencyCard(
                     )
                 }
 
-                Spacer(modifier = Modifier.width(4.dp))
-
                 IconButton(
                     onClick = {
                         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText("Currency Value", convertedValue.toCleanString())
+                        val clip = ClipData.newPlainText(context.getString(R.string.clip_label_currency), convertedValue.toCleanString())
                         clipboard.setPrimaryClip(clip)
-                        Toast.makeText(context, "Copied ${convertedValue.toCleanString()} ${targetCurrency.code}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, context.getString(R.string.action_copied_value, "${convertedValue.toCleanString()} ${targetCurrency.code}"), Toast.LENGTH_SHORT).show()
                     },
-                    modifier = Modifier.size(28.dp).testTag("copy_${targetCurrency.code}")
+                    modifier = Modifier.testTag("copy_${targetCurrency.code}")
                 ) {
                     Icon(
                         imageVector = Icons.Default.ContentCopy,
-                        contentDescription = "Copy Value",
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        contentDescription = stringResource(R.string.action_copy),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                        modifier = Modifier.size(19.dp)
                     )
                 }
-
-                Spacer(modifier = Modifier.width(4.dp))
 
                 IconButton(
                     onClick = onRemove,
@@ -702,8 +836,9 @@ private fun TargetCurrencyCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Remove Target",
-                        tint = MaterialTheme.colorScheme.outline
+                        contentDescription = stringResource(R.string.action_remove),
+                        tint = MaterialTheme.colorScheme.outline,
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }

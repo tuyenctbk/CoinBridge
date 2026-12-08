@@ -30,9 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.Currency
 import com.example.ui.calculator.ExpressionEvaluator.toCleanString
 
@@ -69,12 +71,12 @@ fun WidgetPreviewCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.Widgets,
-                        contentDescription = "Glance Widget",
+                        contentDescription = stringResource(R.string.glance_widget_preview),
                         tint = MaterialTheme.colorScheme.primary
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Android 12+ Quick Glance Widget",
+                        text = stringResource(R.string.glance_widget_preview),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -86,7 +88,7 @@ fun WidgetPreviewCard(
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
                     Text(
-                        text = if (isOffline) "OFFLINE CACHED" else "LIVE GLANCE",
+                        text = stringResource(if (isOffline) R.string.glance_widget_offline else R.string.glance_widget_live),
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -124,7 +126,7 @@ fun WidgetPreviewCard(
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Base Currency",
+                            text = stringResource(R.string.base_currency_label),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -136,7 +138,7 @@ fun WidgetPreviewCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.SwapVert,
-                            contentDescription = "Swap",
+                            contentDescription = stringResource(R.string.action_swap),
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -155,7 +157,7 @@ fun WidgetPreviewCard(
                         }
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Instant Conversion",
+                            text = stringResource(R.string.instant_conversion),
                             fontSize = 11.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -179,10 +181,10 @@ fun WidgetPreviewCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
-                        contentDescription = "Sync",
+                        contentDescription = stringResource(R.string.action_sync),
                         modifier = Modifier.padding(end = 4.dp)
                     )
-                    Text("Sync Glance Widget")
+                    Text(stringResource(R.string.glance_widget_sync))
                 }
             }
         }

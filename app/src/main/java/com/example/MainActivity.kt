@@ -1,12 +1,19 @@
 package com.example
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.KeyEvent
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.fragment.app.FragmentActivity
 import com.example.ui.CoinBridgeApp
+import com.example.ui.theme.AppThemeMode
 import com.example.ui.theme.CoinBridgeTheme
 import com.example.ui.viewmodel.CoinBridgeViewModel
 
@@ -18,15 +25,53 @@ class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            CoinBridgeTheme {
-                CoinBridgeApp(viewModel = viewModel)
+            val themeMode by viewModel.themeMode.collectAsState()
+            val systemDark = isSystemInDarkTheme()
+            val isDarkTheme = when (themeMode) {
+                AppThemeMode.DARK -> true
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.SYSTEM -> systemDark
             }
+
+            DisposableEffect(isDarkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = if (isDarkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    },
+                    navigationBarStyle = if (isDarkTheme) {
+                        SystemBarStyle.dark(Color.TRANSPARENT)
+                    } else {
+                        SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                    }
+                )
+                onDispose {}
+            }
+
+            CoinBridgeTheme(
+                darkTheme = isDarkTheme,
+                dynamicColor = true
+            ) {
+                CoinBridgeApp(
+                    viewModel = viewModel,
+                    isDarkTheme = isDarkTheme
+                )
+            }
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations) {
+            viewModel.onAppBackgrounded()
         }
     }
 
     override fun onResume() {
         super.onResume()
         viewModel.refreshBiometricStatus()
+        viewModel.onAppForegrounded()
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {

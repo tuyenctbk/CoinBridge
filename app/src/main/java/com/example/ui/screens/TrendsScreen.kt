@@ -36,9 +36,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.components.CurrencySelectionSheet
 import com.example.ui.components.RateTrendChart
 import com.example.ui.theme.dpadFocusable
@@ -60,7 +62,7 @@ fun TrendsScreen(
 
     if (showFromSheet) {
         CurrencySelectionSheet(
-            title = "Select From Currency",
+            title = stringResource(R.string.select_from_currency),
             onCurrencySelected = { viewModel.setTrendPair(it, toCurrency) },
             onDismiss = { showFromSheet = false }
         )
@@ -68,7 +70,7 @@ fun TrendsScreen(
 
     if (showToSheet) {
         CurrencySelectionSheet(
-            title = "Select Target Currency",
+            title = stringResource(R.string.select_target_currency),
             onCurrencySelected = { viewModel.setTrendPair(fromCurrency, it) },
             onDismiss = { showToSheet = false }
         )
@@ -212,7 +214,7 @@ private fun PairSelectionCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.SwapHoriz,
-                    contentDescription = "Swap Pair",
+                    contentDescription = stringResource(R.string.action_swap),
                     tint = MaterialTheme.colorScheme.primary
                 )
             }
@@ -252,7 +254,7 @@ private fun TimeHorizonCard(
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
-                text = "Time Horizon",
+                text = stringResource(R.string.time_horizon_label),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -261,12 +263,17 @@ private fun TimeHorizonCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                val ranges = listOf(7 to "7D", 30 to "30D", 90 to "90D", 365 to "1Y")
-                ranges.forEach { (days, label) ->
+                val ranges = listOf(
+                    7 to R.string.range_7d,
+                    30 to R.string.range_30d,
+                    90 to R.string.range_90d,
+                    365 to R.string.range_1y
+                )
+                ranges.forEach { (days, labelRes) ->
                     FilterChip(
                         selected = daysRange == days,
                         onClick = { onRangeSelected(days) },
-                        label = { Text(label) },
+                        label = { Text(stringResource(labelRes)) },
                         modifier = Modifier
                             .testTag("range_chip_$days")
                             .dpadFocusable(shape = RoundedCornerShape(12.dp))
@@ -293,7 +300,7 @@ private fun LoadingChartCard() {
         ) {
             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.width(14.dp))
-            Text("Fetching exchange rate trends...", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.fetching_rate_trends), style = MaterialTheme.typography.bodyMedium)
         }
     }
 }

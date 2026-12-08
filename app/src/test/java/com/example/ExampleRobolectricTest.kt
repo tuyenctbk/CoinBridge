@@ -337,6 +337,114 @@ class ExampleRobolectricTest {
     val expectedEur = (15340.0 / 153.4) * 0.92
     assertEquals(expectedEur, repository.convertAmount(15340.0, "JPY", "EUR", usdBasedRates), 0.001)
   }
+
+  @Test
+  fun `test currency search filters by name, symbol, and code across fiat and crypto`() {
+    val all = com.example.data.model.Currency.ALL_CURRENCIES
+
+    // Filter by crypto symbol (₿ -> BTC)
+    val btcBySymbol = com.example.ui.components.filterCurrencies(
+      currencies = all,
+      query = "₿",
+      category = com.example.ui.components.CurrencyCategoryFilter.ALL
+    )
+    assertEquals("BTC", btcBySymbol.firstOrNull()?.code)
+
+    // Filter by fiat symbol (€ -> EUR)
+    val eurBySymbol = com.example.ui.components.filterCurrencies(
+      currencies = all,
+      query = "€",
+      category = com.example.ui.components.CurrencyCategoryFilter.FIAT
+    )
+    assertEquals(listOf("EUR"), eurBySymbol.map { it.code })
+
+    // Filter by currency name ("Bitcoin" -> BTC)
+    val btcByName = com.example.ui.components.filterCurrencies(
+      currencies = all,
+      query = "bitcoin",
+      category = com.example.ui.components.CurrencyCategoryFilter.CRYPTO
+    )
+    assertEquals(listOf("BTC"), btcByName.map { it.code })
+
+    // Filter by ticker code with surrounding whitespace (" sol " -> SOL)
+    val solByCode = com.example.ui.components.filterCurrencies(
+      currencies = all,
+      query = "  sol  ",
+      category = com.example.ui.components.CurrencyCategoryFilter.ALL
+    )
+    assertEquals("SOL", solByCode.firstOrNull()?.code)
+  }
+
+  @Test
+  fun `test 24h crypto trend fallback builds 24 hourly points anchored to spot rate`() {
+    val spotRate = 68250.50
+    val points = com.example.data.repository.CurrencyRepository.buildFallbackCrypto24hTrend(
+      cryptoCode = "BTC",
+      spotRate = spotRate,
+      nowMillis = 1_700_000_000_000L
+    )
+    assertEquals(24, points.size)
+    assertEquals(spotRate, points.last().rate, 0.0001)
+    assertEquals(true, points.all { it.rate > 0.0 && it.date.contains(":") })
+  }
+
+  @Test
+  fun `test theme preference manager persists light dark and system modes`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    com.example.ui.theme.ThemePreferenceManager.setThemeMode(context, com.example.ui.theme.AppThemeMode.DARK)
+    assertEquals(com.example.ui.theme.AppThemeMode.DARK, com.example.ui.theme.ThemePreferenceManager.getThemeMode(context))
+
+    com.example.ui.theme.ThemePreferenceManager.setThemeMode(context, com.example.ui.theme.AppThemeMode.LIGHT)
+    assertEquals(com.example.ui.theme.AppThemeMode.LIGHT, com.example.ui.theme.ThemePreferenceManager.getThemeMode(context))
+
+    com.example.ui.theme.ThemePreferenceManager.setThemeMode(context, com.example.ui.theme.AppThemeMode.SYSTEM)
+    assertEquals(com.example.ui.theme.AppThemeMode.SYSTEM, com.example.ui.theme.ThemePreferenceManager.getThemeMode(context))
+  }
+
+  @Test
+  fun `test onboarding preference manager persists completion state`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    com.example.ui.screens.OnboardingPreferenceManager.setOnboardingCompleted(context, false)
+    assertEquals(false, com.example.ui.screens.OnboardingPreferenceManager.hasCompletedOnboarding(context))
+
+    com.example.ui.screens.OnboardingPreferenceManager.setOnboardingCompleted(context, true)
+    assertEquals(true, com.example.ui.screens.OnboardingPreferenceManager.hasCompletedOnboarding(context))
+  }
+
+  @Test
+  fun `test biometric sensitive conversion detection and security toggles`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    // High-value fiat (>= 1000) is sensitive
+    assertEquals(true, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(1000.0, isBaseCrypto = false))
+    assertEquals(true, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(2500.5, isBaseCrypto = false))
+    // Small fiat (< 1000) is not sensitive
+    assertEquals(false, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(999.99, isBaseCrypto = false))
+    assertEquals(false, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(0.0, isBaseCrypto = false))
+    // Any positive crypto conversion is sensitive
+    assertEquals(true, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(0.05, isBaseCrypto = true))
+    assertEquals(false, com.example.ui.security.BiometricAuthManager.isSensitiveConversion(0.0, isBaseCrypto = true))
+
+    // Preference toggles default to true and persist updates
+    com.example.ui.security.BiometricAuthManager.setHistoryProtectionEnabled(context, false)
+    assertEquals(false, com.example.ui.security.BiometricAuthManager.isHistoryProtectionEnabled(context))
+    com.example.ui.security.BiometricAuthManager.setHistoryProtectionEnabled(context, true)
+    assertEquals(true, com.example.ui.security.BiometricAuthManager.isHistoryProtectionEnabled(context))
+
+    com.example.ui.security.BiometricAuthManager.setSensitiveConversionAuthEnabled(context, false)
+    assertEquals(false, com.example.ui.security.BiometricAuthManager.isSensitiveConversionAuthEnabled(context))
+    com.example.ui.security.BiometricAuthManager.setSensitiveConversionAuthEnabled(context, true)
+    assertEquals(true, com.example.ui.security.BiometricAuthManager.isSensitiveConversionAuthEnabled(context))
+  }
+
+  @Test
+  fun `test expression evaluator enforces max input length guard`() {
+    var expr = "0"
+    repeat(35) {
+      expr = ExpressionEvaluator.onKeyPress(expr, "9")
+    }
+    assertEquals(true, expr.length <= 24)
+    assertEquals(24, expr.length)
+  }
 }
 
 

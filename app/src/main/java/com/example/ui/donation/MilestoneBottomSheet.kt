@@ -35,13 +35,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.ui.theme.Amber400
 import com.example.ui.theme.Emerald500
-import com.example.ui.theme.Indigo600
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,7 +80,7 @@ fun MilestoneBottomSheet(
                     },
                     modifier = Modifier.testTag("close_milestone_sheet")
                 ) {
-                    Icon(imageVector = Icons.Default.Close, contentDescription = "Close Notification")
+                    Icon(imageVector = Icons.Default.Close, contentDescription = stringResource(R.string.action_close))
                 }
             }
 
@@ -103,7 +104,7 @@ fun MilestoneBottomSheet(
 
             // Title
             Text(
-                text = milestone.title,
+                text = stringResource(milestone.titleRes),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
@@ -114,7 +115,7 @@ fun MilestoneBottomSheet(
 
             // Description
             Text(
-                text = milestone.description,
+                text = stringResource(milestone.descriptionRes),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -144,7 +145,7 @@ fun MilestoneBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Support Development",
+                    text = stringResource(R.string.support_development_title),
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp
                 )
@@ -164,7 +165,7 @@ fun MilestoneBottomSheet(
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Text(
-                    text = "Maybe Later",
+                    text = stringResource(R.string.action_maybe_later),
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

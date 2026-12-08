@@ -1,0 +1,271 @@
+<resources>
+    <!-- App Identity & Splash -->
+    <string name="app_name">CoinBridge</string>
+    <string name="splash_tagline">Prywatny kalkulator walut offline</string>
+    <string name="splash_loading">Ładowanie kursów…</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Pomiń</string>
+    <string name="onboarding_next">Dalej</string>
+    <string name="onboarding_get_started">Rozpocznij</string>
+    <string name="onboarding_badge_1">Waluty i Krypto</string>
+    <string name="onboarding_title_1">Kursy na żywo i Krypto 24h</string>
+    <string name="onboarding_desc_1">Przeliczaj waluty i krypto z wykresami 24h i szybkim wyszukiwaniem.</string>
+    <string name="onboarding_badge_2">Gotowy offline</string>
+    <string name="onboarding_title_2">Kalkulator, Rachunki i Jednostki</string>
+    <string name="onboarding_desc_2">Dziel rachunki z napiwkiem, przeliczaj jednostki i licz offline.</string>
+    <string name="onboarding_badge_3">Prywatność biometryczna</string>
+    <string name="onboarding_title_3">Odcisk palca i twarz</string>
+    <string name="onboarding_desc_3">Chroń wrażliwe przeliczenia i historię biometrią oraz jasnym/ciemnym motywem.</string>
+    <string name="replay_onboarding_btn">Przewodnik</string>
+
+    <!-- Navigation -->
+    <string name="tab_currency">Waluty</string>
+    <string name="tab_unit">Jednostki</string>
+    <string name="tab_bill_splitter">Rachunek</string>
+    <string name="tab_rate_trends">Trendy</string>
+    <string name="tab_saved">Zapisane</string>
+
+    <!-- Common Actions & Status -->
+    <string name="action_back">Wstecz</string>
+    <string name="action_close">Zamknij</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="action_clear">Wyczyść</string>
+    <string name="action_clear_all">Wyczyść wszystko</string>
+    <string name="action_copy">Kopiuj</string>
+    <string name="action_copied_value">Skopiowano %1$s</string>
+    <string name="action_search">Szukaj</string>
+    <string name="action_sync">Odśwież</string>
+    <string name="action_swap">Zamień</string>
+    <string name="action_remove">Usuń</string>
+    <string name="action_dismiss">Odrzuć</string>
+    <string name="action_keypad">Klawiatura</string>
+    <string name="action_decrease">Zmniejsz</string>
+    <string name="action_increase">Zwiększ</string>
+    <string name="action_unstar">Usuń z ulubionych</string>
+    <string name="action_maybe_later">Później</string>
+    <string name="action_say_thanks">Wesprzyj</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_online">Online</string>
+    <string name="status_offline_cached">Pamięć offline</string>
+    <string name="status_live_rates">Kursy na żywo</string>
+    <string name="toggle_dark_mode">Tryb ciemny</string>
+    <string name="toggle_light_mode">Tryb jasny</string>
+
+    <!-- Converter -->
+    <string name="select_currency_title">Wybierz walutę</string>
+    <string name="select_base_currency">Waluta bazowa</string>
+    <string name="add_target_currency">Dodaj docelową</string>
+    <string name="search_currency_placeholder">Szukaj nazwy, kodu lub symbolu</string>
+    <string name="currency_search_results_count">Znaleziono %1$d</string>
+    <string name="currency_search_empty">Brak wyników dla „%1$s”</string>
+    <string name="currency_search_reset">Wyczyść szukanie</string>
+    <string name="filter_all">Wszystkie</string>
+    <string name="filter_popular">Popularne</string>
+    <string name="filter_fiat">Fiat</string>
+    <string name="filter_crypto">Krypto</string>
+    <string name="base_currency_label">Baza</string>
+    <string name="target_conversions_header">Docelowe</string>
+    <string name="add_target_button">Dodaj</string>
+    <string name="instant_conversion">Kurs natychmiastowy</string>
+    <string name="last_synced">Akt.: %1$s</string>
+    <string name="calculations_completed">%1$d obliczeń!</string>
+    <string name="milestone_satisfaction_msg">Bez reklam i offline. Dobrowolne napiwki wspierają niezależny rozwój.</string>
+    <string name="shake_detected_toast">Potrząśnięcie: zamieniono waluty</string>
+    <string name="live_rate_trends_card">Trendy</string>
+    <string name="crypto_24h_badge">24H</string>
+    <string name="crypto_24h_subtitle">Trend krypto 24h</string>
+    <string name="crypto_24h_at_time">24h • %1$s</string>
+    <string name="crypto_24h_low">Min: %1$s</string>
+    <string name="crypto_24h_high">Maks: %1$s</string>
+    <string name="favorite_saved_toast">Zapisano %1$s ➔ %2$s</string>
+    <string name="favorite_removed_toast">Usunięto %1$s ➔ %2$s</string>
+    <string name="identity_verified_toast">Zweryfikowano • Zapisano</string>
+    <string name="clip_label_currency">Wartość waluty</string>
+    <string name="clip_label_unit">Wartość jednostki</string>
+
+    <!-- Trends -->
+    <string name="select_from_currency">Waluta źródłowa</string>
+    <string name="select_target_currency">Waluta docelowa</string>
+    <string name="time_horizon_label">Zakres czasu</string>
+    <string name="historical_rate_label">Kurs %1$s ➔ %2$s</string>
+    <string name="fetching_rate_trends">Ładowanie trendów…</string>
+    <string name="no_historical_data">Brak danych</string>
+    <string name="chart_date_inspect">Data: %1$s</string>
+    <string name="chart_latest_date">Ostatni: %1$s</string>
+    <string name="range_7d">7D</string>
+    <string name="range_30d">30D</string>
+    <string name="range_90d">90D</string>
+    <string name="range_1y">1R</string>
+    <string name="stat_low">Min: %1$s</string>
+    <string name="stat_avg">Śr: %1$s</string>
+    <string name="stat_high">Maks: %1$s</string>
+
+    <!-- Bill Splitter -->
+    <string name="bill_splitter_title">Podział rachunku</string>
+    <string name="bill_splitter_subtitle">Podziel rachunek, dodaj napiwek i przelicz na swoją walutę.</string>
+    <string name="bill_details_header">Szczegóły</string>
+    <string name="select_foreign_currency">Waluta rachunku</string>
+    <string name="select_home_currency">Twoja waluta</string>
+    <string name="original_bill_amount">Kwota</string>
+    <string name="convert_to_home_label">Twoja waluta:</string>
+    <string name="tip_percentage">Napiwek</string>
+    <string name="split_count">Podziel</string>
+    <string name="people_count">%1$d os.</string>
+    <string name="person_single">1 osoba</string>
+    <string name="split_summary_header">Podsumowanie</string>
+    <string name="each_person_pays">NA OSOBĘ</string>
+    <string name="total_bill_incl_tip">Razem (z napiwkiem):</string>
+    <string name="tip_amount_label">Napiwek (%1$d%%):</string>
+    <string name="conversion_rate_label">Kurs:</string>
+
+    <!-- Unit Converter -->
+    <string name="category_weight">Waga</string>
+    <string name="category_length">Długość</string>
+    <string name="select_source_unit">Źródło (%1$s)</string>
+    <string name="select_target_unit">Cel (%1$s)</string>
+    <string name="search_unit_placeholder">Szukaj jednostki lub symbolu</string>
+    <string name="no_matching_units">Brak pasujących jednostek</string>
+    <string name="all_category_equivalents">Wszystkie %1$s</string>
+    <string name="tap_to_target_unit">Dotknij, aby wybrać</string>
+    <string name="recent_unit_conversions">Ostatnie jednostki</string>
+    <string name="no_recent_unit_conversions">Brak historii jednostek.</string>
+
+    <!-- Saved, History & Security -->
+    <string name="tab_favorites">Ulubione</string>
+    <string name="saved_currency_pairs">Zapisane waluty</string>
+    <string name="saved_unit_pairs">Zapisane jednostki</string>
+    <string name="currency_history_logs">Historia walut</string>
+    <string name="unit_history_logs">Historia jednostek</string>
+    <string name="clear_history_dialog_title">Wyczyścić historię?</string>
+    <string name="clear_history_dialog_msg">Trwale usunąć wszystkie zapisane wpisy walut i jednostek?</string>
+    <string name="history_cleared_toast">Historia wyczyszczona</string>
+    <string name="no_favorite_currencies">Brak ulubionych par.</string>
+    <string name="no_favorite_units">Brak ulubionych jednostek.</string>
+    <string name="no_currency_history">Brak historii walut.</string>
+    <string name="no_unit_history">Brak historii jednostek.</string>
+    <string name="privacy_tagline">Bez reklam • Zero śledzenia • Offline</string>
+    <string name="rate_app_btn">Oceń</string>
+    <string name="share_app_btn">Udostępnij</string>
+    <string name="privacy_biometric_lock">Blokada biometryczna</string>
+    <string name="secure_financial_logs">Zablokuj aplikację i wpisy</string>
+    <string name="lock_app_now">Zablokuj teraz</string>
+
+    <!-- Biometric Auth & Status -->
+    <string name="biometric_enable_quick_action">Włącz blokadę</string>
+    <string name="biometric_enable_subtitle">Potwierdź biometrię, aby włączyć blokadę</string>
+    <string name="biometric_enabled_toast">Blokada biometryczna włączona</string>
+    <string name="biometric_configure_toast">Skonfiguruj biometrię w Zapisanych</string>
+    <string name="biometric_open_settings_toast">Otwórz Bezpieczeństwo, aby dodać</string>
+    <string name="biometric_not_enrolled_session_toast">Brak biometrii — odblokowano</string>
+    <string name="biometric_confirm_delete_title">Potwierdź usunięcie</string>
+    <string name="biometric_confirm_delete_subtitle">Uwierzytelnij, aby wyczyścić historię</string>
+    <string name="biometric_confirm_delete_desc">Chroni Twoje zapisy finansowe</string>
+    <string name="biometric_auth_error_toast">Błąd logowania: %1$s</string>
+    <string name="biometric_verify_error_toast">Błąd weryfikacji: %1$s</string>
+    <string name="app_locked_title">CoinBridge zablokowany</string>
+    <string name="app_locked_subtitle">Użyj odcisku palca lub twarzy</string>
+    <string name="biometric_prompt_default_title">Odblokuj CoinBridge</string>
+    <string name="biometric_prompt_default_desc">Uwierzytelnij, aby kontynuować</string>
+    <string name="unlock_biometrics_btn">Odblokuj</string>
+    <string name="use_passcode_btn">Użyj PIN / Hasła</string>
+    <string name="biometric_enroll_settings_btn">Skonfiguruj biometrię</string>
+    <string name="biometric_history_locked_title">Historia chroniona</string>
+    <string name="biometric_history_locked_desc">Odblokuj, aby zobaczyć %1$d wpisów.</string>
+    <string name="biometric_unlock_history_btn">Odblokuj historię</string>
+    <string name="biometric_lock_history_btn">Zablokuj historię</string>
+    <string name="biometric_sensitive_title">Potwierdź przeliczenie</string>
+    <string name="biometric_sensitive_subtitle">Potwierdź %1$s %2$s biometrią</string>
+    <string name="biometric_sensitive_badge">Chronione</string>
+    <string name="biometric_verified_badge">Zweryfikowane</string>
+    <string name="biometric_protect_history_label">Chroń historię</string>
+    <string name="biometric_protect_history_desc">Wymagaj biometrii dla historii</string>
+    <string name="biometric_protect_sensitive_label">Ochrona wrażliwa</string>
+    <string name="biometric_protect_sensitive_desc">Weryfikuj ≥1 000 lub krypto</string>
+    <string name="biometric_status_ready">Odcisk / Twarz i PIN gotowe</string>
+    <string name="biometric_status_pin_only">PIN gotowy (Dodaj biometrię w Ustawieniach)</string>
+    <string name="biometric_status_none">Brak blokady ekranu</string>
+    <string name="biometric_status_no_hw">Brak czujnika biometrii; ustaw PIN</string>
+    <string name="biometric_status_hw_unavailable">Czujnik tymczasowo niedostępny</string>
+    <string name="biometric_status_update_req">Wymagana aktualizacja zabezpieczeń</string>
+    <string name="biometric_status_unavailable">Biometria niedostępna</string>
+
+    <!-- Shake Sensitivity -->
+    <string name="shake_gesture_title">Potrząśnij, aby zamienić</string>
+    <string name="shake_gesture_subtitle">Potrząśnij telefonem, aby zamienić waluty</string>
+    <string name="shake_sensitivity_label">Czułość: %1$s</string>
+    <string name="shake_tier_high">Wysoka</string>
+    <string name="shake_tier_high_desc">Lekki ruch nadgarstka</string>
+    <string name="shake_tier_standard">Standardowa</string>
+    <string name="shake_tier_standard_desc">Normalne potrząśnięcie</string>
+    <string name="shake_tier_low">Niska</string>
+    <string name="shake_tier_low_desc">Mocny ruch (mniej pomyłek)</string>
+    <string name="shake_preset_gentle">Lekka</string>
+    <string name="shake_preset_normal">Normalna</string>
+    <string name="shake_preset_firm">Mocna</string>
+
+    <!-- Support & Billing -->
+    <string name="support_development_title">Wsparcie</string>
+    <string name="support_coinbridge_header">Wesprzyj CoinBridge</string>
+    <string name="support_development_desc">Bez reklam, prywatnie i offline. Tworzone dzięki dobrowolnemu wsparciu.</string>
+    <string name="support_card_supporter_desc">Dziękujemy! Twoje wsparcie utrzymuje CoinBridge bez reklam.</string>
+    <string name="support_card_prompt_desc">Bez reklam i śledzenia. Napiwki wspierają kursy i rozwój.</string>
+    <string name="support_card_cta_supporter">Opcje wsparcia</string>
+    <string name="support_card_cta_tip">Wesprzyj / Napiwek</string>
+    <string name="supporter_badge_short">PATRON</string>
+    <string name="active_supporter_badge">Patron (%1$s)</string>
+    <string name="supporter_thank_you">Dziękujemy! Komunikaty wsparcia wyłączone.</string>
+    <string name="support_hero_supporter_title">Wielkie dzięki!</string>
+    <string name="support_hero_supporter_sub">Poziom: %1$s</string>
+    <string name="support_hero_sub">Utrzymaj CoinBridge szybki i bez reklam</string>
+    <string name="support_hero_body">Niezależny przelicznik offline bez reklam i bez zbierania danych.</string>
+    <string name="badge_ad_free">Bez reklam</string>
+    <string name="badge_zero_trackers">Zero śledzenia</string>
+    <string name="badge_offline_first">Offline</string>
+    <string name="google_play_purchase_title">Poziomy Google Play</string>
+    <string name="native_play_billing">Płatności Google Play</string>
+    <string name="billing_unavailable_toast">Płatności Google Play są niedostępne.</string>
+    <string name="tip_via_play_btn">Wesprzyj %1$s</string>
+    <string name="tier_1_title">Espresso</string>
+    <string name="tier_1_desc">Szybkie wsparcie dla twórcy indie.</string>
+    <string name="tier_2_title">Kawa i pączek</string>
+    <string name="tier_2_desc">Wspiera aktualizacje i poprawki.</string>
+    <string name="tier_3_title">Paliwo Dev</string>
+    <string name="tier_3_desc">Wspiera API i nowe funkcje.</string>
+    <string name="tier_4_title">Platyna</string>
+    <string name="tier_4_desc">Sponsoruje soft bez reklam.</string>
+    <string name="tier_supporter_fallback">Patron</string>
+    <string name="faq_header">FAQ</string>
+    <string name="faq_q1">Czy funkcje są płatne?</string>
+    <string name="faq_a1">Nie. Wszystkie funkcje są bezpłatne dla każdego.</string>
+    <string name="faq_q2">Co daje napiwek?</string>
+    <string name="faq_a2">Odblokowuje odznakę Patrona i ukrywa prośby o wsparcie.</string>
+
+    <!-- Milestones -->
+    <string name="milestone_10_title">10 przeliczeń!</string>
+    <string name="milestone_10_desc">10 przeliczeń gotowe. Napiwki utrzymują CoinBridge bez reklam.</string>
+    <string name="milestone_25_title">25 przeliczeń!</string>
+    <string name="milestone_25_desc">25 przeliczeń gotowe. Pomóż utrzymać szybkość i prywatność.</string>
+    <string name="milestone_50_title">50 przeliczeń!</string>
+    <string name="milestone_50_desc">50 przeliczeń gotowe! Zostaw napiwek, aby wesprzeć kolejne wersje.</string>
+
+    <!-- Engagement Dialogs -->
+    <string name="rating_dialog_title">Podoba Ci się %1$s?</string>
+    <string name="rating_dialog_question">Czy aplikacja pomaga w przeliczeniach?</string>
+    <string name="rating_dialog_positive">Super!</string>
+    <string name="rating_dialog_feedback">Wymaga poprawek</string>
+    <string name="rating_thanks_toast">Dziękujemy za ocenę %1$s!</string>
+    <string name="rating_feedback_toast">Dziękujemy! Będziemy ją ulepszać.</string>
+    <string name="share_dialog_title">Udostępnić %1$s?</string>
+    <string name="share_dialog_msg">Bez reklam, offline i prywatna. Poleć %1$s znajomym!</string>
+    <string name="share_dialog_confirm">Udostępnij</string>
+    <string name="share_intent_subject">Przelicznik CoinBridge</string>
+    <string name="share_intent_text">Wypróbuj CoinBridge: przelicznik walut i jednostek offline bez reklam na Androida!</string>
+    <string name="share_chooser_title">Udostępnij CoinBridge</string>
+
+    <!-- Widget Preview -->
+    <string name="glance_widget_preview">Szybki widżet</string>
+    <string name="glance_widget_offline">OFFLINE</string>
+    <string name="glance_widget_live">NA ŻYWO</string>
+    <string name="glance_widget_sync">Odśwież widżet</string>
+</resources>

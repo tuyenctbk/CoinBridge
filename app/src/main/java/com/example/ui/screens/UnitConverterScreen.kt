@@ -61,9 +61,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.local.UnitConversionHistoryEntity
 import com.example.data.model.PhysicalUnit
 import com.example.data.model.UnitCategory
@@ -108,9 +110,13 @@ fun UnitConverterScreen(
 
     val isFavoritePair = favoriteUnits.any { it.fromUnitId == unitFrom.id && it.toUnitId == unitTo.id }
 
+    val categoryLabel = stringResource(
+        if (unitCategory == UnitCategory.WEIGHT) R.string.category_weight else R.string.category_length
+    )
+
     if (showFromSheet) {
         UnitSelectionSheet(
-            title = "Select Source Unit (${unitCategory.displayName})",
+            title = stringResource(R.string.select_source_unit, categoryLabel),
             units = PhysicalUnit.getUnitsForCategory(unitCategory),
             onUnitSelected = {
                 viewModel.setUnitFrom(it)
@@ -122,7 +128,7 @@ fun UnitConverterScreen(
 
     if (showToSheet) {
         UnitSelectionSheet(
-            title = "Select Target Unit (${unitCategory.displayName})",
+            title = stringResource(R.string.select_target_unit, categoryLabel),
             units = PhysicalUnit.getUnitsForCategory(unitCategory),
             onUnitSelected = {
                 viewModel.setUnitTo(it)
@@ -214,9 +220,7 @@ fun UnitConverterScreen(
                                     onSelectHistory = { history ->
                                         val f = PhysicalUnit.find(history.fromUnitId)
                                         val t = PhysicalUnit.find(history.toUnitId)
-                                        viewModel.setUnitCategory(f.category)
-                                        viewModel.setUnitFrom(f)
-                                        viewModel.setUnitTo(t)
+                                        viewModel.restoreUnitFromHistory(f, t, history.fromValue)
                                     },
                                     onClearHistory = { viewModel.clearUnitHistory() },
                                     modifier = Modifier.padding(vertical = 4.dp)
@@ -241,9 +245,7 @@ fun UnitConverterScreen(
                             onSelectHistory = { history ->
                                 val f = PhysicalUnit.find(history.fromUnitId)
                                 val t = PhysicalUnit.find(history.toUnitId)
-                                viewModel.setUnitCategory(f.category)
-                                viewModel.setUnitFrom(f)
-                                viewModel.setUnitTo(t)
+                                viewModel.restoreUnitFromHistory(f, t, history.fromValue)
                             },
                             onClearHistory = { viewModel.clearUnitHistory() },
                             modifier = Modifier
@@ -329,9 +331,7 @@ fun UnitConverterScreen(
                                 onSelectHistory = { history ->
                                     val f = PhysicalUnit.find(history.fromUnitId)
                                     val t = PhysicalUnit.find(history.toUnitId)
-                                    viewModel.setUnitCategory(f.category)
-                                    viewModel.setUnitFrom(f)
-                                    viewModel.setUnitTo(t)
+                                    viewModel.restoreUnitFromHistory(f, t, history.fromValue)
                                 },
                                 onClearHistory = { viewModel.clearUnitHistory() }
                             )
@@ -393,7 +393,9 @@ private fun UnitCategorySelector(
                         Text(category.icon, fontSize = 18.sp)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = category.displayName,
+                            text = stringResource(
+                                if (category == UnitCategory.WEIGHT) R.string.category_weight else R.string.category_length
+                            ),
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                             fontSize = 15.sp
                         )
@@ -465,7 +467,7 @@ private fun SourceUnitCard(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Keyboard,
-                        contentDescription = "Keypad",
+                        contentDescription = stringResource(R.string.action_keypad),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                     )
                 }
@@ -524,7 +526,7 @@ private fun SwapUnitsRow(onSwap: () -> Unit) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     imageVector = Icons.Default.SwapVert,
-                    contentDescription = "Swap Units",
+                    contentDescription = stringResource(R.string.action_swap),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp)
                 )
@@ -596,7 +598,7 @@ private fun TargetUnitCard(
                     ) {
                         Icon(
                             imageVector = if (isFavorite) Icons.Default.Star else Icons.Default.StarBorder,
-                            contentDescription = "Favorite Unit Pair",
+                            contentDescription = stringResource(R.string.tab_favorites),
                             tint = if (isFavorite) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
                         )
                     }
@@ -607,7 +609,7 @@ private fun TargetUnitCard(
                     ) {
                         Icon(
                             imageVector = Icons.Default.ContentCopy,
-                            contentDescription = "Copy Value",
+                            contentDescription = stringResource(R.string.action_copy),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -678,15 +680,18 @@ private fun AllEquivalentsMatrixCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(category.icon, fontSize = 20.sp)
                     Spacer(modifier = Modifier.width(8.dp))
+                    val catName = stringResource(
+                        if (category == UnitCategory.WEIGHT) R.string.category_weight else R.string.category_length
+                    )
                     Text(
-                        text = "All ${category.displayName} Equivalents",
+                        text = stringResource(R.string.all_category_equivalents, catName),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                 }
 
                 Text(
-                    text = "Tap to target",
+                    text = stringResource(R.string.tap_to_target_unit),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -787,7 +792,7 @@ private fun UnitRecentHistoryCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "Recent Unit Conversions",
+                        text = stringResource(R.string.recent_unit_conversions),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -796,15 +801,13 @@ private fun UnitRecentHistoryCard(
                 if (historyList.isNotEmpty()) {
                     IconButton(
                         onClick = onClearHistory,
-                        modifier = Modifier
-                            .size(32.dp)
-                            .testTag("clear_unit_history_btn")
+                        modifier = Modifier.testTag("clear_unit_history_btn")
                     ) {
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
-                            contentDescription = "Clear Unit History",
+                            contentDescription = stringResource(R.string.action_clear),
                             tint = MaterialTheme.colorScheme.error,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(20.dp)
                         )
                     }
                 }
@@ -825,7 +828,7 @@ private fun UnitRecentHistoryCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "No recent unit conversions logged yet.",
+                            text = stringResource(R.string.no_recent_unit_conversions),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -923,7 +926,7 @@ private fun UnitSelectionSheet(
                 )
 
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Default.Close, contentDescription = "Close")
+                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.action_close))
                 }
             }
 
@@ -935,29 +938,53 @@ private fun UnitSelectionSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("unit_search_input"),
-                placeholder = { Text("Search unit by name or symbol...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                placeholder = { Text(stringResource(R.string.search_unit_placeholder)) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.action_search)) },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(
+                            onClick = { searchQuery = "" },
+                            modifier = Modifier.testTag("clear_unit_search")
+                        ) {
+                            Icon(Icons.Default.Close, contentDescription = stringResource(R.string.action_clear))
+                        }
+                    }
+                },
                 shape = RoundedCornerShape(16.dp),
                 singleLine = true
             )
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(340.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items(filteredUnits, key = { it.id }) { unit ->
-                    Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .clickable { onUnitSelected(unit) }
-                            .testTag("select_unit_${unit.id}"),
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
-                    ) {
+            if (filteredUnits.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(220.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.no_matching_units),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(340.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(filteredUnits, key = { it.id }) { unit ->
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(14.dp))
+                                .clickable { onUnitSelected(unit) }
+                                .testTag("select_unit_${unit.id}"),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                        ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -975,7 +1002,9 @@ private fun UnitSelectionSheet(
                                         fontSize = 15.sp
                                     )
                                     Text(
-                                        text = unit.category.displayName,
+                                        text = stringResource(
+                                            if (unit.category == UnitCategory.WEIGHT) R.string.category_weight else R.string.category_length
+                                        ),
                                         fontSize = 12.sp,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -997,6 +1026,7 @@ private fun UnitSelectionSheet(
                         }
                     }
                 }
+                }
             }
         }
     }
@@ -1004,7 +1034,7 @@ private fun UnitSelectionSheet(
 
 private fun copyToClipboard(context: Context, text: String) {
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    val clip = ClipData.newPlainText("Unit Value", text)
+    val clip = ClipData.newPlainText(context.getString(R.string.clip_label_unit), text)
     clipboard.setPrimaryClip(clip)
-    Toast.makeText(context, "Copied $text to clipboard", Toast.LENGTH_SHORT).show()
+    Toast.makeText(context, context.getString(R.string.action_copied_value, text), Toast.LENGTH_SHORT).show()
 }

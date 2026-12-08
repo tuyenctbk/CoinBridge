@@ -7,7 +7,11 @@ import android.hardware.SensorManager
 import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -23,8 +27,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ShowChart
 import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.filled.CurrencyExchange
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Restaurant
@@ -74,10 +79,13 @@ import com.example.ui.screens.BillSplitterScreen
 import com.example.ui.screens.BiometricLockScreen
 import com.example.ui.screens.ConverterScreen
 import com.example.ui.screens.FavoritesHistoryScreen
+import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.SplashScreen
 import com.example.ui.screens.SupportDevelopmentScreen
 import com.example.ui.screens.TrendsScreen
 import com.example.ui.screens.UnitConverterScreen
+import androidx.fragment.app.FragmentActivity
+import com.example.ui.security.BiometricAuthManager
 import com.example.ui.theme.dpadFocusable
 import com.example.ui.viewmodel.CoinBridgeViewModel
 
@@ -93,22 +101,14 @@ enum class CoinBridgeTab(
     UNIT(R.string.tab_unit, Icons.Filled.Straighten, Icons.Outlined.Straighten),
     BILL_SPLITTER(R.string.tab_bill_splitter, Icons.Filled.Restaurant, Icons.Outlined.Restaurant),
     TRENDS(R.string.tab_rate_trends, Icons.AutoMirrored.Filled.ShowChart, Icons.AutoMirrored.Outlined.ShowChart),
-    SAVED(R.string.tab_saved, Icons.Filled.Star, Icons.Outlined.Star);
-
-    val title: String
-        get() = when (this) {
-            CONVERTER -> "Currency"
-            UNIT -> "Unit"
-            BILL_SPLITTER -> "Bill Splitter"
-            TRENDS -> "Rate Trends"
-            SAVED -> "Saved & Security"
-        }
+    SAVED(R.string.tab_saved, Icons.Filled.Star, Icons.Outlined.Star)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CoinBridgeApp(
-    viewModel: CoinBridgeViewModel
+    viewModel: CoinBridgeViewModel,
+    isDarkTheme: Boolean = false
 ) {
     var showSplash by remember { mutableStateOf(true) }
     var currentTab by remember { mutableStateOf(CoinBridgeTab.CONVERTER) }
@@ -118,6 +118,7 @@ fun CoinBridgeApp(
     val isOffline by viewModel.isOffline.collectAsState()
     val isAppLocked by viewModel.isAppLocked.collectAsState()
     val isBiometricLockEnabled by viewModel.isBiometricLockEnabled.collectAsState()
+    val hasCompletedOnboarding by viewModel.hasCompletedOnboarding.collectAsState()
     val isShakeEnabled by viewModel.isShakeEnabled.collectAsState()
     val shakeThreshold by viewModel.shakeThresholdGForce.collectAsState()
     val activeEngagementPrompt by viewModel.activeEngagementPrompt.collectAsState()
@@ -133,10 +134,10 @@ fun CoinBridgeApp(
     }
 
     androidx.compose.runtime.LaunchedEffect(
-        currentTab, showSplash, showSupportScreen, showDonationSheet, activeMilestone, activeEngagementPrompt
+        currentTab, showSplash, hasCompletedOnboarding, showSupportScreen, showDonationSheet, activeMilestone, activeEngagementPrompt
     ) {
         viewModel.activeTab = currentTab.name
-        viewModel.isOverlayActive = showSplash || showSupportScreen || showDonationSheet ||
+        viewModel.isOverlayActive = showSplash || !hasCompletedOnboarding || showSupportScreen || showDonationSheet ||
             activeMilestone != null || activeEngagementPrompt != PromptType.NONE
     }
 
@@ -168,6 +169,11 @@ fun CoinBridgeApp(
 
     if (showSplash) {
         SplashScreen(onSplashFinished = { showSplash = false })
+        return
+    }
+
+    if (!hasCompletedOnboarding) {
+        OnboardingScreen(onFinish = { viewModel.completeOnboarding() })
         return
     }
 
@@ -216,34 +222,69 @@ fun CoinBridgeApp(
                     }
                 },
                 actions = {
-                    // Support / Donation Heart Action
+                    // Global Light / Dark Theme Toggle
                     IconButton(
-                        onClick = { showSupportScreen = true },
+                        onClick = { viewModel.toggleTheme(isDarkTheme) },
                         modifier = Modifier
-                            .testTag("support_topbar_btn")
+                            .testTag("theme_toggle_topbar")
                             .dpadFocusable(shape = CircleShape)
                     ) {
-                        Icon(
-                            imageVector = if (isSupporter) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = stringResource(R.string.support_development_title),
-                            tint = if (isSupporter) Color(0xFFEF4444) else MaterialTheme.colorScheme.primary
-                        )
-                    }
-
-                    // Quick Lock Button if Biometric lock is enabled
-                    if (isBiometricLockEnabled) {
-                        IconButton(
-                            onClick = { viewModel.lockApp() },
-                            modifier = Modifier
-                                .testTag("lock_app_topbar")
-                                .dpadFocusable(shape = CircleShape)
-                        ) {
+                        AnimatedContent(
+                            targetState = isDarkTheme,
+                            transitionSpec = { fadeIn() togetherWith fadeOut() },
+                            label = "ThemeToggleIcon"
+                        ) { dark ->
                             Icon(
-                                imageVector = Icons.Default.Lock,
-                                contentDescription = stringResource(R.string.lock_app_now),
+                                imageVector = if (dark) Icons.Filled.LightMode else Icons.Filled.DarkMode,
+                                contentDescription = stringResource(
+                                    if (dark) R.string.toggle_light_mode else R.string.toggle_dark_mode
+                                ),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
+                    }
+
+                    // Biometric Security Quick Lock / Enable Button
+                    IconButton(
+                        onClick = {
+                            if (isBiometricLockEnabled) {
+                                viewModel.lockApp()
+                            } else {
+                                val activity = context as? FragmentActivity
+                                if (activity != null && BiometricAuthManager.checkBiometricStatus(context).canAuthenticate) {
+                                    BiometricAuthManager.promptBiometric(
+                                        activity = activity,
+                                        title = context.getString(R.string.biometric_enable_quick_action),
+                                        subtitle = context.getString(R.string.app_locked_subtitle),
+                                        onSuccess = {
+                                            viewModel.setBiometricLockEnabled(true)
+                                            Toast.makeText(context, context.getString(R.string.biometric_enabled_toast), Toast.LENGTH_SHORT).show()
+                                        },
+                                        onError = { err ->
+                                            Toast.makeText(context, err, Toast.LENGTH_SHORT).show()
+                                        }
+                                    )
+                                } else {
+                                    currentTab = CoinBridgeTab.SAVED
+                                    Toast.makeText(context, context.getString(R.string.biometric_configure_toast), Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        },
+                        modifier = Modifier
+                            .testTag("lock_app_topbar")
+                            .dpadFocusable(shape = CircleShape)
+                    ) {
+                        Icon(
+                            imageVector = if (isBiometricLockEnabled) Icons.Default.Lock else Icons.Default.Fingerprint,
+                            contentDescription = stringResource(
+                                if (isBiometricLockEnabled) R.string.lock_app_now else R.string.biometric_enable_quick_action
+                            ),
+                            tint = if (isBiometricLockEnabled) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        )
                     }
 
                     // Quick Favorite Star Toggle
@@ -251,9 +292,9 @@ fun CoinBridgeApp(
                         onClick = {
                             viewModel.toggleFavoritePair(baseCurrency.code, primaryTargetCode)
                             val msg = if (isCurrentPairFavorite) {
-                                "Removed ${baseCurrency.code} ➔ $primaryTargetCode from favorites"
+                                context.getString(R.string.favorite_removed_toast, baseCurrency.code, primaryTargetCode)
                             } else {
-                                "Saved ${baseCurrency.code} ➔ $primaryTargetCode to favorites"
+                                context.getString(R.string.favorite_saved_toast, baseCurrency.code, primaryTargetCode)
                             }
                             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                         },
@@ -338,7 +379,10 @@ fun CoinBridgeApp(
                         CoinBridgeTab.SAVED -> FavoritesHistoryScreen(
                             viewModel = viewModel,
                             onOpenDonationSheet = { showDonationSheet = true },
-                            onOpenSupportScreen = { showSupportScreen = true }
+                            onOpenSupportScreen = { showSupportScreen = true },
+                            onNavigateToConverter = { currentTab = CoinBridgeTab.CONVERTER },
+                            onNavigateToUnit = { currentTab = CoinBridgeTab.UNIT },
+                            onReplayOnboarding = { viewModel.replayOnboarding() }
                         )
                     }
                 }
@@ -363,8 +407,9 @@ fun CoinBridgeApp(
     // Engagement Traffic Controller Dialogs
     when (activeEngagementPrompt) {
         PromptType.RATE_APP -> {
+            val appName = stringResource(R.string.app_name)
             TwoStepRatingDialog(
-                appName = "CoinBridge",
+                appName = appName,
                 onLaunchStoreReview = {
                     viewModel.markRatingCompleted()
                     val uri = Uri.parse("market://details?id=${context.packageName}")
@@ -376,31 +421,29 @@ fun CoinBridgeApp(
                             val webUri = Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")
                             context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
                         } catch (webEx: Exception) {
-                            Toast.makeText(context, "Thank you for rating CoinBridge!", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(R.string.rating_thanks_toast, appName), Toast.LENGTH_SHORT).show()
                         }
                     }
                 },
                 onRedirectInternalFeedback = {
                     viewModel.markRatingCompleted()
-                    Toast.makeText(context, "Thank you! We'll keep improving CoinBridge.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, context.getString(R.string.rating_feedback_toast), Toast.LENGTH_SHORT).show()
                 },
                 onDismiss = { viewModel.dismissEngagementPrompt() }
             )
         }
         PromptType.SHARE_APP -> {
+            val appName = stringResource(R.string.app_name)
             ShareAppDialog(
-                appName = "CoinBridge",
+                appName = appName,
                 onShare = {
                     viewModel.markShareCompleted()
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_SUBJECT, "CoinBridge Currency & Unit Converter")
-                        putExtra(
-                            Intent.EXTRA_TEXT,
-                            "Check out CoinBridge: 100% ad-free, offline-ready currency and unit converter for Android!"
-                        )
+                        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.share_intent_subject))
+                        putExtra(Intent.EXTRA_TEXT, context.getString(R.string.share_intent_text))
                     }
-                    context.startActivity(Intent.createChooser(shareIntent, "Share CoinBridge"))
+                    context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.share_chooser_title)))
                 },
                 onDismiss = { viewModel.dismissEngagementPrompt() }
             )

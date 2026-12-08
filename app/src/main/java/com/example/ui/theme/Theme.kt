@@ -1,5 +1,6 @@
 package com.example.ui.theme
 
+import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -10,6 +11,28 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+
+enum class AppThemeMode {
+    SYSTEM,
+    LIGHT,
+    DARK
+}
+
+object ThemePreferenceManager {
+    private const val PREFS_NAME = "coinbridge_theme_prefs"
+    private const val KEY_THEME_MODE = "app_theme_mode"
+
+    fun getThemeMode(context: Context): AppThemeMode {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val raw = prefs.getString(KEY_THEME_MODE, AppThemeMode.SYSTEM.name)
+        return AppThemeMode.entries.find { it.name == raw } ?: AppThemeMode.SYSTEM
+    }
+
+    fun setThemeMode(context: Context, mode: AppThemeMode) {
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs.edit().putString(KEY_THEME_MODE, mode.name).apply()
+    }
+}
 
 private val DarkColorScheme = darkColorScheme(
     primary = Emerald400,
@@ -22,6 +45,8 @@ private val DarkColorScheme = darkColorScheme(
     onSecondaryContainer = Color.White,
     tertiary = Amber400,
     onTertiary = Slate950,
+    tertiaryContainer = Color(0xFF78350F),
+    onTertiaryContainer = Color(0xFFFEF3C7),
     background = Slate900,
     onBackground = Slate100,
     surface = Slate800,
@@ -41,6 +66,8 @@ private val LightColorScheme = lightColorScheme(
     onSecondaryContainer = Indigo600,
     tertiary = Amber600,
     onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFEF3C7),
+    onTertiaryContainer = Color(0xFF78350F),
     background = Slate50,
     onBackground = Slate900,
     surface = Color.White,
