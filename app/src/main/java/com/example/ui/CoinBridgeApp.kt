@@ -118,6 +118,7 @@ fun CoinBridgeApp(
     val isOffline by viewModel.isOffline.collectAsState()
     val isAppLocked by viewModel.isAppLocked.collectAsState()
     val isBiometricLockEnabled by viewModel.isBiometricLockEnabled.collectAsState()
+    val biometricStatus by viewModel.biometricStatus.collectAsState()
     val hasCompletedOnboarding by viewModel.hasCompletedOnboarding.collectAsState()
     val isShakeEnabled by viewModel.isShakeEnabled.collectAsState()
     val shakeThreshold by viewModel.shakeThresholdGForce.collectAsState()
@@ -178,7 +179,10 @@ fun CoinBridgeApp(
     }
 
     if (isAppLocked) {
-        BiometricLockScreen(onUnlocked = { viewModel.unlockApp() })
+        BiometricLockScreen(
+            onUnlocked = { viewModel.unlockApp() },
+            biometricStatus = biometricStatus
+        )
         return
     }
 
@@ -311,7 +315,7 @@ fun CoinBridgeApp(
 
                     // Refresh Button
                     IconButton(
-                        onClick = { viewModel.refreshRates() },
+                        onClick = { viewModel.refreshRates(isManual = true) },
                         modifier = Modifier
                             .testTag("refresh_rates_topbar")
                             .dpadFocusable(shape = CircleShape)

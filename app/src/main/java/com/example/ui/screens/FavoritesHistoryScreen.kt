@@ -219,7 +219,7 @@ fun FavoritesHistoryScreen(
                         SyncStatusCard(
                             isOffline = isOffline,
                             lastSyncFormatted = lastSyncFormatted,
-                            onSync = { viewModel.refreshRates() }
+                            onSync = { viewModel.refreshRates(isManual = true) }
                         )
                     }
 
@@ -232,7 +232,9 @@ fun FavoritesHistoryScreen(
                             canAuthenticate = biometricStatus.canAuthenticate,
                             hasBiometricEnrolled = biometricStatus.hasBiometricEnrolled,
                             onToggleAppLock = { enabled ->
-                                if (enabled && activity != null && biometricStatus.canAuthenticate) {
+                                if (!enabled) {
+                                    viewModel.setBiometricLockEnabled(false)
+                                } else if (activity != null && biometricStatus.canAuthenticate) {
                                     BiometricAuthManager.promptBiometric(
                                         activity = activity,
                                         title = context.getString(R.string.biometric_enable_quick_action),
@@ -246,7 +248,7 @@ fun FavoritesHistoryScreen(
                                         }
                                     )
                                 } else {
-                                    viewModel.setBiometricLockEnabled(enabled)
+                                    Toast.makeText(context, context.getString(R.string.biometric_open_settings_toast), Toast.LENGTH_SHORT).show()
                                 }
                             },
                             onToggleHistoryProtection = { viewModel.setHistoryProtectionEnabled(it) },
@@ -418,7 +420,7 @@ fun FavoritesHistoryScreen(
                     SyncStatusCard(
                         isOffline = isOffline,
                         lastSyncFormatted = lastSyncFormatted,
-                        onSync = { viewModel.refreshRates() }
+                        onSync = { viewModel.refreshRates(isManual = true) }
                     )
                 }
 
@@ -432,7 +434,9 @@ fun FavoritesHistoryScreen(
                         canAuthenticate = biometricStatus.canAuthenticate,
                         hasBiometricEnrolled = biometricStatus.hasBiometricEnrolled,
                         onToggleAppLock = { enabled ->
-                            if (enabled && activity != null && biometricStatus.canAuthenticate) {
+                            if (!enabled) {
+                                viewModel.setBiometricLockEnabled(false)
+                            } else if (activity != null && biometricStatus.canAuthenticate) {
                                 BiometricAuthManager.promptBiometric(
                                     activity = activity,
                                     title = context.getString(R.string.biometric_enable_quick_action),
@@ -446,7 +450,7 @@ fun FavoritesHistoryScreen(
                                     }
                                 )
                             } else {
-                                viewModel.setBiometricLockEnabled(enabled)
+                                Toast.makeText(context, context.getString(R.string.biometric_open_settings_toast), Toast.LENGTH_SHORT).show()
                             }
                         },
                         onToggleHistoryProtection = { viewModel.setHistoryProtectionEnabled(it) },

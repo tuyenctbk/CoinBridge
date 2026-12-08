@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -142,7 +143,7 @@ private fun TactileKeypadButton(
             .combinedClickable(
                 onClick = {
                     // Tactile Haptic Feedback
-                    if (isEquals) {
+                    if (isEquals && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                         view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
                     } else {
                         view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)

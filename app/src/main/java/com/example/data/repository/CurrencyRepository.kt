@@ -38,6 +38,12 @@ class CurrencyRepository(context: Context) {
     private val okHttpClient = OkHttpClient.Builder()
         .connectTimeout(8, TimeUnit.SECONDS)
         .readTimeout(8, TimeUnit.SECONDS)
+        .addInterceptor { chain ->
+            val request = chain.request().newBuilder()
+                .header("User-Agent", "CoinBridge-Android/1.0")
+                .build()
+            chain.proceed(request)
+        }
         .build()
 
     private val moshi = Moshi.Builder()
@@ -71,8 +77,6 @@ class CurrencyRepository(context: Context) {
             .create(CoinbaseExchangeApi::class.java)
     }
 
-    // Live In-Memory Cache for fast UI updates
-    private val rateCacheMap = mutableMapOf<String, Double>()
     var lastSyncTimestamp: Long = 0L
         private set
     var isOfflineMode: Boolean = false
@@ -121,7 +125,6 @@ class CurrencyRepository(context: Context) {
                     )
                 }
                 dao.insertRates(entities)
-                rateCacheMap.putAll(rates)
                 isOfflineMode = false
             }
         } catch (e: Exception) {

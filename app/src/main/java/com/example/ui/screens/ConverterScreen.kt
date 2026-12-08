@@ -276,7 +276,7 @@ fun ConverterScreen(
                                     rate = unitRate,
                                     isOffline = isOffline,
                                     onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
-                                    onRefresh = { viewModel.refreshRates() }
+                                    onRefresh = { viewModel.refreshRates(isManual = true) }
                                 )
                             }
                         }
@@ -299,7 +299,7 @@ fun ConverterScreen(
                             rate = unitRate,
                             isOffline = isOffline,
                             onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
-                            onRefresh = { viewModel.refreshRates() },
+                            onRefresh = { viewModel.refreshRates(isManual = true) },
                             modifier = Modifier.padding(top = 8.dp)
                         )
                     }
@@ -394,7 +394,7 @@ fun ConverterScreen(
                             rate = unitRate,
                             isOffline = isOffline,
                             onSwap = { viewModel.swapBaseWithTarget(firstTarget) },
-                            onRefresh = { viewModel.refreshRates() }
+                            onRefresh = { viewModel.refreshRates(isManual = true) }
                         )
                     }
 

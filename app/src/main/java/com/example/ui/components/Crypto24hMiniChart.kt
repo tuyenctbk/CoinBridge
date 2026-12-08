@@ -285,7 +285,8 @@ fun Crypto24hMiniChart(
                             .fillMaxSize()
                             .pointerInput(points) {
                                 detectTapGestures { offset ->
-                                    val step = size.width.toFloat() / (points.size - 1).coerceAtLeast(1)
+                                    if (size.width <= 0 || points.size < 2) return@detectTapGestures
+                                    val step = size.width.toFloat() / (points.size - 1)
                                     val tapped = (offset.x / step).toInt().coerceIn(0, points.size - 1)
                                     scrubbedIndex = if (scrubbedIndex == tapped) null else tapped
                                 }
@@ -296,7 +297,8 @@ fun Crypto24hMiniChart(
                                     onDragCancel = { scrubbedIndex = null },
                                     onHorizontalDrag = { change, _ ->
                                         change.consume()
-                                        val step = size.width.toFloat() / (points.size - 1).coerceAtLeast(1)
+                                        if (size.width <= 0 || points.size < 2) return@detectHorizontalDragGestures
+                                        val step = size.width.toFloat() / (points.size - 1)
                                         val dragged = (change.position.x / step).toInt().coerceIn(0, points.size - 1)
                                         scrubbedIndex = dragged
                                     }
@@ -372,7 +374,7 @@ fun Crypto24hMiniChart(
                         }
 
                         // Active scrubbed dot or live terminal pulse dot
-                        val focusIndex = scrubbedIndex ?: (points.size - 1)
+                        val focusIndex = (scrubbedIndex ?: coords.lastIndex).coerceIn(0, coords.lastIndex)
                         val focusOffset = coords[focusIndex]
 
                         if (scrubbedIndex != null) {

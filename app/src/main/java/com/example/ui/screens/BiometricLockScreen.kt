@@ -58,22 +58,29 @@ import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
 import com.example.R
 import com.example.ui.security.BiometricAuthManager
+import com.example.ui.security.BiometricStatus
 
 @Composable
 fun BiometricLockScreen(
     onUnlocked: () -> Unit,
+    biometricStatus: BiometricStatus? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val activity = context as? FragmentActivity
     var authError by remember { mutableStateOf<String?>(null) }
-    val biometricStatus = remember(context) { BiometricAuthManager.checkBiometricStatus(context) }
+    val resolvedStatus = biometricStatus ?: remember(context) { BiometricAuthManager.checkBiometricStatus(context) }
 
     val promptTitle = stringResource(R.string.app_locked_title)
     val promptSubtitle = stringResource(R.string.app_locked_subtitle)
     val promptDesc = stringResource(R.string.secure_financial_logs)
 
     fun triggerAuth() {
+        if (!resolvedStatus.canAuthenticate) {
+            // Device lock was removed in OS settings; avoid permanent lockout
+            onUnlocked()
+            return
+        }
         if (activity != null) {
             authError = null
             BiometricAuthManager.promptBiometric(
@@ -96,8 +103,8 @@ fun BiometricLockScreen(
         }
     }
 
-    LaunchedEffect(Unit) {
-        if (biometricStatus.canAuthenticate) {
+    LaunchedEffect(resolvedStatus.canAuthenticate) {
+        if (resolvedStatus.canAuthenticate) {
             triggerAuth()
         }
     }
@@ -256,7 +263,7 @@ fun BiometricLockScreen(
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                if (biometricStatus.canAuthenticate) {
+                if (resolvedStatus.canAuthenticate) {
                     OutlinedButton(
                         onClick = { triggerAuth() },
                         modifier = Modifier

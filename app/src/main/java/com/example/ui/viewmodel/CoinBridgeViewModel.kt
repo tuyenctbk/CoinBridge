@@ -327,7 +327,7 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
         _biometricStatus.value = BiometricAuthManager.checkBiometricStatus(getApplication())
     }
 
-    fun refreshRates() {
+    fun refreshRates(isManual: Boolean = false) {
         refreshJob?.cancel()
         refreshJob = viewModelScope.launch {
             _isLoading.value = true
@@ -340,8 +340,10 @@ class CoinBridgeViewModel(application: Application) : AndroidViewModel(applicati
             recalculateConversions()
             recalculateBill()
             loadCrypto24hTrend()
-            userEngagementManager.recordManualRefresh()
-            evaluateEngagementPrompt(isCriticalFlowActive = false)
+            if (isManual) {
+                userEngagementManager.recordManualRefresh()
+                evaluateEngagementPrompt(isCriticalFlowActive = false)
+            }
         }
     }
 

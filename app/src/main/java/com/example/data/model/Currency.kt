@@ -38,8 +38,8 @@ data class Currency(
             Currency("SEK", "Swedish Krona", "kr", "🇸🇪"),
             Currency("NOK", "Norwegian Krone", "kr", "🇳🇴"),
             Currency("DKK", "Danish Krone", "kr", "🇩🇰"),
-            Currency("AED", "UAE Dirham", "🇦🇪", "🇦🇪"),
-            Currency("SAR", "Saudi Riyal", "🇸🇦", "🇸🇦"),
+            Currency("AED", "UAE Dirham", "د.إ", "🇦🇪"),
+            Currency("SAR", "Saudi Riyal", "﷼", "🇸🇦"),
             Currency("EGP", "Egyptian Pound", "E£", "🇪🇬"),
 
             // Popular Crypto (Coinbase)
