@@ -1,5 +1,12 @@
 package com.example
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.graphics.Color
 import android.os.Bundle
 import android.view.KeyEvent
@@ -18,13 +25,27 @@ import com.example.ui.theme.CoinBridgeTheme
 import com.example.ui.viewmodel.CoinBridgeViewModel
 
 class MainActivity : FragmentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private val viewModel: CoinBridgeViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             val themeMode by viewModel.themeMode.collectAsState()
             val systemDark = isSystemInDarkTheme()
             val isDarkTheme = when (themeMode) {
@@ -58,10 +79,13 @@ class MainActivity : FragmentActivity() {
                     isDarkTheme = isDarkTheme
                 )
             }
+        
+            }
         }
     }
 
     override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
         super.onStop()
         if (!isChangingConfigurations) {
             viewModel.onAppBackgrounded()
@@ -70,6 +94,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
         viewModel.refreshBiometricStatus()
         viewModel.onAppForegrounded()
     }
@@ -106,5 +131,15 @@ class MainActivity : FragmentActivity() {
             return true
         }
         return super.onKeyDown(keyCode, event)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
